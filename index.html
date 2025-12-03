@@ -1,0 +1,994 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Karthikeyan K | Data & Automation Portfolio</title>
+    <!-- Load Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Load React, ReactDOM, and Babel for JSX compilation -->
+    <script src="https://unpkg.com/react@18/umd/react.development.js" crossorigin></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js" crossorigin></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    
+    <style>
+        /* Define Inter font and set fallback */
+        :root {
+            font-family: 'Inter', system-ui, Avenir, Helvetica, Arial, sans-serif;
+        }
+        
+        /* --- THEME DEFINITIONS --- */
+
+        /* 1. CYBERNETIC_NEON (Default) */
+        :root {
+            --color-primary-base: #00FFFF; /* Neon Cyan */
+            --color-secondary-base: #38BDF8; /* Neon Blue (Buttons/Bars) */
+            --bg-base: #05081a; /* Deep Black/Blue */
+            --bg-card: #0f172a; /* Darker Blue/Gray */
+            --bg-header: #1e293b; /* Header/Accent Blue */
+            --color-text-base: #E5E7EB; /* Light Gray */
+            --color-text-dark: #FFFFFF; /* White */
+        }
+        
+        /* 2. DARK_ELEGANCE (Black/Gold/Red) */
+        .theme-dark-elegance {
+            --color-primary-base: #FFD700; /* Gold */
+            --color-secondary-base: #FF4500; /* Orange-Red (Buttons/Bars) */
+            --bg-base: #000000;
+            --bg-card: #141414;
+            --bg-header: #202020;
+            --color-text-base: #E5E7EB; 
+            --color-text-dark: #FFFFFF; 
+        }
+
+        /* 3. STANDARD_MONOCHROME (New Black and White) */
+        .theme-standard-monochrome {
+            --color-primary-base: #FFFFFF; /* Pure White */
+            --color-secondary-base: #000000; /* Pure Black (Used for text background on buttons) */
+            --bg-base: #141414; /* Deep Charcoal */
+            --bg-card: #0A0A0A; /* Blacker Card */
+            --bg-header: #292929; /* Light Charcoal Header */
+            --color-text-base: #CCCCCC; /* Light Gray */
+            --color-text-dark: #FFFFFF; 
+        }
+
+        /* 4. GRUNGE_GRAY (Charcoal/Orange) */
+        .theme-grunge-gray {
+            --color-primary-base: #FF8800; /* Electric Orange */
+            --color-secondary-base: #FFD100; /* Gold-Yellow (Buttons/Bars) */
+            --bg-base: #141414; /* Charcoal */
+            --bg-card: #212121;
+            --bg-header: #303030;
+            --color-text-base: #D1D5DB; 
+            --color-text-dark: #FFFFFF; 
+        }
+
+        /* 5. FOREST_NIGHT (Deep Green/Emerald) */
+        .theme-forest-night {
+            --color-primary-base: #9be2c6; /* Light Mint Green */
+            --color-secondary-base: #093f2d; /* Emerald (Buttons/Bars) */
+            --bg-base: #061706; /* Deep Forest Green */
+            --bg-card: #1C331C;
+            --bg-header: #2D4C2D;
+            --color-text-base: #E5E7EB;
+            --color-text-dark: #FFFFFF; 
+        }
+
+
+        /* --- GLOBAL STYLES USING CSS VARIABLES --- */
+
+        body {
+            background-color: var(--bg-base);
+            background-image: radial-gradient(circle, var(--bg-card) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+        
+        /* Custom scrollbar for analytical view */
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 8px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background-color: var(--color-secondary-base);
+            border-radius: 4px;
+        }
+        .custom-scrollbar {
+            scrollbar-color: var(--color-secondary-base) var(--bg-card);
+            scrollbar-width: thin;
+        }
+        
+        /* Creative "Glitch" Text Effect */
+        .glitch-text {
+            color: var(--color-primary-base); 
+            text-shadow: 
+                0.04em 0 0 rgba(255, 0, 0, 0.75), 
+                -0.025em -0.05em 0 rgba(0, 255, 0, 0.75), 
+                0.025em 0.05em 0 rgba(0, 0, 255, 0.75);
+            animation: glitch 1.5s linear infinite alternate-reverse;
+            z-index: 5;
+            position: relative;
+            /* Ensure the name text itself does not wrap unnecessarily */
+            white-space: nowrap; 
+        }
+        @keyframes glitch {
+            0% { transform: translate(0); }
+            20% { transform: translate(-1px, 1px); }
+            40% { transform: translate(-1px, -1px); }
+            60% { transform: translate(1px, 1px); }
+            80% { transform: translate(1px, -1px); }
+            100% { transform: translate(0); }
+        }
+
+        /* Base class for hover effect (Light Highlighting Theme) */
+        .interactive-card {
+            transition: all 0.3s ease-in-out;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.06);
+        }
+        .interactive-card:hover {
+            background-color: var(--bg-header); 
+            border-color: var(--color-primary-base); 
+            box-shadow: 0 0 15px var(--color-primary-base, #00FFFF) 0.5; 
+            transform: scale(1.005);
+        }
+        
+        /* Spinner for loading state */
+        .spinner {
+            border: 4px solid rgba(255, 255, 255, 0.1);
+            border-left-color: var(--color-primary-base);
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+        }
+        .spinner.small {
+            width: 1rem;
+            height: 1rem;
+            border-width: 2px;
+        }
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        /* Responsive Dashboard Max Width */
+        .dashboard-container {
+            max-width: 90%; 
+        }
+        @media (min-width: 1024px) {
+            .dashboard-container {
+                max-width: 1024px;
+            }
+        }
+
+        /* THEME SWITCHER STYLING */
+        .theme-switcher-container {
+            position: fixed;
+            top: 1rem;
+            right: 1rem;
+            z-index: 50; /* Ensure it stays above everything else */
+            /* Added padding on small screens to prevent clipping */
+            padding-right: 0.5rem; 
+        }
+        .theme-select {
+            background-color: var(--bg-header);
+            color: var(--color-primary-base);
+            border: 1px solid var(--color-secondary-base);
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+            font-family: monospace;
+            cursor: pointer;
+            outline: none;
+            appearance: none; /* Hide default dropdown arrow */
+            text-shadow: 0 0 5px var(--color-primary-base, #00FFFF);
+        }
+        /* Custom arrow for the select box (Cybernetic look) */
+        .theme-select-wrapper {
+            position: relative;
+        }
+        .theme-select-wrapper::after {
+            content: '▼';
+            position: absolute;
+            top: 50%;
+            right: 10px;
+            transform: translateY(-50%);
+            color: var(--color-primary-base);
+            pointer-events: none;
+            font-size: 0.75rem;
+        }
+        
+        /* --- PROFESSIONAL BRAND COLOR STYLES --- */
+        .btn-linkedin {
+            background-color: #0A66C2 !important; /* Official LinkedIn Blue */
+            color: white;
+            transition: all 0.2s ease-in-out;
+        }
+        .btn-linkedin:hover {
+            background-color: #0077B5 !important; /* Slightly lighter on hover */
+            box-shadow: 0 0 10px rgba(10, 102, 194, 0.6);
+        }
+        
+        .btn-github {
+            background-color: #24292F !important; /* Official GitHub Black */
+            color: white;
+            transition: all 0.2s ease-in-out;
+        }
+        .btn-github:hover {
+            background-color: #40464d !important; /* Slightly lighter on hover */
+            box-shadow: 0 0 10px rgba(36, 41, 47, 0.6);
+        }
+    </style>
+</head>
+<body class="bg-gray-950">
+
+    <div id="root"></div>
+
+    <script type="text/babel">
+        // FIX: Explicitly define ReactDOM alongside React using destructuring
+        const { useState, useMemo, memo, useEffect } = React;
+        const ReactDOM = window.ReactDOM;
+
+        // --- THEME SELECTION DATA ---
+        const THEME_SELECTION_OPTIONS = {
+            'CYBERNETIC_NEON': 'Cyber Neon (Blue)',
+            'DARK_ELEGANCE': 'Dark Elegance (Gold)',
+            'STANDARD_MONOCHROME': 'Standard Monochrome', // NEW
+            'GRUNGE_GRAY': 'Grunge Gray (Orange)',
+            'FOREST_NIGHT': 'Forest Night (Green)'
+        };
+        const DEFAULT_THEME = 'CYBERNETIC_NEON';
+
+        // Helper function to get theme class
+        const getThemeClass = (theme) => {
+            switch (theme) {
+                case 'DARK_ELEGANCE':
+                    return 'theme-dark-elegance';
+                case 'STANDARD_MONOCHROME':
+                    return 'theme-standard-monochrome';
+                case 'GRUNGE_GRAY':
+                    return 'theme-grunge-gray';
+                case 'FOREST_NIGHT':
+                    return 'theme-forest-night';
+                case 'CYBERNETIC_NEON':
+                default:
+                    return ''; // Uses default root variables
+            }
+        };
+
+        // --- GEMINI API Configuration and Utilities (unchanged) ---
+        const API_KEY = ""; 
+        const API_URL_BASE = 'https://generativelanguage.googleapis.com/v1beta/models/';
+        const MODEL_NAME = 'gemini-2.5-flash-preview-09-2025';
+
+        // Utility for robust API fetching with exponential backoff
+        async function fetchWithExponentialBackoff(url, options, maxRetries = 5) {
+            for (let i = 0; i < maxRetries; i++) {
+                try {
+                    const response = await fetch(url, options);
+                    if (response.status !== 429) { // Not too many requests
+                        return response;
+                    }
+                    console.warn(`Rate limit hit. Retrying in ${2 ** i}s...`);
+                } catch (error) {
+                    console.error(`Fetch failed on attempt ${i + 1}:`, error);
+                }
+                await new Promise(resolve => setTimeout(resolve, 2 ** i * 1000));
+            }
+            throw new Error("API call failed after multiple retries.");
+        }
+
+
+        // --- Content Data (Fully Matched to Resume PDF) ---
+        // CONTACT INFO
+        const CONTACT_EMAIL = "karthikeyankkarthik7@gmail.com";
+        const CONTACT_PHONE = "9916525818"; 
+        const RESUME_URL = "#"; 
+        const LINKEDIN_URL = "https://www.linkedin.com/in/karthikeyan-k-87050a290";
+        const GITHUB_URL = "https://github.com/orange-05";
+
+        // Raw data to be loaded asynchronously
+        const RAW_DATA = {
+            SKILLS: [
+              { name: 'Python (Pandas, NumPy, Matplotlib, Seaborn)', level: 90, category: 'Data Science' },
+              { name: 'SQL / SQL Server', level: 90, category: 'Database' },
+              { name: 'Excel / Power BI / Qlik Sense', level: 85, category: 'Data Visualization' },
+              { name: 'WordPress / Elementor', level: 80, category: 'Frontend Development' },
+              { name: 'SEO / Google Ads', level: 75, category: 'Digital Marketing' },
+              { name: 'VB.NET / Application Dev', level: 70, category: 'Application Dev' },
+              { name: 'Git / Version Control', level: 80, category: 'Development Tools' },
+              { name: 'MongoDB', level: 70, category: 'Database' }, 
+              { name: 'Machine Learning (Regression & Classification)', level: 75, category: 'Data Science' }, 
+            ],
+            // EXPERIENCE (Matched exactly to resume and adjusted order)
+            EXPERIENCE: [
+                {
+                    role: "Frontend Web Developer Intern",
+                    company: "The Xtremist",
+                    duration: "Oct 2024 - Dec 2024",
+                    location: "Remote",
+                    details: [
+                        "Developed and maintained responsive websites using WordPress and its plugins including Elementor.",
+                        "Worked on eCommerce functionalities, integrating PayPal and optimizing checkout processes.",
+                        "Assisted in implementing SEO strategies and managing Google Ads.",
+                        "Collaborated closely with the design and marketing teams to align frontend development with business goals.",
+                        "Applied critical thinking, problem-solving, and team collaboration in daily tasks.",
+                        "Strengthened communication and team-building skills in a remote work environment." 
+                    ]
+                },
+                {
+                    role: "Business Analyst Intern", 
+                    company: "Cognifyz Technologies",
+                    duration: "Jun 2025 - Jul 2025",
+                    location: "Remote",
+                    details: [
+                        "Utilized Python (Jupyter Notebook) for data analysis and business intelligence tasks.",
+                        "Worked with libraries like NumPy, Pandas, Matplotlib for data manipulation and visualization.",
+                        "Contributed to projects involving data cleaning, management, and insight generation.",
+                        "Created compelling data visualizations to support informed business decisions.",
+                        "Gained practical experience in interpreting trends and presenting actionable recommendations."
+                    ]
+                },
+                {
+                    role: "Machine Learning with Python Intern", 
+                    company: "Vaishnav Technologies",
+                    duration: "Jul 2025 - Oct 2025",
+                    location: "Remote",
+                    details: [
+                        "Performed Exploratory Data Analysis (EDA) on COVID-19 datasets, uncovering key trends in infection rate, mortality, and geographical spread.",
+                        "Cleaned, transformed, and visualized large datasets using Python (Pandas, NumPy, Matplotlib, Seaborn) to derive actionable insights.",
+                        "Built and evaluated machine learning models (Regression & Classification) to identify factors influencing COVID-19 case patterns.",
+                        "Presented insights through clear visualizations and reports, supporting data-driven decision making."
+                    ]
+                }
+            ],
+            // CERTIFICATIONS (Matched exactly to resume, including GOLD tag)
+            CERTIFICATIONS: [
+                { name: 'Digital Engineering', issuer: 'Future Skills Prime', tag: 'GOLD' },
+                { name: 'Data Science Marketing Analytics', issuer: 'Infosys' },
+                { name: 'Data Science Ethics', issuer: 'Michigan University' },
+                { name: 'Data Science IBM Intro to MongoDB', issuer: 'IBM' }, 
+                { name: 'Qlik Sense Business Analyst', issuer: 'Qlik' },
+                { name: 'Google Analytics / Adv Google', issuer: 'Google' },
+                { name: 'Microsoft Power BI', issuer: 'Nasscom Associate' },
+            ],
+            // PROJECTS (Matched exactly to resume)
+            PROJECTS: [
+              {
+                id: 1,
+                name: 'Automated E-Portfolio System',
+                tags: ['VB.NET', 'SQL Server', 'Application Dev', 'Report Generation'],
+                description: 'Desktop-based application developed using VB.NET (front-end) and SQL Server (back-end). Designed to help students and professionals create, manage, and present structured digital portfolios. Features a user-friendly interface for easy data entry and includes a Report Generation Module.',
+                github: GITHUB_URL,
+              },
+              {
+                id: 2,
+                name: 'Exploratory Data Analysis on Global COVID-19 Trends',
+                tags: ['Python', 'EDA', 'ML', 'Data Viz'],
+                description: 'Performed Exploratory Data Analysis (EDA) on large COVID-19 datasets to identify trends in infection growth, mortality rates, and regional case distribution. Built and evaluated predictive machine learning models to forecast case patterns.',
+                github: GITHUB_URL,
+              }
+            ],
+            // ADDITIONAL INFORMATION (Matched exactly to resume)
+            ADDITIONAL_INSIGHTS: [
+                "Balanced academic achievement with hands-on technical expertise in data analytics and development.",
+                "Engaged in collaborative, team-based projects to deliver innovative solutions.",
+                "Pursued creative interests such as design to foster problem-solving and visual thinking.",
+                "Actively involved in community service and volunteering initiatives.",
+                "Committed to continuous personal and professional growth through learning and upskilling.",
+                "Demonstrated adaptability, leadership, and a strong drive for excellence across diverse domains."
+            ]
+        };
+
+        // --- Sub Components ---
+
+        const ThemeSwitcher = ({ currentTheme, onThemeChange, options }) => (
+            <div className="theme-switcher-container">
+                <div className="theme-select-wrapper interactive-card">
+                    <select
+                        value={currentTheme}
+                        onChange={(e) => onThemeChange(e.target.value)}
+                        className="theme-select"
+                        title="Select Portfolio Theme"
+                    >
+                        {Object.entries(options).map(([key, value]) => (
+                            <option key={key} value={key}>
+                                {value}
+                            </option>
+                        ))}
+                    </select>
+                </div>
+            </div>
+        );
+
+
+        const LoadingState = () => (
+            <div className="flex flex-col items-center justify-center h-48 text-gray-400">
+                <div className="spinner mb-4"></div>
+                <p className="font-mono">Loading Analytical Data...</p>
+                <p className="text-sm mt-1">Simulating API call for dynamic content.</p>
+            </div>
+        );
+
+
+        const SkillBar = memo(({ name, level, category }) => (
+          // Use CSS variables for colors
+          <div className="mb-4 interactive-card p-3 rounded-lg bg-gray-800/50 border border-gray-700/50" 
+               style={{borderColor: 'var(--color-primary-base)'}}>
+            <div className="flex justify-between items-center text-sm font-semibold text-gray-200">
+              <span>{name} <span className="text-gray-500 text-xs">({category})</span></span>
+              <span style={{color: 'var(--color-primary-base)'}}>{level}%</span>
+            </div>
+            <div className="w-full bg-gray-700 rounded-full h-2.5 mt-1 overflow-hidden">
+              <div 
+                style={{ backgroundColor: 'var(--color-secondary-base)', width: `${level}%` }}
+                className="h-2.5 rounded-full transition-all duration-1000 ease-out" 
+              ></div>
+            </div>
+          </div>
+        ));
+
+        const ProjectCard = ({ project }) => (
+          <div className="interactive-card p-5 rounded-xl border border-gray-700/50" style={{backgroundColor: 'var(--bg-card)'}}>
+            <h3 className="text-xl font-bold mb-2 text-gray-50">{project.name}</h3>
+            <p className="text-gray-300 mb-4 text-sm">{project.description}</p>
+            <div className="flex flex-wrap gap-2 mb-4">
+              {project.tags.map(tag => (
+                <span key={tag} className="px-3 py-1 text-xs font-medium border rounded-lg" 
+                      style={{backgroundColor: 'var(--bg-base)', color: 'var(--color-primary-base)', borderColor: 'var(--color-secondary-base)'}}>
+                  {tag}
+                </span>
+              ))}
+            </div>
+            <a href={project.github} target="_blank" rel="noopener noreferrer" className="inline-flex items-center text-blue-400 hover:text-blue-300 text-sm font-semibold transition-colors">
+              <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4 mr-1" viewBox="0 0 20 20" fill="currentColor">
+                <path fillRule="evenodd" d="M10 2a8 8 0 100 16 8 8 0 000-16zM6.5 14.5a.5.5 0 010-1h7a.5.5 0 010 1h-7zM7.79 9.21a.5.5 0 010-.71l3.5-3.5a.5.5 0 01.71 0l3.5 3.5a.5.5 0 01-.71.71L12 6.41V13.5a.5.5 0 01-1 0V6.41l-2.79 2.79a.5.5 0 01-.71 0z" clipRule="evenodd" />
+              </svg>
+              View Repository
+            </a>
+          </div>
+        );
+
+        const DashboardView = ({ children, title = 'DASHBOARD' }) => (
+          // Use CSS variables for border/bg colors
+          <div className="border interactive-card shadow-2xl rounded-lg w-full dashboard-container mx-auto my-6 overflow-hidden min-h-[60vh] flex flex-col"
+               style={{backgroundColor: 'var(--bg-card)', borderColor: 'var(--color-secondary-base)'}}>
+            {/* Header / Analytical Title */}
+            <div className="p-4 border-b" style={{borderColor: 'var(--color-secondary-base)', backgroundColor: 'var(--bg-header)'}}>
+              <span style={{color: 'var(--color-primary-base)'}} className="font-mono font-bold">CYBERNETIC / </span>
+              <span className="text-yellow-400 font-mono">{title}</span>
+            </div>
+            {/* Body */}
+            <div className="p-6 md:p-8 overflow-y-auto custom-scrollbar flex-grow">
+              {children}
+            </div>
+          </div>
+        );
+        
+        const ExperienceEntry = ({ role, company, duration, location, details }) => (
+            <div className="interactive-card p-4 rounded-lg border border-gray-700/50 hover:border-gray-500" 
+                 style={{backgroundColor: 'var(--bg-header)'}}>
+                <div className="flex justify-between items-start mb-1">
+                    <h4 className="text-xl font-bold text-gray-100">{role}</h4>
+                    <span className="text-sm text-gray-400 font-mono">{duration}</span>
+                </div>
+                <div className="flex justify-between items-center mb-3">
+                    <p style={{color: 'var(--color-primary-base)'}} className="font-semibold">{company}</p>
+                    <p className="text-sm text-gray-500">{location}</p>
+                </div>
+                <ul className="list-disc list-outside ml-5 space-y-1 text-gray-300 text-sm">
+                    {details.map((item, index) => (
+                        <li key={index}>{item}</li>
+                    ))}
+                </ul>
+            </div>
+        );
+
+        // --- Gemini Feature Component ---
+        const JobAnalyzer = ({ profileData }) => {
+            const [jdInput, setJdInput] = useState('');
+            const [analysisResult, setAnalysisResult] = useState(null);
+            const [aiLoading, setAiLoading] = useState(false);
+            const [error, setError] = useState(null);
+
+            // Using the accurate and updated summary/data for the AI prompt
+            const userProfileString = JSON.stringify({
+                summary: "Dynamic and results-driven professional with experience as a Frontend Web Developer Intern and Machine Learning with Python Intern. Skilled in WordPress development, SEO analysis, custom theme creation, and optimizing user experience. Aspiring Data Analyst with solid knowledge of SQL, Excel, Power BI, and Python (Pandas, NumPy, Matplotlib), supported by hands-on EDA and machine learning project experience. A fast learner with strong problem-solving abilities, committed to transforming raw data into actionable insights.",
+                skills: profileData.SKILLS.map(s => s.name),
+                experience: profileData.EXPERIENCE.map(e => ({ role: e.role, company: e.company, details: e.details.join('; ') })),
+                projects: profileData.PROJECTS.map(p => p.name)
+            }, null, 2);
+
+            const analyzeJob = async () => {
+                if (!jdInput.trim()) return;
+
+                setAiLoading(true);
+                setAnalysisResult(null);
+                setError(null);
+
+                const systemPrompt = `You are a world-class Cybernetic Career Analyst specializing in Data, Analytics, and Web Development roles. Your task is to compare the provided Job Description (JD) with the user's profile data (provided below).
+
+                **User Profile Data:**
+                ${userProfileString}
+
+                Your analysis MUST be structured into three main sections:
+                1. **Core Match Analysis**: A brief, single-paragraph summary of the overall fit (Weak, Moderate, Strong).
+                2. **Key Skill Alignment**: A bulleted list showing 3-5 key required skills from the JD and which of the user's current skills/experience directly match or support them.
+                3. **Application Keyword Suggestions**: A bulleted list of 3-5 high-impact keywords/phrases from the JD that the user should emphasize in their resume/cover letter (e.g., 'Data Visualization Excellence', 'Scalable WordPress Management').
+
+                Only output the analysis text in Markdown format, do not include any other introductory or concluding remarks.`;
+
+                const userQuery = `Analyze the following Job Description:\n\n${jdInput}`;
+                const apiUrl = `${API_URL_BASE}${MODEL_NAME}:generateContent?key=${API_KEY}`;
+                
+                const payload = {
+                    contents: [{ parts: [{ text: userQuery }] }],
+                    systemInstruction: { parts: [{ text: systemPrompt }] },
+                    tools: [{ "google_search": {} }],
+                };
+
+                try {
+                    const response = await fetchWithExponentialBackoff(apiUrl, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+
+                    if (!response.ok) {
+                        throw new Error(`API returned status ${response.status}`);
+                    }
+
+                    const result = await response.json();
+                    const text = result.candidates?.[0]?.content?.parts?.[0]?.text || "Analysis failed to produce text.";
+                    
+                    let sources = [];
+                    const groundingMetadata = result.candidates?.[0]?.groundingMetadata;
+                    if (groundingMetadata && groundingMetadata.groundingAttributions) {
+                        sources = groundingMetadata.groundingAttributions.map(attr => ({
+                            uri: attr.web?.uri,
+                            title: attr.web?.title,
+                        })).filter(s => s.uri && s.title);
+                    }
+
+                    setAnalysisResult({ text, sources });
+
+                } catch (err) {
+                    console.error("Gemini API Error:", err);
+                    setError("Failed to connect to the AI analyst. Please try again.");
+                } finally {
+                    setAiLoading(false);
+                }
+            };
+
+            return (
+                <div className="mt-8 border border-gray-700 p-6 rounded-xl space-y-4 interactive-card" style={{borderColor: 'var(--color-primary-base)', backgroundColor: 'var(--bg-header)'}}>
+                    <h3 className="text-2xl font-bold flex items-center space-x-2" style={{color: 'var(--color-primary-base)'}}>
+                        <span>🤖 Cybernetic Job Match Analyzer (LLM Feature)</span>
+                    </h3>
+                    <p className="text-sm text-gray-400">Paste a Job Description (JD) to get an instant, structured report on your skill alignment and suggested keywords.</p>
+                    
+                    <textarea
+                        value={jdInput}
+                        onChange={(e) => setJdInput(e.target.value)}
+                        rows="6"
+                        placeholder="Paste the job description here (e.g., 'Seeking a Data Analyst proficient in Python and Power BI, experienced with SQL and front-end development...')"
+                        className="w-full p-3 bg-gray-900 border border-gray-700 rounded-lg text-gray-200 focus:ring-cyan-500 focus:border-cyan-500 font-mono text-sm"
+                        style={{backgroundColor: 'var(--bg-card)'}}
+                    />
+                    
+                    <button
+                        onClick={analyzeJob}
+                        disabled={aiLoading || !jdInput.trim()}
+                        className={`interactive-card w-full py-2 rounded-lg font-semibold transition-colors flex items-center justify-center space-x-2 
+                            ${aiLoading ? 'bg-gray-600 text-gray-400 cursor-not-allowed' : 'bg-cyan-600 text-white hover:bg-cyan-500'}`}
+                        style={{backgroundColor: 'var(--color-secondary-base)', color: 'var(--bg-base)'}}
+                    >
+                        {aiLoading ? (
+                            <>
+                                <div className="spinner small"></div>
+                                <span>Analyzing JD...</span>
+                            </>
+                        ) : (
+                            <span>Analyze Job Match</span>
+                        )}
+                    </button>
+
+                    {error && (
+                        <div className="p-3 bg-red-900/50 text-red-300 border border-red-700 rounded-lg text-sm">{error}</div>
+                    )}
+
+                    {analysisResult && (
+                        <div className="mt-6 p-5 border rounded-lg text-gray-200" style={{backgroundColor: 'var(--bg-base)', borderColor: 'var(--color-primary-base)'}}>
+                            <h4 className="font-bold text-lg mb-3 border-b pb-2" style={{color: 'var(--color-primary-base)', borderColor: 'var(--color-secondary-base)'}}>Analysis Report:</h4>
+                            {/* Render Markdown output from LLM */}
+                            <div className="prose prose-sm max-w-none text-gray-300" dangerouslySetInnerHTML={{ __html: analysisResult.text.replace(/\n/g, '<br/>') }} />
+                            
+                            {analysisResult.sources && analysisResult.sources.length > 0 && (
+                                <div className="mt-4 pt-3 border-t border-gray-700">
+                                    <p className="text-xs text-gray-500 font-mono">Sources consulted:</p>
+                                    <ul className="list-disc list-inside text-xs text-gray-600 mt-1">
+                                        {analysisResult.sources.map((source, index) => (
+                                            <li key={index}><a href={source.uri} target="_blank" rel="noopener noreferrer" className="hover:underline">{source.title || source.uri}</a></li>
+                                        ))}
+                                    </ul>
+                                </div>
+                            )}
+                        </div>
+                    )}
+                </div>
+            );
+        };
+        // --- Main App Component ---
+
+        const App = () => {
+          // --- THEME CONTROL ---
+          const [theme, setTheme] = useState(DEFAULT_THEME);
+          
+          // State for application data and loading status
+          const [data, setData] = useState({ SKILLS: [], EXPERIENCE: [], CERTIFICATIONS: [], PROJECTS: [], ADDITIONAL_INSIGHTS: [] });
+          const [isLoading, setIsLoading] = useState(true);
+          const [activeSection, setActiveSection] = useState('home');
+          const [filterTag, setFilterTag] = useState('All');
+
+          // Set the global theme class on the body element
+          useEffect(() => {
+              const body = document.body;
+              body.className = getThemeClass(theme);
+          }, [theme]);
+
+
+          // Simulate data fetching on component mount
+          useEffect(() => {
+            const timer = setTimeout(() => {
+              // Using the provided RAW_DATA
+              const RAW_DATA = {
+                  SKILLS: [
+                    { name: 'Python (Pandas, NumPy, Matplotlib, Seaborn)', level: 90, category: 'Data Science' },
+                    { name: 'SQL / SQL Server', level: 90, category: 'Database' },
+                    { name: 'Excel / Power BI / Qlik Sense', level: 85, category: 'Data Visualization' },
+                    { name: 'WordPress / Elementor', level: 80, category: 'Frontend Development' },
+                    { name: 'SEO / Google Ads', level: 75, category: 'Digital Marketing' },
+                    { name: 'VB.NET / Application Dev', level: 70, category: 'Application Dev' },
+                    { name: 'Git / Version Control', level: 80, category: 'Development Tools' },
+                    { name: 'MongoDB', level: 70, category: 'Database' }, 
+                    { name: 'Machine Learning (Regression & Classification)', level: 75, category: 'Data Science' }, 
+                  ],
+                  EXPERIENCE: [
+                      {
+                          role: "Frontend Web Developer Intern",
+                          company: "The Xtremist",
+                          duration: "Oct 2024 - Dec 2024",
+                          location: "Remote",
+                          details: [
+                              "Developed and maintained responsive websites using WordPress and its plugins including Elementor.",
+                              "Worked on eCommerce functionalities, integrating PayPal and optimizing checkout processes.",
+                              "Assisted in implementing SEO strategies and managing Google Ads.",
+                              "Collaborated closely with the design and marketing teams to align frontend development with business goals.",
+                              "Applied critical thinking, problem-solving, and team collaboration in daily tasks.",
+                              "Strengthened communication and team-building skills in a remote work environment." 
+                          ]
+                      },
+                      {
+                          role: "Business Analyst Intern", 
+                          company: "Cognifyz Technologies",
+                          duration: "Jun 2025 - Jul 2025",
+                          location: "Remote",
+                          details: [
+                              "Utilized Python (Jupyter Notebook) for data analysis and business intelligence tasks.",
+                              "Worked with libraries like NumPy, Pandas, Matplotlib for data manipulation and visualization.",
+                              "Contributed to projects involving data cleaning, management, and insight generation.",
+                              "Created compelling data visualizations to support informed business decisions.",
+                              "Gained practical experience in interpreting trends and presenting actionable recommendations."
+                          ]
+                      },
+                      {
+                          role: "Machine Learning with Python Intern", 
+                          company: "Vaishnav Technologies",
+                          duration: "Jul 2025 - Oct 2025",
+                          location: "Remote",
+                          details: [
+                              "Performed Exploratory Data Analysis (EDA) on COVID-19 datasets, uncovering key trends in infection rate, mortality, and geographical spread.",
+                              "Cleaned, transformed, and visualized large datasets using Python (Pandas, NumPy, Matplotlib, Seaborn) to derive actionable insights.",
+                              "Built and evaluated machine learning models (Regression & Classification) to identify factors influencing COVID-19 case patterns.",
+                              "Presented insights through clear visualizations and reports, supporting data-driven decision making."
+                          ]
+                      }
+                  ],
+                  CERTIFICATIONS: [
+                      { name: 'Digital Engineering', issuer: 'Future Skills Prime', tag: 'GOLD' },
+                      { name: 'Data Science Marketing Analytics', issuer: 'Infosys' },
+                      { name: 'Data Science Ethics', issuer: 'Michigan University' },
+                      { name: 'Data Science IBM Intro to MongoDB', issuer: 'IBM' }, 
+                      { name: 'Qlik Sense Business Analyst', issuer: 'Qlik' },
+                      { name: 'Google Analytics / Adv Google', issuer: 'Google' },
+                      { name: 'Microsoft Power BI', issuer: 'Nasscom Associate' },
+                  ],
+                  PROJECTS: [
+                    {
+                      id: 1,
+                      name: 'Automated E-Portfolio System',
+                      tags: ['VB.NET', 'SQL Server', 'Application Dev', 'Report Generation'],
+                      description: 'Desktop-based application developed using VB.NET (front-end) and SQL Server (back-end). Designed to help students and professionals create, manage, and present structured digital portfolios. Features a user-friendly interface for easy data entry and includes a Report Generation Module.',
+                      github: GITHUB_URL,
+                    },
+                    {
+                      id: 2,
+                      name: 'Exploratory Data Analysis on Global COVID-19 Trends',
+                      tags: ['Python', 'EDA', 'ML', 'Data Viz'],
+                      description: 'Performed Exploratory Data Analysis (EDA) on large COVID-19 datasets to identify trends in infection growth, mortality rates, and regional case distribution. Built and evaluated predictive machine learning models to forecast case patterns.',
+                      github: GITHUB_URL,
+                    }
+                  ],
+                  ADDITIONAL_INSIGHTS: [
+                      "Balanced academic achievement with hands-on technical expertise in data analytics and development.",
+                      "Engaged in collaborative, team-based projects to deliver innovative solutions.",
+                      "Pursued creative interests such as design to foster problem-solving and visual thinking.",
+                      "Actively involved in community service and volunteering initiatives.",
+                      "Committed to continuous personal and professional growth through learning and upskilling.",
+                      "Demonstrated adaptability, leadership, and a strong drive for excellence across diverse domains."
+                  ]
+              };
+              setData(RAW_DATA);
+              setIsLoading(false);
+            }, 1000); // 1 second loading delay
+
+            return () => clearTimeout(timer);
+          }, []);
+
+
+          const allTags = data.PROJECTS.flatMap(p => p.tags);
+          const availableTags = useMemo(() => ['All', ...new Set(allTags)], [data.PROJECTS]);
+
+          const filteredProjects = useMemo(() => {
+            if (filterTag === 'All') return data.PROJECTS;
+            return data.PROJECTS.filter(p => p.tags.includes(filterTag));
+          }, [filterTag, data.PROJECTS]);
+
+          const RenderContent = () => {
+            if (isLoading && activeSection !== 'home') {
+                return <LoadingState />;
+            }
+            
+            switch (activeSection) {
+              case 'about':
+                return (
+                  <div className="space-y-8 text-gray-300">
+                    <p className="text-lg font-semibold mb-4 border-b border-gray-700 pb-2" style={{color: 'var(--color-primary-base)'}}>Professional Summary</p>
+                    <p className="leading-relaxed indent-8">
+                      Dynamic and results-driven professional with experience as a **Frontend Web Developer Intern** at The Xtremist and **Machine Learning with Python Intern** at Vaishnav Technologies. Skilled in WordPress development, SEO analysis, custom theme creation, and optimizing user experience. Aspiring Data Analyst with solid knowledge of **SQL, Excel, Power BI, and Python (Pandas, NumPy, Matplotlib)**, supported by hands-on EDA and machine learning project experience. A fast learner with strong problem-solving abilities, committed to transforming raw data into actionable insights. Eager to contribute to innovative teams and grow across web development, analytics, and data-driven roles.
+                    </p>
+                    <div className="mt-6">
+                        <p className="text-lg font-semibold mb-4 border-b border-gray-700 pb-2" style={{color: 'var(--color-primary-base)'}}>Work Experience</p>
+                        <div className="space-y-6">
+                            {data.EXPERIENCE.map((job, index) => (
+                                <ExperienceEntry key={index} {...job} />
+                            ))}
+                        </div>
+                    </div>
+                    {/* Education Section */}
+                    <div className="mt-6 pt-4 border-t border-gray-700">
+                        <p className="text-lg font-semibold mb-4 border-b border-gray-700 pb-2" style={{color: 'var(--color-primary-base)'}}>Education</p>
+                        <div className="space-y-4 text-gray-300">
+                            <p className="font-bold">Bachelor of Computer Application (BCA - Data Analytics Specialization)</p>
+                            <div className="flex justify-between text-sm">
+                                <span>Kristu Jayanti University</span>
+                                <span className="font-mono">Aug 2023 - Apr 2026</span>
+                            </div>
+                            <ul className="list-disc list-outside ml-5 space-y-1 text-sm text-gray-400">
+                                <li>Maintaining 8.2+ SGPA</li>
+                                <li>Skilled in data analysis, visualization, and analytical problem-solving through relevant coursework.</li>
+                                <li>Proactive, fast-learning, and efficient at multitasking across academics, projects, and upskilling.</li>
+                            </ul>
+                            
+                            <p className="font-bold pt-2">St. Claret Pu College</p>
+                            <div className="flex justify-between text-sm">
+                                <span>CLASS: XII CEBA (Computer science, Economics, Business Studies, Accountancy)</span>
+                                <span className="font-mono">2021-2023 | 91%</span>
+                            </div>
+                            <ul className="list-disc list-outside ml-5 space-y-1 text-sm text-gray-400">
+                                <li>Active participation in Sports and Cultural activities.</li>
+                            </ul>
+
+                            <p className="font-bold pt-2">Sri Auronbindo Vidya Mandir</p>
+                            <div className="flex justify-between text-sm">
+                                <span>CLASS: X SSLC</span>
+                                <span className="font-mono">2014-2021 | 91%</span>
+                            </div>
+                            <ul className="list-disc list-outside ml-5 space-y-1 text-sm text-gray-400">
+                                <li>House Captain, Team Leader.</li>
+                                <li>Active participation in Sports and Cultural activities.</li>
+                            </ul>
+                        </div>
+                    </div>
+                    {/* NEW: Additional Information/Soft Skills Section */}
+                    <div className="mt-6 pt-4 border-t border-gray-700">
+                        <p className="text-lg font-semibold mb-4 border-b border-gray-700 pb-2" style={{color: 'var(--color-primary-base)'}}>Additional Insights & Soft Skills</p>
+                        <ul className="list-disc list-outside ml-5 space-y-2 text-gray-300 text-base">
+                            {data.ADDITIONAL_INSIGHTS.map((item, index) => (
+                                <li key={index} className="interactive-card p-2 rounded-lg bg-gray-800/20 hover:bg-gray-800/50 hover:border-gray-700">{item}</li>
+                            ))}
+                        </ul>
+                    </div>
+                  </div>
+                );
+
+              case 'skills':
+                return (
+                  <div className="space-y-6">
+                    <p className="text-lg font-semibold mb-6" style={{color: 'var(--color-primary-base)'}}>Analytical Skill Breakdown</p>
+                    <div className="grid md:grid-cols-2 gap-x-10 gap-y-2">
+                        {data.SKILLS.map(skill => (
+                            <SkillBar key={skill.name} name={skill.name} level={skill.level} category={skill.category} />
+                        ))}
+                    </div>
+                    
+                    <div className="mt-10 pt-4 border-t border-gray-700">
+                         <p className="text-lg font-semibold mb-4" style={{color: 'var(--color-primary-base)'}}>Certifications & Courses</p>
+                         <div className="grid md:grid-cols-3 gap-4">
+                            {data.CERTIFICATIONS.map((cert, index) => (
+                                <div key={index} className="interactive-card p-3 rounded-lg bg-gray-800/50 border border-gray-700/50 hover:border-blue-400 hover:shadow-blue-500/10 text-sm">
+                                    <p className="font-bold text-gray-200">{cert.name}</p>
+                                    <p className="text-xs text-gray-500">{cert.issuer}</p>
+                                    {cert.tag && <span className="text-xs font-mono px-1 bg-yellow-600/30 text-yellow-300 rounded mt-1 inline-block">{cert.tag}</span>}
+                                </div>
+                            ))}
+                         </div>
+                    </div>
+                    <p className="text-gray-500 text-sm mt-8 border-t border-gray-700 pt-4">
+                        * Proficiency levels are self-assessed based on hands-on project experience in data analytics and web development.
+                    </p>
+                  </div>
+                );
+
+              case 'projects':
+                return (
+                  <div className="space-y-6">
+                    <p className="text-lg font-semibold " style={{color: 'var(--color-primary-base)'}}>Project Portfolio ({filterTag} Projects)</p>
+                    <div className="flex flex-wrap gap-2 mb-6 border-b border-gray-700 pb-4">
+                      <span className="text-gray-400 mr-2 font-mono">Filter by Tag:</span>
+                      {availableTags.map(tag => (
+                        <button
+                          key={tag}
+                          onClick={() => setFilterTag(tag)}
+                          className={`interactive-card px-3 py-1 text-sm rounded-full transition-colors duration-200 font-medium ${
+                            filterTag === tag
+                              ? 'bg-cyan-500 text-gray-900 shadow-md'
+                              : 'text-gray-300 hover:bg-cyan-700/50'
+                          }`}
+                          style={{backgroundColor: filterTag === tag ? 'var(--color-primary-base)' : 'var(--bg-card)', color: filterTag === tag ? 'var(--bg-base)' : 'var(--color-primary-base)'}}
+                        >
+                          {tag}
+                        </button>
+                      ))}
+                    </div>
+                    <div className="grid md:grid-cols-2 gap-8">
+                      {filteredProjects.map(p => (
+                        <ProjectCard key={p.id} project={p} />
+                      ))}
+                    </div>
+                    {filteredProjects.length === 0 && (
+                        <p className="text-red-400 p-4 bg-gray-800/50 rounded-lg">No projects found for tag: {filterTag}</p>
+                    )}
+                  </div>
+                );
+
+              case 'contact':
+                return (
+                  <div className="space-y-6 p-6 border border-gray-700 rounded-xl" style={{backgroundColor: 'var(--bg-header)'}}>
+                    <p className="text-lg font-semibold mb-4" style={{color: 'var(--color-primary-base)'}}>Contact Information</p>
+                    <div className="text-gray-300 leading-relaxed space-y-4">
+                      <p className="flex items-center">
+                        <span className="w-24 font-bold text-gray-400">Email:</span>
+                        <a href={`mailto:${CONTACT_EMAIL}`} className="text-cyan-400 hover:underline font-mono">{CONTACT_EMAIL}</a>
+                      </p>
+                      <p className="flex items-center">
+                        <span className="w-24 font-bold text-gray-400">Phone:</span>
+                        <span className="font-mono">{CONTACT_PHONE}</span>
+                      </p>
+                      <p className="flex items-center">
+                        <span className="w-24 font-bold text-gray-400">LinkedIn:</span>
+                        <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer" className="text-cyan-400 hover:underline font-mono">{LINKEDIN_URL}</a>
+                      </p>
+                      <p className="flex items-center">
+                        <span className="w-24 font-bold text-gray-400">GitHub:</span>
+                        <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer" className="text-cyan-400 hover:underline font-mono">{GITHUB_URL}</a>
+                      </p>
+                      <p className="flex items-center">
+                        <span className="w-24 font-bold text-gray-400">Resume:</span>
+                        <a href={RESUME_URL} target="_blank" rel="noopener noreferrer" className="text-cyan-400 hover:underline font-mono">Download PDF (Placeholder)</a>
+                      </p>
+                    </div>
+                  </div>
+                );
+
+              case 'home':
+              default:
+                return (
+                  <div className="space-y-8">
+                    {/* ENHANCEMENT: Name/Role container with hover effect and padding */}
+                    <div className="interactive-card p-4 md:p-6 rounded-lg border border-gray-700/50" 
+                         style={{backgroundColor: 'var(--bg-card)'}}>
+                        {/* Name is on its own line */}
+                        <div className="text-5xl md:text-6xl font-extrabold text-white leading-tight md:leading-none">
+                            <h1 className="glitch-text uppercase">KARTHIKEYAN K</h1>
+                        </div>
+                        
+                        {/* Role is on the line below, horizontally aligned (single line text) */}
+                        <div className="text-lg md:text-xl text-gray-300 font-mono mt-2 md:mt-1 py-2">
+                            <span style={{color: 'var(--color-primary-base)'}} className="font-bold">{'<Role>'}</span> Front-end Web Developer / Data Analyst / Data Scientist Intern <span style={{color: 'var(--color-primary-base)'}} className="font-bold">{'</Role>'}</span>
+                        </div>
+                    </div>
+                    
+                    <p className="text-gray-400 max-w-2xl text-lg pt-4">
+                      Dynamic professional skilled in **Frontend Web Development** and **Data Analytics**. I leverage **Python, SQL, and Power BI** to translate complex data into clear, actionable business strategies. Committed to delivering visually appealing and technically sound solutions.
+                    </p>
+                    <div className="flex space-x-4 pt-4 mb-8">
+                        {/* LinkedIn Button with Brand Color (FIXED SVG) */}
+                        <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer" className="interactive-card px-4 py-2 rounded-lg font-semibold shadow-md flex items-center space-x-2 btn-linkedin">
+                           <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                             <path d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854V1.146zm4.943 12.248V6.169h-2.146v7.225h2.146zm-2.146-8.232c.224 0 .42-.194.42-.42 0-.224-.196-.42-.42-.42-.225 0-.42.196-.42.42 0 .226.195.42.42.42zm4.72 8.232V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.867 0 1.215.556 1.215 1.353v3.864h2.146v-5.381c0-.776-.145-1.552-.593-2.015-.44-.458-1.077-.73-1.631-.73-.448 0-.806.262-1.254.732V6.169h-2.146v7.225h2.146z"/>
+                           </svg>
+                            <span>LinkedIn</span>
+                        </a>
+                        
+                        {/* GitHub Button with Brand Color */}
+                        <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer" className="interactive-card px-4 py-2 rounded-lg font-semibold shadow-md flex items-center space-x-2 btn-github">
+                           <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                             <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.03 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8"/>
+                           </svg>
+                            <span>GitHub</span>
+                        </a>
+                    </div>
+
+                    {/* LLM Feature Integration */}
+                    <JobAnalyzer profileData={data} />
+                  </div>
+                );
+            }
+          };
+
+          return (
+            <div className="min-h-screen text-gray-100 font-sans p-4 md:p-10 flex flex-col items-center">
+              
+              {/* --- NEW: TOP-RIGHT THEME SWITCHER DROPDOWN --- */}
+              <ThemeSwitcher currentTheme={theme} onThemeChange={setTheme} options={THEME_SELECTION_OPTIONS} />
+              
+              {/* Navigation Tabs (Simplified and Clean) */}
+              <nav className="flex space-x-1 p-1 rounded-full shadow-lg transition duration-500 mb-4 sticky top-4 z-10"
+                   style={{backgroundColor: 'var(--bg-header)', borderColor: 'var(--color-primary-base)', marginRight: '8rem'}}> 
+                {[
+                  { id: 'home', label: 'Home' },
+                  { id: 'about', label: 'Profile & Experience' },
+                  { id: 'skills', label: 'Technical Skills' },
+                  { id: 'projects', label: 'Projects' },
+                  { id: 'contact', label: 'Contact' }
+                ].map(({ id, label }) => (
+                  <button
+                    key={id}
+                    onClick={() => setActiveSection(id)}
+                    className={`interactive-card px-5 py-2 text-sm md:text-base rounded-full transition-all duration-300 font-semibold ${
+                      activeSection === id
+                        ? 'text-gray-900 shadow-md'
+                        : 'text-gray-300 hover:bg-opacity-50'
+                    }`}
+                    style={{backgroundColor: activeSection === id ? 'var(--color-primary-base)' : 'transparent', color: activeSection === id ? 'var(--bg-base)' : 'var(--color-primary-base)'}}
+                  >
+                    {label}
+                  </button>
+                ))}
+              </nav>
+
+              {/* Main Dashboard Interface */}
+              <DashboardView title={activeSection.toUpperCase()}>
+                {RenderContent()}
+              </DashboardView>
+
+              <footer className="text-center text-sm text-gray-600 mt-8 p-4">
+                &copy; 2025 Karthikeyan K. Designed with a high-tech data stream aesthetic.
+              </footer>
+            </div>
+          );
+        };
+
+        // Render the application
+        const container = document.getElementById('root');
+        const root = ReactDOM.createRoot(container);
+        root.render(<App />);
+    </script>
+</body>
+</html>
