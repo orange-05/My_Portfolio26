@@ -3,13 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Karthikeyan K Portfolio</title>
+    <title>Karthikeyan Portfolio</title>
     <!-- Load Tailwind CSS via CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="[https://cdn.tailwindcss.com](https://cdn.tailwindcss.com)"></script>
     <!-- Load React, ReactDOM, and Babel for JSX compilation -->
-    <script src="https://unpkg.com/react@18/umd/react.development.js" crossorigin></script>
-    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js" crossorigin></script>
-    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <script src="[https://unpkg.com/react@18/umd/react.development.js](https://unpkg.com/react@18/umd/react.development.js)" crossorigin></script>
+    <script src="[https://unpkg.com/react-dom@18/umd/react-dom.development.js](https://unpkg.com/react-dom@18/umd/react-dom.development.js)" crossorigin></script>
+    <script src="[https://unpkg.com/@babel/standalone/babel.min.js](https://unpkg.com/@babel/standalone/babel.min.js)"></script>
     
     <style>
         /* Define Inter font and set fallback */
@@ -26,8 +26,6 @@
             --bg-base: #05081a; /* Deep Black/Blue */
             --bg-card: #0f172a; /* Darker Blue/Gray */
             --bg-header: #1e293b; /* Header/Accent Blue */
-            --color-text-base: #E5E7EB; /* Light Gray */
-            --color-text-dark: #FFFFFF; /* White */
         }
         
         /* 2. DARK_ELEGANCE (Black/Gold/Red) */
@@ -37,8 +35,6 @@
             --bg-base: #000000;
             --bg-card: #141414;
             --bg-header: #202020;
-            --color-text-base: #E5E7EB; 
-            --color-text-dark: #FFFFFF; 
         }
 
         /* 3. STANDARD_MONOCHROME (New Black and White) */
@@ -48,8 +44,6 @@
             --bg-base: #141414; /* Deep Charcoal */
             --bg-card: #0A0A0A; /* Blacker Card */
             --bg-header: #292929; /* Light Charcoal Header */
-            --color-text-base: #CCCCCC; /* Light Gray */
-            --color-text-dark: #FFFFFF; 
         }
 
         /* 4. GRUNGE_GRAY (Charcoal/Orange) */
@@ -59,8 +53,6 @@
             --bg-base: #141414; /* Charcoal */
             --bg-card: #212121;
             --bg-header: #303030;
-            --color-text-base: #D1D5DB; 
-            --color-text-dark: #FFFFFF; 
         }
 
         /* 5. FOREST_NIGHT (Deep Green/Emerald) */
@@ -70,8 +62,6 @@
             --bg-base: #061706; /* Deep Forest Green */
             --bg-card: #1C331C;
             --bg-header: #2D4C2D;
-            --color-text-base: #E5E7EB;
-            --color-text-dark: #FFFFFF; 
         }
 
 
@@ -213,6 +203,13 @@
             background-color: #40464d !important; /* Slightly lighter on hover */
             box-shadow: 0 0 10px rgba(36, 41, 47, 0.6);
         }
+        
+        /* Match Score Styling */
+        .score-bar {
+            height: 10px;
+            border-radius: 5px;
+            transition: width 1s ease-out;
+        }
     </style>
 </head>
 <body class="bg-gray-950">
@@ -253,7 +250,7 @@
 
         // --- GEMINI API Configuration and Utilities (unchanged) ---
         const API_KEY = ""; 
-        const API_URL_BASE = 'https://generativelanguage.googleapis.com/v1beta/models/';
+        const API_URL_BASE = '[https://generativelanguage.googleapis.com/v1beta/models/](https://generativelanguage.googleapis.com/v1beta/models/)';
         const MODEL_NAME = 'gemini-2.5-flash-preview-09-2025';
 
         // Utility for robust API fetching with exponential backoff
@@ -279,8 +276,8 @@
         const CONTACT_EMAIL = "karthikeyankkarthik7@gmail.com";
         const CONTACT_PHONE = "9916525818"; 
         const RESUME_URL = "#"; 
-        const LINKEDIN_URL = "https://www.linkedin.com/in/karthikeyan-k-87050a290";
-        const GITHUB_URL = "https://github.com/orange-05";
+        const LINKEDIN_URL = "[https://www.linkedin.com/in/karthikeyan-k-87050a290](https://www.linkedin.com/in/karthikeyan-k-87050a290)";
+        const GITHUB_URL = "[https://github.com/orange-05](https://github.com/orange-05)";
 
         // Raw data to be loaded asynchronously
         const RAW_DATA = {
@@ -436,7 +433,7 @@
               ))}
             </div>
             <a href={project.github} target="_blank" rel="noopener noreferrer" className="inline-flex items-center text-blue-400 hover:text-blue-300 text-sm font-semibold transition-colors">
-              <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4 mr-1" viewBox="0 0 20 20" fill="currentColor">
+              <svg xmlns="[http://www.w3.org/2000/svg](http://www.w3.org/2000/svg)" className="h-4 w-4 mr-1" viewBox="0 0 20 20" fill="currentColor">
                 <path fillRule="evenodd" d="M10 2a8 8 0 100 16 8 8 0 000-16zM6.5 14.5a.5.5 0 010-1h7a.5.5 0 010 1h-7zM7.79 9.21a.5.5 0 010-.71l3.5-3.5a.5.5 0 01.71 0l3.5 3.5a.5.5 0 01-.71.71L12 6.41V13.5a.5.5 0 01-1 0V6.41l-2.79 2.79a.5.5 0 01-.71 0z" clipRule="evenodd" />
               </svg>
               View Repository
@@ -506,12 +503,38 @@
                 **User Profile Data:**
                 ${userProfileString}
 
-                Your analysis MUST be structured into three main sections:
-                1. **Core Match Analysis**: A brief, single-paragraph summary of the overall fit (Weak, Moderate, Strong).
-                2. **Key Skill Alignment**: A bulleted list showing 3-5 key required skills from the JD and which of the user's current skills/experience directly match or support them.
-                3. **Application Keyword Suggestions**: A bulleted list of 3-5 high-impact keywords/phrases from the JD that the user should emphasize in their resume/cover letter (e.g., 'Data Visualization Excellence', 'Scalable WordPress Management').
+                Your analysis MUST be formatted strictly as a JSON object, adhering to the schema provided in the generation configuration. Do not output any markdown text outside of the JSON block.`;
 
-                Only output the analysis text in Markdown format, do not include any other introductory or concluding remarks.`;
+                const RESPONSE_SCHEMA = {
+                    type: "OBJECT",
+                    properties: {
+                        OverallMatchPercentage: {
+                            type: "INTEGER",
+                            description: "A single percentage score (0-100) representing the overall fit of the user's background to the job description."
+                        },
+                        CoreMatchAnalysis: {
+                            type: "STRING",
+                            description: "A brief, single-paragraph summary of the overall fit (e.g., 'Strong Match,' 'Moderate Fit,' etc.)."
+                        },
+                        SkillMatches: {
+                            type: "ARRAY",
+                            description: "A list of key skills required by the JD that the user's experience directly matches or supports.",
+                            items: {
+                                type: "OBJECT",
+                                properties: {
+                                    SkillRequired: { type: "STRING" },
+                                    EvidenceFromProfile: { type: "STRING" }
+                                }
+                            }
+                        },
+                        KeywordSuggestions: {
+                            type: "ARRAY",
+                            description: "A list of 3-5 high-impact keywords/phrases from the JD the user should emphasize.",
+                            items: { type: "STRING" }
+                        }
+                    },
+                    required: ["OverallMatchPercentage", "CoreMatchAnalysis", "SkillMatches", "KeywordSuggestions"]
+                };
 
                 const userQuery = `Analyze the following Job Description:\n\n${jdInput}`;
                 const apiUrl = `${API_URL_BASE}${MODEL_NAME}:generateContent?key=${API_KEY}`;
@@ -519,7 +542,11 @@
                 const payload = {
                     contents: [{ parts: [{ text: userQuery }] }],
                     systemInstruction: { parts: [{ text: systemPrompt }] },
-                    tools: [{ "google_search": {} }],
+                    config: {
+                        responseMimeType: "application/json",
+                        responseSchema: RESPONSE_SCHEMA,
+                        tools: [{ "google_search": {} }]
+                    },
                 };
 
                 try {
@@ -534,25 +561,41 @@
                     }
 
                     const result = await response.json();
-                    const text = result.candidates?.[0]?.content?.parts?.[0]?.text || "Analysis failed to produce text.";
                     
-                    let sources = [];
-                    const groundingMetadata = result.candidates?.[0]?.groundingMetadata;
-                    if (groundingMetadata && groundingMetadata.groundingAttributions) {
-                        sources = groundingMetadata.groundingAttributions.map(attr => ({
-                            uri: attr.web?.uri,
-                            title: attr.web?.title,
-                        })).filter(s => s.uri && s.title);
-                    }
+                    // The text part will contain the JSON string
+                    let jsonString = result.candidates?.[0]?.content?.parts?.[0]?.text;
 
-                    setAnalysisResult({ text, sources });
+                    if (!jsonString) {
+                         throw new Error("API response was empty or incorrectly formatted.");
+                    }
+                    
+                    // FIX: Strip markdown quotes (```json\n...\n```) which cause SyntaxError
+                    const cleanJsonString = jsonString.replace(/```json\n|\n```/g, '').trim();
+                    
+                    const parsedJson = JSON.parse(cleanJsonString);
+
+                    // Successfully parsed structured data
+                    setAnalysisResult(parsedJson);
 
                 } catch (err) {
                     console.error("Gemini API Error:", err);
-                    setError("Failed to connect to the AI analyst. Please try again.");
+                    setError("Failed to connect to the AI analyst or parse JSON result. Ensure you are running from a deployed public URL.");
                 } finally {
                     setAiLoading(false);
                 }
+            };
+
+            const MatchBar = ({ percentage }) => {
+                const barColor = percentage >= 80 ? '#34D399' : (percentage >= 50 ? '#FBBF24' : '#F87171');
+                return (
+                    <div className="mt-2 w-full bg-gray-700 rounded-full">
+                        <div 
+                            className="score-bar" 
+                            style={{ width: `${percentage}%`, backgroundColor: barColor }}
+                            title={`${percentage}% Match`}
+                        ></div>
+                    </div>
+                );
             };
 
             return (
@@ -592,22 +635,49 @@
                         <div className="p-3 bg-red-900/50 text-red-300 border border-red-700 rounded-lg text-sm">{error}</div>
                     )}
 
+                    {/* Conditional Rendering based on analysisResult being present and valid */}
                     {analysisResult && (
                         <div className="mt-6 p-5 border rounded-lg text-gray-200" style={{backgroundColor: 'var(--bg-base)', borderColor: 'var(--color-primary-base)'}}>
-                            <h4 className="font-bold text-lg mb-3 border-b pb-2" style={{color: 'var(--color-primary-base)', borderColor: 'var(--color-secondary-base)'}}>Analysis Report:</h4>
-                            {/* Render Markdown output from LLM */}
-                            <div className="prose prose-sm max-w-none text-gray-300" dangerouslySetInnerHTML={{ __html: analysisResult.text.replace(/\n/g, '<br/>') }} />
+                            <h4 className="font-bold text-lg mb-4 pb-2 border-b" style={{color: 'var(--color-primary-base)', borderColor: 'var(--color-secondary-base)'}}>Match Analysis Report</h4>
                             
-                            {analysisResult.sources && analysisResult.sources.length > 0 && (
-                                <div className="mt-4 pt-3 border-t border-gray-700">
-                                    <p className="text-xs text-gray-500 font-mono">Sources consulted:</p>
-                                    <ul className="list-disc list-inside text-xs text-gray-600 mt-1">
-                                        {analysisResult.sources.map((source, index) => (
-                                            <li key={index}><a href={source.uri} target="_blank" rel="noopener noreferrer" className="hover:underline">{source.title || source.uri}</a></li>
-                                        ))}
-                                    </ul>
+                            {/* 1. Overall Match Percentage */}
+                            <div className="mb-6">
+                                <p className="text-sm font-semibold text-gray-300 mb-1">Overall Job Match Score:</p>
+                                <div className="flex items-center space-x-3">
+                                    {/* Defensive access of percentage */}
+                                    <span className="text-3xl font-extrabold" style={{color: 'var(--color-primary-base)'}}>{analysisResult.OverallMatchPercentage || 'N/A'}%</span>
+                                    <MatchBar percentage={analysisResult.OverallMatchPercentage || 0} />
                                 </div>
-                            )}
+                                <p className="text-sm text-gray-400 mt-2">{analysisResult.CoreMatchAnalysis}</p>
+                            </div>
+
+                            {/* 2. Key Skill Alignment Table */}
+                            <div className="mb-6">
+                                <p className="text-sm font-semibold text-gray-300 mb-3" style={{color: 'var(--color-primary-base)'}}>Key Skill Alignment:</p>
+                                <div className="space-y-3">
+                                    {/* FIX: Check if SkillMatches is an array before mapping */}
+                                    {Array.isArray(analysisResult.SkillMatches) && analysisResult.SkillMatches.map((match, index) => (
+                                        <div key={index} className="p-3 rounded-lg border border-gray-700/50" style={{backgroundColor: 'var(--bg-header)'}}>
+                                            <p className="font-bold text-sm" style={{color: 'var(--color-secondary-base)'}}>{match.SkillRequired}</p>
+                                            <p className="text-xs text-gray-400 mt-1">
+                                                <span className="text-gray-500">Evidence:</span> {match.EvidenceFromProfile}
+                                            </p>
+                                        </div>
+                                    ))}
+                                </div>
+                            </div>
+                            
+                             {/* 3. Keyword Suggestions */}
+                            <div className="mb-2">
+                                <p className="text-sm font-semibold text-gray-300 mb-3" style={{color: 'var(--color-primary-base)'}}>Application Keyword Suggestions:</p>
+                                <div className="flex flex-wrap gap-2">
+                                    {Array.isArray(analysisResult.KeywordSuggestions) && analysisResult.KeywordSuggestions.map((keyword, index) => (
+                                        <span key={index} className="px-3 py-1 text-xs font-mono rounded-full bg-yellow-600/30 text-yellow-300 border border-yellow-500/50">
+                                            {keyword}
+                                        </span>
+                                    ))}
+                                </div>
+                            </div>
                         </div>
                     )}
                 </div>
@@ -920,7 +990,7 @@
                     <div className="flex space-x-4 pt-4 mb-8">
                         {/* LinkedIn Button with Brand Color (FIXED SVG) */}
                         <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer" className="interactive-card px-4 py-2 rounded-lg font-semibold shadow-md flex items-center space-x-2 btn-linkedin">
-                           <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                           <svg xmlns="[http://www.w3.org/2000/svg](http://www.w3.org/2000/svg)" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
                              <path d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854V1.146zm4.943 12.248V6.169h-2.146v7.225h2.146zm-2.146-8.232c.224 0 .42-.194.42-.42 0-.224-.196-.42-.42-.42-.225 0-.42.196-.42.42 0 .226.195.42.42.42zm4.72 8.232V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.867 0 1.215.556 1.215 1.353v3.864h2.146v-5.381c0-.776-.145-1.552-.593-2.015-.44-.458-1.077-.73-1.631-.73-.448 0-.806.262-1.254.732V6.169h-2.146v7.225h2.146z"/>
                            </svg>
                             <span>LinkedIn</span>
@@ -928,7 +998,7 @@
                         
                         {/* GitHub Button with Brand Color */}
                         <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer" className="interactive-card px-4 py-2 rounded-lg font-semibold shadow-md flex items-center space-x-2 btn-github">
-                           <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                           <svg xmlns="[http://www.w3.org/2000/svg](http://www.w3.org/2000/svg)" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
                              <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.03 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8"/>
                            </svg>
                             <span>GitHub</span>
@@ -986,9 +1056,16 @@
         };
 
         // Render the application
-        const container = document.getElementById('root');
-        const root = ReactDOM.createRoot(container);
-        root.render(<App />);
+        window.onload = function() {
+            const container = document.getElementById('root');
+            // This robust check guarantees React DOM exists before calling createRoot
+            if (container && window.ReactDOM) {
+                const root = ReactDOM.createRoot(container);
+                root.render(<App />);
+            } else {
+                console.error("React DOM failed to load before execution.");
+            }
+        };
     </script>
 </body>
 </html>
