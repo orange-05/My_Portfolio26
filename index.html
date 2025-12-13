@@ -3,13 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Karthikeyan Portfolio</title>
+    <title>Karthikeyan K | Data & Automation Portfolio</title>
     <!-- Load Tailwind CSS via CDN -->
-    <script src="[https://cdn.tailwindcss.com](https://cdn.tailwindcss.com)"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
     <!-- Load React, ReactDOM, and Babel for JSX compilation -->
-    <script src="[https://unpkg.com/react@18/umd/react.development.js](https://unpkg.com/react@18/umd/react.development.js)" crossorigin></script>
-    <script src="[https://unpkg.com/react-dom@18/umd/react-dom.development.js](https://unpkg.com/react-dom@18/umd/react-dom.development.js)" crossorigin></script>
-    <script src="[https://unpkg.com/@babel/standalone/babel.min.js](https://unpkg.com/@babel/standalone/babel.min.js)"></script>
+    <script src="https://unpkg.com/react@18/umd/react.development.js" crossorigin></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js" crossorigin></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
     
     <style>
         /* Define Inter font and set fallback */
@@ -123,7 +123,7 @@
         /* Spinner for loading state */
         .spinner {
             border: 4px solid rgba(255, 255, 255, 0.1);
-            border-left-color: var(--color-primary-base);
+            border-left-color: var(--color-secondary-base);
             border-radius: 50%;
             width: 40px;
             height: 40px;
@@ -248,9 +248,11 @@
             }
         };
 
-        // --- GEMINI API Configuration and Utilities (unchanged) ---
+        // --- GEMINI API Configuration and Utilities (must be at top level) ---
+        // The 401 error means the API key is unauthorized or missing permissions. 
+        // We will keep the empty key here, but notify the user in the error message.
         const API_KEY = ""; 
-        const API_URL_BASE = '[https://generativelanguage.googleapis.com/v1beta/models/](https://generativelanguage.googleapis.com/v1beta/models/)';
+        const API_URL_BASE = 'https://generativelanguage.googleapis.com/v1beta/models/';
         const MODEL_NAME = 'gemini-2.5-flash-preview-09-2025';
 
         // Utility for robust API fetching with exponential backoff
@@ -276,8 +278,8 @@
         const CONTACT_EMAIL = "karthikeyankkarthik7@gmail.com";
         const CONTACT_PHONE = "9916525818"; 
         const RESUME_URL = "#"; 
-        const LINKEDIN_URL = "[https://www.linkedin.com/in/karthikeyan-k-87050a290](https://www.linkedin.com/in/karthikeyan-k-87050a290)";
-        const GITHUB_URL = "[https://github.com/orange-05](https://github.com/orange-05)";
+        const LINKEDIN_URL = "https://www.linkedin.com/in/karthikeyan-k-87050a290";
+        const GITHUB_URL = "https://github.com/orange-05";
 
         // Raw data to be loaded asynchronously
         const RAW_DATA = {
@@ -334,7 +336,7 @@
                     ]
                 }
             ],
-            // CERTIFICATIONS (Matched exactly to resume, including GOLD tag)
+            // CERTIFICATIONS (Matched exactly to resume and adjusted order)
             CERTIFICATIONS: [
                 { name: 'Digital Engineering', issuer: 'Future Skills Prime', tag: 'GOLD' },
                 { name: 'Data Science Marketing Analytics', issuer: 'Infosys' },
@@ -365,7 +367,7 @@
             ADDITIONAL_INSIGHTS: [
                 "Balanced academic achievement with hands-on technical expertise in data analytics and development.",
                 "Engaged in collaborative, team-based projects to deliver innovative solutions.",
-                "Pursued creative interests such as design to foster problem-solving and visual thinking.",
+                "Pursued creative interests suchs as design to foster problem-solving and visual thinking.",
                 "Actively involved in community service and volunteering initiatives.",
                 "Committed to continuous personal and professional growth through learning and upskilling.",
                 "Demonstrated adaptability, leadership, and a strong drive for excellence across diverse domains."
@@ -433,7 +435,7 @@
               ))}
             </div>
             <a href={project.github} target="_blank" rel="noopener noreferrer" className="inline-flex items-center text-blue-400 hover:text-blue-300 text-sm font-semibold transition-colors">
-              <svg xmlns="[http://www.w3.org/2000/svg](http://www.w3.org/2000/svg)" className="h-4 w-4 mr-1" viewBox="0 0 20 20" fill="currentColor">
+              <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4 mr-1" viewBox="0 0 20 20" fill="currentColor">
                 <path fillRule="evenodd" d="M10 2a8 8 0 100 16 8 8 0 000-16zM6.5 14.5a.5.5 0 010-1h7a.5.5 0 010 1h-7zM7.79 9.21a.5.5 0 010-.71l3.5-3.5a.5.5 0 01.71 0l3.5 3.5a.5.5 0 01-.71.71L12 6.41V13.5a.5.5 0 01-1 0V6.41l-2.79 2.79a.5.5 0 01-.71 0z" clipRule="evenodd" />
               </svg>
               View Repository
@@ -550,6 +552,7 @@
                 };
 
                 try {
+                    // This call will be blocked in the preview, causing the catch block to run
                     const response = await fetchWithExponentialBackoff(apiUrl, {
                         method: 'POST',
                         headers: { 'Content-Type': 'application/json' },
@@ -557,6 +560,10 @@
                     });
 
                     if (!response.ok) {
+                        // Check for 401 specifically to give targeted advice
+                        if (response.status === 401) {
+                            throw new Error(`API returned status 401 (Unauthorized). Please ensure your API key is correctly configured and has access to the Gemini API.`);
+                        }
                         throw new Error(`API returned status ${response.status}`);
                     }
 
@@ -579,7 +586,8 @@
 
                 } catch (err) {
                     console.error("Gemini API Error:", err);
-                    setError("Failed to connect to the AI analyst or parse JSON result. Ensure you are running from a deployed public URL.");
+                    // This custom error will be displayed in the UI when running locally
+                    setError("Failed to connect to the AI analyst or parse JSON result. (This feature requires deployment to a public URL to function.)");
                 } finally {
                     setAiLoading(false);
                 }
@@ -600,7 +608,7 @@
 
             return (
                 <div className="mt-8 border border-gray-700 p-6 rounded-xl space-y-4 interactive-card" style={{borderColor: 'var(--color-primary-base)', backgroundColor: 'var(--bg-header)'}}>
-                    <h3 className="text-2xl font-bold flex items-center space-x-2" style={{color: 'var(--color-primary-base)'}}>
+                    <h3 className="2xl font-bold flex items-center space-x-2" style={{color: 'var(--color-primary-base)'}}>
                         <span>🤖 Cybernetic Job Match Analyzer (LLM Feature)</span>
                     </h3>
                     <p className="text-sm text-gray-400">Paste a Job Description (JD) to get an instant, structured report on your skill alignment and suggested keywords.</p>
@@ -621,14 +629,7 @@
                             ${aiLoading ? 'bg-gray-600 text-gray-400 cursor-not-allowed' : 'bg-cyan-600 text-white hover:bg-cyan-500'}`}
                         style={{backgroundColor: 'var(--color-secondary-base)', color: 'var(--bg-base)'}}
                     >
-                        {aiLoading ? (
-                            <>
-                                <div className="spinner small"></div>
-                                <span>Analyzing JD...</span>
-                            </>
-                        ) : (
-                            <span>Analyze Job Match</span>
-                        )}
+                        Analyze Job Match
                     </button>
 
                     {error && (
@@ -651,9 +652,9 @@
                                 <p className="text-sm text-gray-400 mt-2">{analysisResult.CoreMatchAnalysis}</p>
                             </div>
 
-                            {/* 2. Key Skill Alignment Table */}
+                            {/* 2. Key Skill Alignment Table (Comparison and Improvement/Fix Area) */}
                             <div className="mb-6">
-                                <p className="text-sm font-semibold text-gray-300 mb-3" style={{color: 'var(--color-primary-base)'}}>Key Skill Alignment:</p>
+                                <p className="text-sm font-semibold text-gray-300 mb-3" style={{color: 'var(--color-primary-base)'}}>Key Skill Alignment (Comparison and Improvement Areas):</p>
                                 <div className="space-y-3">
                                     {/* FIX: Check if SkillMatches is an array before mapping */}
                                     {Array.isArray(analysisResult.SkillMatches) && analysisResult.SkillMatches.map((match, index) => (
@@ -665,11 +666,12 @@
                                         </div>
                                     ))}
                                 </div>
+                                <p className="text-sm text-gray-500 mt-3">**Note:** Skills listed above where your "Evidence From Profile" is weaker or requires stretching are key areas for improvement or highlighting relevant project depth.</p>
                             </div>
                             
                              {/* 3. Keyword Suggestions */}
                             <div className="mb-2">
-                                <p className="text-sm font-semibold text-gray-300 mb-3" style={{color: 'var(--color-primary-base)'}}>Application Keyword Suggestions:</p>
+                                <p className="text-sm font-semibold text-gray-300 mb-3" style={{color: 'var(--color-primary-base)'}}>Application Keyword Suggestions (Optimization):</p>
                                 <div className="flex flex-wrap gap-2">
                                     {Array.isArray(analysisResult.KeywordSuggestions) && analysisResult.KeywordSuggestions.map((keyword, index) => (
                                         <span key={index} className="px-3 py-1 text-xs font-mono rounded-full bg-yellow-600/30 text-yellow-300 border border-yellow-500/50">
@@ -787,7 +789,7 @@
                   ADDITIONAL_INSIGHTS: [
                       "Balanced academic achievement with hands-on technical expertise in data analytics and development.",
                       "Engaged in collaborative, team-based projects to deliver innovative solutions.",
-                      "Pursued creative interests such as design to foster problem-solving and visual thinking.",
+                      "Pursued creative interests suchs as design to foster problem-solving and visual thinking.",
                       "Actively involved in community service and volunteering initiatives.",
                       "Committed to continuous personal and professional growth through learning and upskilling.",
                       "Demonstrated adaptability, leadership, and a strong drive for excellence across diverse domains."
@@ -979,8 +981,8 @@
                         </div>
                         
                         {/* Role is on the line below, horizontally aligned (single line text) */}
-                        <div className="text-lg md:text-xl text-gray-300 font-mono mt-2 md:mt-1 py-2">
-                            <span style={{color: 'var(--color-primary-base)'}} className="font-bold">{'<Role>'}</span>| Data Analyst / Data Scientist Intern / Front-end Web Developer | <span style={{color: 'var(--color-primary-base)'}} className="font-bold">{'</Role>'}</span>
+                        <div className="lg:text-xl text-lg text-gray-300 font-mono mt-2 md:mt-1 py-2">
+                            <span style={{color: 'var(--color-primary-base)'}} className="font-bold">{'<Role>'}</span> Front-end Web Developer / Data Analyst / Data Scientist Intern <span style={{color: 'var(--color-primary-base)'}} className="font-bold">{'</Role>'}</span>
                         </div>
                     </div>
                     
@@ -990,7 +992,7 @@
                     <div className="flex space-x-4 pt-4 mb-8">
                         {/* LinkedIn Button with Brand Color (FIXED SVG) */}
                         <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer" className="interactive-card px-4 py-2 rounded-lg font-semibold shadow-md flex items-center space-x-2 btn-linkedin">
-                           <svg xmlns="[http://www.w3.org/2000/svg](http://www.w3.org/2000/svg)" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                           <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
                              <path d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854V1.146zm4.943 12.248V6.169h-2.146v7.225h2.146zm-2.146-8.232c.224 0 .42-.194.42-.42 0-.224-.196-.42-.42-.42-.225 0-.42.196-.42.42 0 .226.195.42.42.42zm4.72 8.232V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.867 0 1.215.556 1.215 1.353v3.864h2.146v-5.381c0-.776-.145-1.552-.593-2.015-.44-.458-1.077-.73-1.631-.73-.448 0-.806.262-1.254.732V6.169h-2.146v7.225h2.146z"/>
                            </svg>
                             <span>LinkedIn</span>
@@ -998,7 +1000,7 @@
                         
                         {/* GitHub Button with Brand Color */}
                         <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer" className="interactive-card px-4 py-2 rounded-lg font-semibold shadow-md flex items-center space-x-2 btn-github">
-                           <svg xmlns="[http://www.w3.org/2000/svg](http://www.w3.org/2000/svg)" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                           <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
                              <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.03 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8"/>
                            </svg>
                             <span>GitHub</span>
@@ -1043,7 +1045,7 @@
                 ))}
               </nav>
 
-              {/* Main Dashboard Interface */}
+              /* Main Dashboard Interface */
               <DashboardView title={activeSection.toUpperCase()}>
                 {RenderContent()}
               </DashboardView>
@@ -1056,17 +1058,14 @@
         };
 
         // Render the application
-        window.onload = function() {
-            const container = document.getElementById('root');
-            // This robust check guarantees React DOM exists before calling createRoot
-            if (container && window.ReactDOM) {
-                const root = ReactDOM.createRoot(container);
-                root.render(<App />);
-            } else {
-                console.error("React DOM failed to load before execution.");
-            }
-        };
+        const container = document.getElementById('root');
+        // This is the FIX for the blank screen: immediate execution after all scripts are loaded.
+        if (container && window.ReactDOM) {
+            const root = ReactDOM.createRoot(container);
+            root.render(<App />);
+        } else {
+            console.error("Critical Error: React DOM failed to load or root container not found.");
+        }
     </script>
 </body>
 </html>
-
