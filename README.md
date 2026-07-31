@@ -5,31 +5,31 @@
 ![Last Commit](https://img.shields.io/github/last-commit/orange-05/My_Portfolio26?style=for-the-badge)
 ![Repo Size](https://img.shields.io/github/repo-size/orange-05/My_Portfolio26?style=for-the-badge)
 
-> **Personal portfolio web app** — A clean, responsive showcase of projects, skills, and experience built with vanilla HTML/CSS/JS.
+> **Personal portfolio web app** -- A clean, responsive showcase of projects, skills, and experience built with vanilla HTML/CSS/JS.
 
 ---
 
-## 🌟 Overview
+## Overview
 
-**My_Portfolio26** is a lightweight, single-page portfolio website designed to present my work as a developer. No frameworks, no build steps — just clean, semantic HTML5 with modern CSS and vanilla JavaScript. Deployed on GitHub Pages.
+**My_Portfolio26** is a lightweight, single-page portfolio website designed to present my work as a developer. No frameworks, no build steps -- just clean, semantic HTML5 with modern CSS and vanilla JavaScript. Deployed on GitHub Pages.
 
 **Live Demo:** https://orange-05.github.io/My_Portfolio26/
 
 ---
 
-## ✨ Features
+## Features
 
-- **Responsive Design** — Mobile-first, works on all screen sizes
-- **Semantic HTML5** — Accessible, SEO-friendly markup
-- **Smooth Animations** — CSS transitions + IntersectionObserver scroll effects
-- **Project Showcase** — Filterable project cards with tech tags
-- **Contact Form** — Formspree/Netlify Forms integration ready
-- **Dark Mode** — System preference detection + manual toggle
-- **Performance Optimized** — No dependencies, <50KB total
+- **Responsive Design** -- Mobile-first, works on all screen sizes
+- **Semantic HTML5** -- Accessible, SEO-friendly markup
+- **Smooth Animations** -- CSS transitions + IntersectionObserver scroll effects
+- **Project Showcase** -- Filterable project cards with tech tags
+- **Contact Form** -- Formspree/Netlify Forms integration ready
+- **Dark Mode** -- System preference detection + manual toggle
+- **Performance Optimized** -- No dependencies, under 50KB total
 
 ---
 
-## 🛠 Tech Stack
+## Tech Stack
 
 | Layer | Technology |
 |-------|------------|
@@ -41,29 +41,29 @@
 
 ---
 
-## 📁 Project Structure
+## Project Structure
 
 ```text
 My_Portfolio26/
-├── index.html          # Main entry point
-├── assets/
-│   ├── css/
-│   │   ├── main.css    # Core styles
-│   │   ├── components.css  # Reusable components
-│   │   └── themes.css  # Dark/light mode
-│   ├── js/
-│   │   ├── main.js     # App initialization
-│   │   ├── navigation.js   # Smooth scroll, mobile menu
-│   │   ├── projects.js     # Project filtering/rendering
-│   │   └── theme.js        # Dark mode toggle
-│   └── images/         # Optimized WebP/AVIF assets
-├── LICENSE             # GPL-3.0
-└── README.md           # This file
++-- index.html           # Main entry point
++-- assets/
+|   +-- css/
+|   |   +-- main.css     # Core styles
+|   |   +-- components.css  # Reusable components
+|   |   +-- themes.css  # Dark/light mode
+|   +-- js/
+|   |   +-- main.js     # App initialization
+|   |   +-- navigation.js   # Smooth scroll, mobile menu
+|   |   +-- projects.js     # Project filtering/rendering
+|   |   +-- theme.js        # Dark mode toggle
+|   +-- images/         # Optimized WebP/AVIF assets
++-- LICENSE             # GPL-3.0
++-- README.md           # This file
 ```
 
 ---
 
-## 🚀 Quick Start
+## Quick Start
 
 ### Prerequisites
 - Any modern browser
@@ -85,14 +85,14 @@ npx serve .
 python -m http.server 8000
 ```
 
-Visit `http://localhost:8000` (or `5500` for Live Server).
+Visit http://localhost:8000 (or 5500 for Live Server).
 
 ---
 
-## 🎨 Customization
+## Customization
 
 ### Personal Info
-Edit `index.html` — update:
+Edit `index.html` -- update:
 - Name, title, bio in `<header>`
 - Social links in `<footer>`
 - Project data in `<section id="projects">`
@@ -126,30 +126,30 @@ const projects = [
 
 ---
 
-## 📦 Deployment
+## Deployment
 
 ### GitHub Pages (Automatic)
 1. Push to `main` branch
-2. Go to **Settings → Pages**
-3. Source: **Deploy from branch → main → / (root)**
-4. Your site: `https://orange-05.github.io/My_Portfolio26/`
+2. Go to **Settings > Pages**
+3. Source: **Deploy from branch > main > / (root)**
+4. Your site: https://orange-05.github.io/My_Portfolio26/
 
 ### Netlify / Vercel
-Connect repo → auto-detects static site → deploy.
+Connect repo -- auto-detects static site -- deploy.
 
 ---
 
-## ♿ Accessibility
+## Accessibility
 
 - Semantic landmarks (`<header>`, `<main>`, `<section>`, `<footer>`)
 - ARIA labels on interactive elements
 - Focus-visible outlines for keyboard navigation
-- Color contrast ratios ≥ 4.5:1 (WCAG AA)
+- Color contrast ratios >= 4.5:1 (WCAG AA)
 - Reduced motion support (`prefers-reduced-motion`)
 
 ---
 
-## 🤝 Contributing
+## Contributing
 
 This is a personal portfolio, but suggestions welcome!
 
@@ -161,21 +161,21 @@ This is a personal portfolio, but suggestions welcome!
 
 ---
 
-## 📄 License
+## License
 
-**GPL-3.0** — See [LICENSE](LICENSE) for details.
+**GPL-3.0** -- See [LICENSE](LICENSE) for details.
 
 > This license requires derivative works to be open source. If you use this as a template for your own portfolio, please keep it open source or contact me for alternative licensing.
 
 ---
 
-## 👤 Author
+## Author
 
 **Karthikeyan K** (BCA Analytics)
 - GitHub: [@orange-05](https://github.com/orange-05)
 - Location: Bengaluru, India
-- "Passionate Developer ✨😉"
+- "Passionate Developer"
 
 ---
 
-*Generated with care — last updated July 2026*
+*Generated with care -- last updated July 2026*
