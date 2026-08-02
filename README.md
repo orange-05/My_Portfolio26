@@ -2,8 +2,6 @@
 
 ![HTML](https://img.shields.io/badge/HTML-E34F26?style=for-the-badge&logo=html5&logoColor=white)
 ![License: GPL-3.0](https://img.shields.io/badge/License-GPL--3.0-blue.svg?style=for-the-badge)
-![Last Commit](https://img.shields.io/github/last-commit/orange-05/My_Portfolio26?style=for-the-badge)
-![Repo Size](https://img.shields.io/github/repo-size/orange-05/My_Portfolio26?style=for-the-badge)
 
 > **Personal portfolio web app** -- A clean, responsive showcase of projects, skills, and experience built with vanilla HTML/CSS/JS.
 
