@@ -1,1071 +1,803 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Karthikeyan K | Data & Automation Portfolio</title>
-    <!-- Load Tailwind CSS via CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Load React, ReactDOM, and Babel for JSX compilation -->
-    <script src="https://unpkg.com/react@18/umd/react.development.js" crossorigin></script>
-    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js" crossorigin></script>
-    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
-    
-    <style>
-        /* Define Inter font and set fallback */
-        :root {
-            font-family: 'Inter', system-ui, Avenir, Helvetica, Arial, sans-serif;
-        }
-        
-        /* --- THEME DEFINITIONS --- */
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0b0b0c">
+<title>Karthikeyan K — Data Science, ML Systems, Applied AI</title>
+<meta name="description" content="Karthikeyan K — MSc Data Science. Building ML systems, forensic LLM pipelines, and full-stack AI products. Portfolio of production-grade projects with architecture notes.">
+<meta name="author" content="Karthikeyan K">
+<link rel="canonical" href="https://orange-05.github.io/My_Portfolio26/">
 
-        /* 1. CYBERNETIC_NEON (Default) */
-        :root {
-            --color-primary-base: #00FFFF; /* Neon Cyan */
-            --color-secondary-base: #38BDF8; /* Neon Blue (Buttons/Bars) */
-            --bg-base: #05081a; /* Deep Black/Blue */
-            --bg-card: #0f172a; /* Darker Blue/Gray */
-            --bg-header: #1e293b; /* Header/Accent Blue */
-        }
-        
-        /* 2. DARK_ELEGANCE (Black/Gold/Red) */
-        .theme-dark-elegance {
-            --color-primary-base: #FFD700; /* Gold */
-            --color-secondary-base: #FF4500; /* Orange-Red (Buttons/Bars) */
-            --bg-base: #000000;
-            --bg-card: #141414;
-            --bg-header: #202020;
-        }
+<meta property="og:type" content="website">
+<meta property="og:title" content="Karthikeyan K — Data Science, ML Systems, Applied AI">
+<meta property="og:description" content="Forensic LLM pipelines, zero-trust DevSecOps, and full-stack AI products. Architecture notes included.">
+<meta property="og:url" content="https://orange-05.github.io/My_Portfolio26/">
+<meta name="twitter:card" content="summary_large_image">
 
-        /* 3. STANDARD_MONOCHROME (New Black and White) */
-        .theme-standard-monochrome {
-            --color-primary-base: #FFFFFF; /* Pure White */
-            --color-secondary-base: #000000; /* Pure Black (Used for text background on buttons) */
-            --bg-base: #141414; /* Deep Charcoal */
-            --bg-card: #0A0A0A; /* Blacker Card */
-            --bg-header: #292929; /* Light Charcoal Header */
-        }
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="mask-icon" href="favicon.svg" color="#ff7a2f">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/main.css">
 
-        /* 4. GRUNGE_GRAY (Charcoal/Orange) */
-        .theme-grunge-gray {
-            --color-primary-base: #FF8800; /* Electric Orange */
-            --color-secondary-base: #FFD100; /* Gold-Yellow (Buttons/Bars) */
-            --bg-base: #141414; /* Charcoal */
-            --bg-card: #212121;
-            --bg-header: #303030;
-        }
-
-        /* 5. FOREST_NIGHT (Deep Green/Emerald) */
-        .theme-forest-night {
-            --color-primary-base: #6EE7B7; /* Light Mint Green */
-            --color-secondary-base: #10B981; /* Emerald (Buttons/Bars) */
-            --bg-base: #061706; /* Deep Forest Green */
-            --bg-card: #1C331C;
-            --bg-header: #2D4C2D;
-        }
-
-
-        /* --- GLOBAL STYLES USING CSS VARIABLES --- */
-
-        body {
-            background-color: var(--bg-base);
-            background-image: radial-gradient(circle, var(--bg-card) 1px, transparent 1px);
-            background-size: 40px 40px;
-        }
-        
-        /* Custom scrollbar for analytical view */
-        .custom-scrollbar::-webkit-scrollbar {
-            width: 8px;
-        }
-        .custom-scrollbar::-webkit-scrollbar-thumb {
-            background-color: var(--color-secondary-base);
-            border-radius: 4px;
-        }
-        .custom-scrollbar {
-            scrollbar-color: var(--color-secondary-base) var(--bg-card);
-            scrollbar-width: thin;
-        }
-        
-        /* Creative "Glitch" Text Effect */
-        .glitch-text {
-            color: var(--color-primary-base); 
-            text-shadow: 
-                0.04em 0 0 rgba(255, 0, 0, 0.75), 
-                -0.025em -0.05em 0 rgba(0, 255, 0, 0.75), 
-                0.025em 0.05em 0 rgba(0, 0, 255, 0.75);
-            animation: glitch 1.5s linear infinite alternate-reverse;
-            z-index: 5;
-            position: relative;
-            /* Ensure the name text itself does not wrap unnecessarily */
-            white-space: nowrap; 
-        }
-        @keyframes glitch {
-            0% { transform: translate(0); }
-            20% { transform: translate(-1px, 1px); }
-            40% { transform: translate(-1px, -1px); }
-            60% { transform: translate(1px, 1px); }
-            80% { transform: translate(1px, -1px); }
-            100% { transform: translate(0); }
-        }
-
-        /* Base class for hover effect (Light Highlighting Theme) */
-        .interactive-card {
-            transition: all 0.3s ease-in-out;
-            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.06);
-        }
-        .interactive-card:hover {
-            background-color: var(--bg-header); 
-            border-color: var(--color-primary-base); 
-            box-shadow: 0 0 15px var(--color-primary-base, #00FFFF) 0.5); 
-            transform: scale(1.005);
-        }
-        
-        /* Spinner for loading state */
-        .spinner {
-            border: 4px solid rgba(255, 255, 255, 0.1);
-            border-left-color: var(--color-secondary-base);
-            border-radius: 50%;
-            width: 40px;
-            height: 40px;
-            animation: spin 1s linear infinite;
-        }
-        .spinner.small {
-            width: 1rem;
-            height: 1rem;
-            border-width: 2px;
-        }
-        @keyframes spin {
-            to { transform: rotate(360deg); }
-        }
-        /* Responsive Dashboard Max Width */
-        .dashboard-container {
-            max-width: 90%; 
-        }
-        @media (min-width: 1024px) {
-            .dashboard-container {
-                max-width: 1024px;
-            }
-        }
-
-        /* THEME SWITCHER STYLING */
-        .theme-switcher-container {
-            position: fixed;
-            top: 1rem;
-            right: 1rem;
-            z-index: 50; /* Ensure it stays above everything else */
-            /* Added padding on small screens to prevent clipping */
-            padding-right: 0.5rem; 
-        }
-        .theme-select {
-            background-color: var(--bg-header);
-            color: var(--color-primary-base);
-            border: 1px solid var(--color-secondary-base);
-            padding: 0.5rem 1rem;
-            border-radius: 0.5rem;
-            font-family: monospace;
-            cursor: pointer;
-            outline: none;
-            appearance: none; /* Hide default dropdown arrow */
-            text-shadow: 0 0 5px var(--color-primary-base, #00FFFF);
-        }
-        /* Custom arrow for the select box (Cybernetic look) */
-        .theme-select-wrapper {
-            position: relative;
-        }
-        .theme-select-wrapper::after {
-            content: '▼';
-            position: absolute;
-            top: 50%;
-            right: 10px;
-            transform: translateY(-50%);
-            color: var(--color-primary-base);
-            pointer-events: none;
-            font-size: 0.75rem;
-        }
-        
-        /* --- PROFESSIONAL BRAND COLOR STYLES --- */
-        .btn-linkedin {
-            background-color: #0A66C2 !important; /* Official LinkedIn Blue */
-            color: white;
-            transition: all 0.2s ease-in-out;
-        }
-        .btn-linkedin:hover {
-            background-color: #0077B5 !important; /* Slightly lighter on hover */
-            box-shadow: 0 0 10px rgba(10, 102, 194, 0.6);
-        }
-        
-        .btn-github {
-            background-color: #24292F !important; /* Official GitHub Black */
-            color: white;
-            transition: all 0.2s ease-in-out;
-        }
-        .btn-github:hover {
-            background-color: #40464d !important; /* Slightly lighter on hover */
-            box-shadow: 0 0 10px rgba(36, 41, 47, 0.6);
-        }
-        
-        /* Match Score Styling */
-        .score-bar {
-            height: 10px;
-            border-radius: 5px;
-            transition: width 1s ease-out;
-        }
-    </style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Karthikeyan K",
+  "jobTitle": "Data Scientist / ML Engineer",
+  "email": "mailto:karthikeyankkarthik7@gmail.com",
+  "address": { "@type": "PostalAddress", "addressLocality": "Bengaluru", "addressCountry": "IN" },
+  "alumniOf": "Kristu Jayanti University",
+  "sameAs": [
+    "https://github.com/orange-05",
+    "https://www.linkedin.com/in/karthikeyan-k-87050a290"
+  ]
+}
+</script>
 </head>
-<body class="bg-gray-950">
+<body class="no-js">
+<script>document.documentElement.classList.add("js");</script>
 
-    <div id="root"></div>
+<aside class="rail" aria-hidden="true">
+  <div class="rail__mark">KK / 2026</div>
+  <div class="rail__line"></div>
+  <div class="rail__meta">Bengaluru · IST</div>
+</aside>
 
-    <script type="text/babel">
-        // FIX: Explicitly define ReactDOM alongside React using destructuring
-        const { useState, useMemo, memo, useEffect } = React;
-        const ReactDOM = window.ReactDOM;
+<header class="topbar" data-topbar>
+  <div class="shell topbar__inner">
+    <a class="brand" href="#top">
+      <span class="brand__dot"></span>
+      <span class="brand__name">Karthikeyan K</span>
+      <span class="brand__sub">/ portfolio</span>
+    </a>
 
-        // --- THEME SELECTION DATA ---
-        const THEME_SELECTION_OPTIONS = {
-            'CYBERNETIC_NEON': 'Cyber Neon (Blue)',
-            'DARK_ELEGANCE': 'Dark Elegance (Gold)',
-            'STANDARD_MONOCHROME': 'Standard Monochrome', // NEW
-            'GRUNGE_GRAY': 'Grunge Gray (Orange)',
-            'FOREST_NIGHT': 'Forest Night (Green)'
-        };
-        const DEFAULT_THEME = 'CYBERNETIC_NEON';
+    <nav class="topbar__nav" aria-label="Sections">
+      <a class="navlink" href="#work" data-navlink>Work</a>
+      <a class="navlink" href="#experience" data-navlink>Experience</a>
+      <a class="navlink" href="#capabilities" data-navlink>Stack</a>
+      <a class="navlink" href="#credentials" data-navlink>Credentials</a>
+      <a class="navlink" href="#contact" data-navlink>Contact</a>
+    </nav>
 
-        // Helper function to get theme class
-        const getThemeClass = (theme) => {
-            switch (theme) {
-                case 'DARK_ELEGANCE':
-                    return 'theme-dark-elegance';
-                case 'STANDARD_MONOCHROME':
-                    return 'theme-standard-monochrome';
-                case 'GRUNGE_GRAY':
-                    return 'theme-grunge-gray';
-                case 'FOREST_NIGHT':
-                    return 'theme-forest-night';
-                case 'CYBERNETIC_NEON':
-                default:
-                    return ''; // Uses default root variables
-            }
-        };
+    <div class="topbar__actions">
+      <button class="iconbtn" data-theme-toggle type="button" aria-label="Switch theme">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+      <button class="iconbtn menubtn" data-menu-toggle type="button" aria-expanded="false" aria-controls="drawer" aria-label="Open menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
 
-        // --- GEMINI API Configuration and Utilities (must be at top level) ---
-        // The 401 error means the API key is unauthorized or missing permissions. 
-        // We will keep the empty key here, but notify the user in the error message.
-        const API_KEY = ""; 
-        const API_URL_BASE = 'https://generativelanguage.googleapis.com/v1beta/models/';
-        const MODEL_NAME = 'gemini-2.5-flash-preview-09-2025';
+  <div class="drawer" id="drawer" data-drawer data-open="false">
+    <div class="drawer__inner">
+      <nav aria-label="Sections (mobile)">
+        <a href="#work">Work</a>
+        <a href="#experience">Experience</a>
+        <a href="#capabilities">Stack</a>
+        <a href="#credentials">Credentials</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </div>
+</header>
 
-        // Utility for robust API fetching with exponential backoff
-        async function fetchWithExponentialBackoff(url, options, maxRetries = 5) {
-            for (let i = 0; i < maxRetries; i++) {
-                try {
-                    const response = await fetch(url, options);
-                    if (response.status !== 429) { // Not too many requests
-                        return response;
-                    }
-                    console.warn(`Rate limit hit. Retrying in ${2 ** i}s...`);
-                } catch (error) {
-                    console.error(`Fetch failed on attempt ${i + 1}:`, error);
-                }
-                await new Promise(resolve => setTimeout(resolve, 2 ** i * 1000));
-            }
-            throw new Error("API call failed after multiple retries.");
-        }
+<main id="top">
 
+  <section class="hero">
+    <div class="shell">
+      <div class="eyebrow">
+        <span class="eyebrow__rule"></span>
+        <span>MSc Data Science</span>
+        <span>·</span>
+        <span>Bengaluru, IN</span>
+        <span>·</span>
+        <span>Open to remote &amp; contract</span>
+      </div>
 
-        // --- Content Data (Fully Matched to Resume PDF) ---
-        // CONTACT INFO
-        const CONTACT_EMAIL = "karthikeyankkarthik7@gmail.com";
-        const CONTACT_PHONE = "9916525818"; 
-        const RESUME_URL = "#"; 
-        const LINKEDIN_URL = "https://www.linkedin.com/in/karthikeyan-k-87050a290";
-        const GITHUB_URL = "https://github.com/orange-05";
+      <h1 class="hero__name">
+        Karthikeyan K
+        <span class="thin">Data science · ML systems · applied AI</span>
+      </h1>
 
-        // Raw data to be loaded asynchronously
-        const RAW_DATA = {
-            SKILLS: [
-              { name: 'Python (Pandas, NumPy, Matplotlib, Seaborn)', level: 90, category: 'Data Science' },
-              { name: 'SQL / SQL Server', level: 90, category: 'Database' },
-              { name: 'Excel / Power BI / Qlik Sense', level: 85, category: 'Data Visualization' },
-              { name: 'WordPress / Elementor', level: 80, category: 'Frontend Development' },
-              { name: 'SEO / Google Ads', level: 75, category: 'Digital Marketing' },
-              { name: 'VB.NET / Application Dev', level: 70, category: 'Application Dev' },
-              { name: 'Git / Version Control', level: 80, category: 'Development Tools' },
-              { name: 'MongoDB', level: 70, category: 'Database' }, 
-              { name: 'Machine Learning (Regression & Classification)', level: 75, category: 'Data Science' }, 
-            ],
-            // EXPERIENCE (Matched exactly to resume and adjusted order)
-            EXPERIENCE: [
-                {
-                    role: "Frontend Web Developer Intern",
-                    company: "The Xtremist",
-                    duration: "Oct 2024 - Dec 2024",
-                    location: "Remote",
-                    details: [
-                        "Developed and maintained responsive websites using WordPress and its plugins including Elementor.",
-                        "Worked on eCommerce functionalities, integrating PayPal and optimizing checkout processes.",
-                        "Assisted in implementing SEO strategies and managing Google Ads.",
-                        "Collaborated closely with the design and marketing teams to align frontend development with business goals.",
-                        "Applied critical thinking, problem-solving, and team collaboration in daily tasks.",
-                        "Strengthened communication and team-building skills in a remote work environment." 
-                    ]
-                },
-                {
-                    role: "Business Analyst Intern", 
-                    company: "Cognifyz Technologies",
-                    duration: "Jun 2025 - Jul 2025",
-                    location: "Remote",
-                    details: [
-                        "Utilized Python (Jupyter Notebook) for data analysis and business intelligence tasks.",
-                        "Worked with libraries like NumPy, Pandas, Matplotlib for data manipulation and visualization.",
-                        "Contributed to projects involving data cleaning, management, and insight generation.",
-                        "Created compelling data visualizations to support informed business decisions.",
-                        "Gained practical experience in interpreting trends and presenting actionable recommendations."
-                    ]
-                },
-                {
-                    role: "Machine Learning with Python Intern", 
-                    company: "Vaishnav Technologies",
-                    duration: "Jul 2025 - Oct 2025",
-                    location: "Remote",
-                    details: [
-                        "Performed Exploratory Data Analysis (EDA) on COVID-19 datasets, uncovering key trends in infection rate, mortality, and geographical spread.",
-                        "Cleaned, transformed, and visualized large datasets using Python (Pandas, NumPy, Matplotlib, Seaborn) to derive actionable insights.",
-                        "Built and evaluated machine learning models (Regression & Classification) to identify factors influencing COVID-19 case patterns.",
-                        "Presented insights through clear visualizations and reports, supporting data-driven decision making."
-                    ]
-                }
-            ],
-            // CERTIFICATIONS (Matched exactly to resume and adjusted order)
-            CERTIFICATIONS: [
-                { name: 'Digital Engineering', issuer: 'Future Skills Prime', tag: 'GOLD' },
-                { name: 'Data Science Marketing Analytics', issuer: 'Infosys' },
-                { name: 'Data Science Ethics', issuer: 'Michigan University' },
-                { name: 'Data Science IBM Intro to MongoDB', issuer: 'IBM' }, 
-                { name: 'Qlik Sense Business Analyst', issuer: 'Qlik' },
-                { name: 'Google Analytics / Adv Google', issuer: 'Google' },
-                { name: 'Microsoft Power BI', issuer: 'Nasscom Associate' },
-            ],
-            // PROJECTS (Matched exactly to resume)
-            PROJECTS: [
-              {
-                id: 1,
-                name: 'Automated E-Portfolio System',
-                tags: ['VB.NET', 'SQL Server', 'Application Dev', 'Report Generation'],
-                description: 'Desktop-based application developed using VB.NET (front-end) and SQL Server (back-end). Designed to help students and professionals create, manage, and present structured digital portfolios. Features a user-friendly interface for easy data entry and includes a Report Generation Module.',
-                github: GITHUB_URL,
-              },
-              {
-                id: 2,
-                name: 'Exploratory Data Analysis on Global COVID-19 Trends',
-                tags: ['Python', 'EDA', 'ML', 'Data Viz'],
-                description: 'Performed Exploratory Data Analysis (EDA) on large COVID-19 datasets to identify trends in infection growth, mortality rates, and regional case distribution. Built and evaluated predictive machine learning models to forecast case patterns.',
-                github: GITHUB_URL,
-              }
-            ],
-            // ADDITIONAL INFORMATION (Matched exactly to resume)
-            ADDITIONAL_INSIGHTS: [
-                "Balanced academic achievement with hands-on technical expertise in data analytics and development.",
-                "Engaged in collaborative, team-based projects to deliver innovative solutions.",
-                "Pursued creative interests suchs as design to foster problem-solving and visual thinking.",
-                "Actively involved in community service and volunteering initiatives.",
-                "Committed to continuous personal and professional growth through learning and upskilling.",
-                "Demonstrated adaptability, leadership, and a strong drive for excellence across diverse domains."
-            ]
-        };
+      <div class="hero__grid">
+        <div>
+          <p class="hero__lede">
+            I build systems that turn messy evidence into decisions. Right now that means a
+            <mark>forensic LLM pipeline</mark> that catches contradictions across
+            financial filings, a <mark>zero-trust delivery chain</mark> that refuses to ship
+            unverified artifacts, and the analytics groundwork underneath both — EDA, feature
+            engineering, evaluation.
+          </p>
+          <p class="hero__lede" style="margin-top:1rem; font-size:var(--step-0);">
+            Three internships, two years of self-directed building, one rule: the number has
+            to survive scrutiny.
+          </p>
 
-        // --- Sub Components ---
-
-        const ThemeSwitcher = ({ currentTheme, onThemeChange, options }) => (
-            <div className="theme-switcher-container">
-                <div className="theme-select-wrapper interactive-card">
-                    <select
-                        value={currentTheme}
-                        onChange={(e) => onThemeChange(e.target.value)}
-                        className="theme-select"
-                        title="Select Portfolio Theme"
-                    >
-                        {Object.entries(options).map(([key, value]) => (
-                            <option key={key} value={key}>
-                                {value}
-                            </option>
-                        ))}
-                    </select>
-                </div>
-            </div>
-        );
-
-
-        const LoadingState = () => (
-            <div className="flex flex-col items-center justify-center h-48 text-gray-400">
-                <div className="spinner mb-4"></div>
-                <p className="font-mono">Loading Analytical Data...</p>
-                <p className="text-sm mt-1">Simulating API call for dynamic content.</p>
-            </div>
-        );
-
-
-        const SkillBar = memo(({ name, level, category }) => (
-          // Use CSS variables for colors
-          <div className="mb-4 interactive-card p-3 rounded-lg bg-gray-800/50 border border-gray-700/50" 
-               style={{borderColor: 'var(--color-primary-base)'}}>
-            <div className="flex justify-between items-center text-sm font-semibold text-gray-200">
-              <span>{name} <span className="text-gray-500 text-xs">({category})</span></span>
-              <span style={{color: 'var(--color-primary-base)'}}>{level}%</span>
-            </div>
-            <div className="w-full bg-gray-700 rounded-full h-2.5 mt-1 overflow-hidden">
-              <div 
-                style={{ backgroundColor: 'var(--color-secondary-base)', width: `${level}%` }}
-                className="h-2.5 rounded-full transition-all duration-1000 ease-out" 
-              ></div>
-            </div>
-          </div>
-        ));
-
-        const ProjectCard = ({ project }) => (
-          <div className="interactive-card p-5 rounded-xl border border-gray-700/50" style={{backgroundColor: 'var(--bg-card)'}}>
-            <h3 className="text-xl font-bold mb-2 text-gray-50">{project.name}</h3>
-            <p className="text-gray-300 mb-4 text-sm">{project.description}</p>
-            <div className="flex flex-wrap gap-2 mb-4">
-              {project.tags.map(tag => (
-                <span key={tag} className="px-3 py-1 text-xs font-medium border rounded-lg" 
-                      style={{backgroundColor: 'var(--bg-base)', color: 'var(--color-primary-base)', borderColor: 'var(--color-secondary-base)'}}>
-                  {tag}
-                </span>
-              ))}
-            </div>
-            <a href={project.github} target="_blank" rel="noopener noreferrer" className="inline-flex items-center text-blue-400 hover:text-blue-300 text-sm font-semibold transition-colors">
-              <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4 mr-1" viewBox="0 0 20 20" fill="currentColor">
-                <path fillRule="evenodd" d="M10 2a8 8 0 100 16 8 8 0 000-16zM6.5 14.5a.5.5 0 010-1h7a.5.5 0 010 1h-7zM7.79 9.21a.5.5 0 010-.71l3.5-3.5a.5.5 0 01.71 0l3.5 3.5a.5.5 0 01-.71.71L12 6.41V13.5a.5.5 0 01-1 0V6.41l-2.79 2.79a.5.5 0 01-.71 0z" clipRule="evenodd" />
-              </svg>
-              View Repository
+          <div class="hero__links">
+            <a class="btn btn--primary" href="assets/resume/Karthikeyan_K_Resume.pdf" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 19h16"/></svg>
+              Résumé
+            </a>
+            <a class="btn" href="https://github.com/orange-05" target="_blank" rel="noopener">
+              <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.03 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+              GitHub
+            </a>
+            <a class="btn" href="https://www.linkedin.com/in/karthikeyan-k-87050a290" target="_blank" rel="noopener">
+              <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854V1.146zm4.943 12.248V6.169h-2.146v7.225h2.146zm-2.146-8.232c.224 0 .42-.194.42-.42 0-.224-.196-.42-.42-.42-.225 0-.42.196-.42.42 0 .226.195.42.42.42zm4.72 8.232V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.867 0 1.215.556 1.215 1.353v3.864h2.146v-5.381c0-.776-.145-1.552-.593-2.015-.44-.458-1.077-.73-1.631-.73-.448 0-.806.262-1.254.732V6.169h-2.146v7.225h2.146z"/></svg>
+              LinkedIn
             </a>
           </div>
-        );
+        </div>
 
-        const DashboardView = ({ children, title = 'DASHBOARD' }) => (
-          // Use CSS variables for border/bg colors
-          <div className="border interactive-card shadow-2xl rounded-lg w-full dashboard-container mx-auto my-6 overflow-hidden min-h-[60vh] flex flex-col"
-               style={{backgroundColor: 'var(--bg-card)', borderColor: 'var(--color-secondary-base)'}}>
-            {/* Header / Analytical Title */}
-            <div className="p-4 border-b" style={{borderColor: 'var(--color-secondary-base)', backgroundColor: 'var(--bg-header)'}}>
-              <span style={{color: 'var(--color-primary-base)'}} className="font-mono font-bold">CYBERNETIC / </span>
-              <span className="text-yellow-400 font-mono">{title}</span>
-            </div>
-            {/* Body */}
-            <div className="p-6 md:p-8 overflow-y-auto custom-scrollbar flex-grow">
-              {children}
+        <dl class="spec">
+          <div class="spec__row">
+            <dt class="spec__key">Status</dt>
+            <dd class="spec__val">
+              <span class="status"><span class="status__dot"></span> Open to roles</span>
+            </dd>
+          </div>
+          <div class="spec__row">
+            <dt class="spec__key">Focus</dt>
+            <dd class="spec__val"><b>Applied ML</b> · document intelligence · data pipelines</dd>
+          </div>
+          <div class="spec__row">
+            <dt class="spec__key">Writing</dt>
+            <dd class="spec__val">Python, TypeScript, SQL, some HCL</dd>
+          </div>
+          <div class="spec__row">
+            <dt class="spec__key">Ships with</dt>
+            <dd class="spec__val">FastAPI · Next.js · Postgres/pgvector · Docker · Terraform</dd>
+          </div>
+          <div class="spec__row">
+            <dt class="spec__key">Degree</dt>
+            <dd class="spec__val">BCA Data Analytics → <b>MSc Data Science</b></dd>
+          </div>
+          <div class="spec__row">
+            <dt class="spec__key">Repos</dt>
+            <dd class="spec__val">27 built · 44 stars · Python-led</dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="work">
+    <div class="shell">
+      <div class="section__head">
+        <span class="section__num">01</span>
+        <h2 class="section__title">Selected work</h2>
+        <span class="section__note">Six systems · expand for build notes</span>
+      </div>
+
+      <div class="work">
+
+        <article class="work__item" data-reveal>
+          <div class="work__top">
+            <span class="work__idx">01</span>
+            <div>
+              <div class="work__head">
+                <h3 class="work__title">Forensic LCM-LLM — multi-modal filing audit</h3>
+                <span class="work__kicker work__kicker--accent">Research build</span>
+              </div>
+              <p class="work__desc">
+                A hybrid detection platform that reads SEC filings, annual reports and IPO
+                prospectuses and finds places where the document contradicts itself. Four
+                independent modalities — numeric, intent, semantic, ratio drift — score the same
+                evidence, then a calibrated risk model ranks what a human should read first.
+              </p>
+              <div class="work__stack">
+                <span class="chip">Python 3.11</span>
+                <span class="chip">Gradio</span>
+                <span class="chip">LaBSE / MiniLM</span>
+                <span class="chip">PDF parsing</span>
+                <span class="chip">Docker</span>
+                <span class="chip">pytest</span>
+              </div>
+
+              <details class="notes">
+                <summary>Build notes</summary>
+                <div class="notes__body">
+                  <div>
+                    <p class="notes__label">What it does</p>
+                    <ul class="notes__list">
+                      <li>Extracts text and tables from 10-K, 20-F, DRHP/RHP and audit reports.</li>
+                      <li>Cross-page figure matching catches restated numbers between narrative and tables.</li>
+                      <li>Hierarchical semantic drift flags passages that quietly change meaning across sections.</li>
+                      <li>Intent layer compares management narrative against reported operational reality.</li>
+                      <li>Risk score 0–100, severity-weighted, plus an entity graph of financial relationships.</li>
+                    </ul>
+                  </div>
+                  <div>
+                    <p class="notes__label">Engineering notes</p>
+                    <ul class="notes__list">
+                      <li>11 contradiction classes, each with a planted-document benchmark: 85% numeric, 83% intent, 83% semantic.</li>
+                      <li>False-positive pruning via control regions cut 142 flags down to 3 — the hard part of this class of system.</li>
+                      <li>Human-in-the-loop annotation interface so disagreements get captured, not argued about.</li>
+                      <li>Multi-stage Docker build, CPU-optimised to ~2GB, 85 tests passing.</li>
+                      <li>Exports forensic reports to PDF, DOCX, HTML and JSON.</li>
+                    </ul>
+                  </div>
+                </div>
+              </details>
             </div>
           </div>
-        );
-        
-        const ExperienceEntry = ({ role, company, duration, location, details }) => (
-            <div className="interactive-card p-4 rounded-lg border border-gray-700/50 hover:border-gray-500" 
-                 style={{backgroundColor: 'var(--bg-header)'}}>
-                <div className="flex justify-between items-start mb-1">
-                    <h4 className="text-xl font-bold text-gray-100">{role}</h4>
-                    <span className="text-sm text-gray-400 font-mono">{duration}</span>
+        </article>
+
+        <article class="work__item" data-reveal>
+          <div class="work__top">
+            <span class="work__idx">02</span>
+            <div>
+              <div class="work__head">
+                <h3 class="work__title">DevGuard — zero-trust delivery pipeline</h3>
+                <span class="work__kicker">DevSecOps</span>
+              </div>
+              <p class="work__desc">
+                A CI/CD chain built around one refusal: nothing reaches production without proof.
+                Three independent gates have to pass — pipeline record exists, container image is
+                cryptographically signed, every Trivy scan is clean. Fail any gate and the deploy
+                is blocked with a stated reason.
+              </p>
+              <div class="work__stack">
+                <span class="chip">Flask</span>
+                <span class="chip">React</span>
+                <span class="chip">Docker</span>
+                <span class="chip">Terraform</span>
+                <span class="chip">GitHub Actions</span>
+                <span class="chip">Trivy · Syft · Cosign</span>
+                <span class="chip">Prometheus · Grafana</span>
+                <span class="chip">PostgreSQL</span>
+              </div>
+
+              <details class="notes">
+                <summary>Build notes</summary>
+                <div class="notes__body">
+                  <div>
+                    <p class="notes__label">Architecture</p>
+                    <ul class="notes__list">
+                      <li>Layered Flask API: routes → services → repositories, so storage can swap without touching policy.</li>
+                      <li>Repository abstraction over JSON and Postgres — same service code, two persistence backends.</li>
+                      <li>Signature verification service owns the Cosign trust decision; deployment service owns the gate.</li>
+                      <li>HCL provisions the runtime; Prometheus scrapes the app's own health and deploy counters.</li>
+                    </ul>
+                  </div>
+                  <div>
+                    <p class="notes__label">Why it matters</p>
+                    <ul class="notes__list">
+                      <li>SBOM generation with Syft means every image carries an ingredient list you can audit later.</li>
+                      <li>Image signing turns "probably the right artifact" into a verifiable claim.</li>
+                      <li>Deployment time reduced ~35% by automating provisioning and containerisation.</li>
+                      <li>CI and CD workflows are separate files — build trust, then gate release.</li>
+                    </ul>
+                  </div>
                 </div>
-                <div className="flex justify-between items-center mb-3">
-                    <p style={{color: 'var(--color-primary-base)'}} className="font-semibold">{company}</p>
-                    <p className="text-sm text-gray-500">{location}</p>
-                </div>
-                <ul className="list-disc list-outside ml-5 space-y-1 text-gray-300 text-sm">
-                    {details.map((item, index) => (
-                        <li key={index}>{item}</li>
-                    ))}
-                </ul>
+              </details>
             </div>
-        );
+          </div>
+        </article>
 
-        // --- Gemini Feature Component ---
-        const JobAnalyzer = ({ profileData }) => {
-            const [jdInput, setJdInput] = useState('');
-            const [analysisResult, setAnalysisResult] = useState(null);
-            const [aiLoading, setAiLoading] = useState(false);
-            const [error, setError] = useState(null);
+        <article class="work__item" data-reveal>
+          <div class="work__top">
+            <span class="work__idx">03</span>
+            <div>
+              <div class="work__head">
+                <h3 class="work__title">
+                  <a href="https://osha-ai.vercel.app" target="_blank" rel="noopener">OSHA.ai — compliance document engine</a>
+                </h3>
+                <span class="work__kicker">Live · SaaS</span>
+              </div>
+              <p class="work__desc">
+                A commercial product for roofing and construction crews: twelve OSHA document
+                types generated in under thirty seconds, each citing the exact 29 CFR 1926 section
+                it rests on. A curated regulatory corpus, wired into billing, auth and a cited
+                copilot.
+              </p>
+              <div class="work__stack">
+                <span class="chip">Next.js 16</span>
+                <span class="chip">React 19</span>
+                <span class="chip">TypeScript</span>
+                <span class="chip">Supabase · pgvector</span>
+                <span class="chip">Gemini</span>
+                <span class="chip">NextAuth</span>
+                <span class="chip">Paddle</span>
+              </div>
 
-            // Using the accurate and updated summary/data for the AI prompt
-            const userProfileString = JSON.stringify({
-                summary: "Dynamic and results-driven professional with experience as a Frontend Web Developer Intern and Machine Learning with Python Intern. Skilled in WordPress development, SEO analysis, custom theme creation, and optimizing user experience. Aspiring Data Analyst with solid knowledge of SQL, Excel, Power BI, and Python (Pandas, NumPy, Matplotlib), supported by hands-on EDA and machine learning project experience. A fast learner with strong problem-solving abilities, committed to transforming raw data into actionable insights.",
-                skills: profileData.SKILLS.map(s => s.name),
-                experience: profileData.EXPERIENCE.map(e => ({ role: e.role, company: e.company, details: e.details.join('; ') })),
-                projects: profileData.PROJECTS.map(p => p.name)
-            }, null, 2);
-
-            const analyzeJob = async () => {
-                if (!jdInput.trim()) return;
-
-                setAiLoading(true);
-                setAnalysisResult(null);
-                setError(null);
-
-                const systemPrompt = `You are a world-class Cybernetic Career Analyst specializing in Data, Analytics, and Web Development roles. Your task is to compare the provided Job Description (JD) with the user's profile data (provided below).
-
-                **User Profile Data:**
-                ${userProfileString}
-
-                Your analysis MUST be formatted strictly as a JSON object, adhering to the schema provided in the generation configuration. Do not output any markdown text outside of the JSON block.`;
-
-                const RESPONSE_SCHEMA = {
-                    type: "OBJECT",
-                    properties: {
-                        OverallMatchPercentage: {
-                            type: "INTEGER",
-                            description: "A single percentage score (0-100) representing the overall fit of the user's background to the job description."
-                        },
-                        CoreMatchAnalysis: {
-                            type: "STRING",
-                            description: "A brief, single-paragraph summary of the overall fit (e.g., 'Strong Match,' 'Moderate Fit,' etc.)."
-                        },
-                        SkillMatches: {
-                            type: "ARRAY",
-                            description: "A list of key skills required by the JD that the user's experience directly matches or supports.",
-                            items: {
-                                type: "OBJECT",
-                                properties: {
-                                    SkillRequired: { type: "STRING" },
-                                    EvidenceFromProfile: { type: "STRING" }
-                                }
-                            }
-                        },
-                        KeywordSuggestions: {
-                            type: "ARRAY",
-                            description: "A list of 3-5 high-impact keywords/phrases from the JD the user should emphasize.",
-                            items: { type: "STRING" }
-                        }
-                    },
-                    required: ["OverallMatchPercentage", "CoreMatchAnalysis", "SkillMatches", "KeywordSuggestions"]
-                };
-
-                const userQuery = `Analyze the following Job Description:\n\n${jdInput}`;
-                const apiUrl = `${API_URL_BASE}${MODEL_NAME}:generateContent?key=${API_KEY}`;
-                
-                const payload = {
-                    contents: [{ parts: [{ text: userQuery }] }],
-                    systemInstruction: { parts: [{ text: systemPrompt }] },
-                    config: {
-                        responseMimeType: "application/json",
-                        responseSchema: RESPONSE_SCHEMA,
-                        tools: [{ "google_search": {} }]
-                    },
-                };
-
-                try {
-                    // This call will be blocked in the preview, causing the catch block to run
-                    const response = await fetchWithExponentialBackoff(apiUrl, {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify(payload)
-                    });
-
-                    if (!response.ok) {
-                        // Check for 401 specifically to give targeted advice
-                        if (response.status === 401) {
-                            throw new Error(`API returned status 401 (Unauthorized). Please ensure your API key is correctly configured and has access to the Gemini API.`);
-                        }
-                        throw new Error(`API returned status ${response.status}`);
-                    }
-
-                    const result = await response.json();
-                    
-                    // The text part will contain the JSON string
-                    let jsonString = result.candidates?.[0]?.content?.parts?.[0]?.text;
-
-                    if (!jsonString) {
-                         throw new Error("API response was empty or incorrectly formatted.");
-                    }
-                    
-                    // FIX: Strip markdown quotes (```json\n...\n```) which cause SyntaxError
-                    const cleanJsonString = jsonString.replace(/```json\n|\n```/g, '').trim();
-                    
-                    const parsedJson = JSON.parse(cleanJsonString);
-
-                    // Successfully parsed structured data
-                    setAnalysisResult(parsedJson);
-
-                } catch (err) {
-                    console.error("Gemini API Error:", err);
-                    // This custom error will be displayed in the UI when running locally
-                    setError("Failed to connect to the AI analyst or parse JSON result. (This feature requires deployment to a public URL to function.)");
-                } finally {
-                    setAiLoading(false);
-                }
-            };
-
-            const MatchBar = ({ percentage }) => {
-                const barColor = percentage >= 80 ? '#34D399' : (percentage >= 50 ? '#FBBF24' : '#F87171');
-                return (
-                    <div className="mt-2 w-full bg-gray-700 rounded-full">
-                        <div 
-                            className="score-bar" 
-                            style={{ width: `${percentage}%`, backgroundColor: barColor }}
-                            title={`${percentage}% Match`}
-                        ></div>
-                    </div>
-                );
-            };
-
-            return (
-                <div className="mt-8 border border-gray-700 p-6 rounded-xl space-y-4 interactive-card" style={{borderColor: 'var(--color-primary-base)', backgroundColor: 'var(--bg-header)'}}>
-                    <h3 className="2xl font-bold flex items-center space-x-2" style={{color: 'var(--color-primary-base)'}}>
-                        <span>🤖 Cybernetic Job Match Analyzer (LLM Feature)</span>
-                    </h3>
-                    <p className="text-sm text-gray-400">Paste a Job Description (JD) to get an instant, structured report on your skill alignment and suggested keywords.</p>
-                    
-                    <textarea
-                        value={jdInput}
-                        onChange={(e) => setJdInput(e.target.value)}
-                        rows="6"
-                        placeholder="Paste the job description here (e.g., 'Seeking a Data Analyst proficient in Python and Power BI, experienced with SQL and front-end development...')"
-                        className="w-full p-3 bg-gray-900 border border-gray-700 rounded-lg text-gray-200 focus:ring-cyan-500 focus:border-cyan-500 font-mono text-sm"
-                        style={{backgroundColor: 'var(--bg-card)'}}
-                    />
-                    
-                    <button
-                        onClick={analyzeJob}
-                        disabled={aiLoading || !jdInput.trim()}
-                        className={`interactive-card w-full py-2 rounded-lg font-semibold transition-colors flex items-center justify-center space-x-2 
-                            ${aiLoading ? 'bg-gray-600 text-gray-400 cursor-not-allowed' : 'bg-cyan-600 text-white hover:bg-cyan-500'}`}
-                        style={{backgroundColor: 'var(--color-secondary-base)', color: 'var(--bg-base)'}}
-                    >
-                        Analyze Job Match
-                    </button>
-
-                    {error && (
-                        <div className="p-3 bg-red-900/50 text-red-300 border border-red-700 rounded-lg text-sm">{error}</div>
-                    )}
-
-                    {/* Conditional Rendering based on analysisResult being present and valid */}
-                    {analysisResult && (
-                        <div className="mt-6 p-5 border rounded-lg text-gray-200" style={{backgroundColor: 'var(--bg-base)', borderColor: 'var(--color-primary-base)'}}>
-                            <h4 className="font-bold text-lg mb-4 pb-2 border-b" style={{color: 'var(--color-primary-base)', borderColor: 'var(--color-secondary-base)'}}>Match Analysis Report</h4>
-                            
-                            {/* 1. Overall Match Percentage */}
-                            <div className="mb-6">
-                                <p className="text-sm font-semibold text-gray-300 mb-1">Overall Job Match Score:</p>
-                                <div className="flex items-center space-x-3">
-                                    {/* Defensive access of percentage */}
-                                    <span className="text-3xl font-extrabold" style={{color: 'var(--color-primary-base)'}}>{analysisResult.OverallMatchPercentage || 'N/A'}%</span>
-                                    <MatchBar percentage={analysisResult.OverallMatchPercentage || 0} />
-                                </div>
-                                <p className="text-sm text-gray-400 mt-2">{analysisResult.CoreMatchAnalysis}</p>
-                            </div>
-
-                            {/* 2. Key Skill Alignment Table (Comparison and Improvement/Fix Area) */}
-                            <div className="mb-6">
-                                <p className="text-sm font-semibold text-gray-300 mb-3" style={{color: 'var(--color-primary-base)'}}>Key Skill Alignment (Comparison and Improvement Areas):</p>
-                                <div className="space-y-3">
-                                    {/* FIX: Check if SkillMatches is an array before mapping */}
-                                    {Array.isArray(analysisResult.SkillMatches) && analysisResult.SkillMatches.map((match, index) => (
-                                        <div key={index} className="p-3 rounded-lg border border-gray-700/50" style={{backgroundColor: 'var(--bg-header)'}}>
-                                            <p className="font-bold text-sm" style={{color: 'var(--color-secondary-base)'}}>{match.SkillRequired}</p>
-                                            <p className="text-xs text-gray-400 mt-1">
-                                                <span className="text-gray-500">Evidence:</span> {match.EvidenceFromProfile}
-                                            </p>
-                                        </div>
-                                    ))}
-                                </div>
-                                <p className="text-sm text-gray-500 mt-3">**Note:** Skills listed above where your "Evidence From Profile" is weaker or requires stretching are key areas for improvement or highlighting relevant project depth.</p>
-                            </div>
-                            
-                             {/* 3. Keyword Suggestions */}
-                            <div className="mb-2">
-                                <p className="text-sm font-semibold text-gray-300 mb-3" style={{color: 'var(--color-primary-base)'}}>Application Keyword Suggestions (Optimization):</p>
-                                <div className="flex flex-wrap gap-2">
-                                    {Array.isArray(analysisResult.KeywordSuggestions) && analysisResult.KeywordSuggestions.map((keyword, index) => (
-                                        <span key={index} className="px-3 py-1 text-xs font-mono rounded-full bg-yellow-600/30 text-yellow-300 border border-yellow-500/50">
-                                            {keyword}
-                                        </span>
-                                    ))}
-                                </div>
-                            </div>
-                        </div>
-                    )}
+              <details class="notes">
+                <summary>Build notes</summary>
+                <div class="notes__body">
+                  <div>
+                    <p class="notes__label">Product surface</p>
+                    <ul class="notes__list">
+                      <li>Fall protection plans, JHAs, toolbox talks, rescue plans, silica and heat-illness plans — each with citations.</li>
+                      <li>Live 0–100 site compliance score recalculated by Postgres functions and triggers, so it can't drift from the data.</li>
+                      <li>Crew certification tracking with expiry, verified status, and inspection-ready PDF output.</li>
+                      <li>Three billing tiers with entitlement limits, Paddle checkout, portal and webhooks; full demo mode without keys.</li>
+                    </ul>
+                  </div>
+                  <div>
+                    <p class="notes__label">Hard parts</p>
+                    <ul class="notes__list">
+                      <li>Hybrid RAG: vector search when embeddings are backfilled, DB keyword search otherwise, both returning cited digests.</li>
+                      <li>Row-level security scoping every table to an organisation — multi-tenancy as a database property, not an if-statement.</li>
+                      <li>Custom Supabase adapter for NextAuth with JWT sessions and server-signed CSRF tokens.</li>
+                      <li>Marketing site with SEO metadata, OpenGraph card, robots and sitemap, routing authed users straight to the dashboard.</li>
+                    </ul>
+                  </div>
                 </div>
-            );
-        };
-        // --- Main App Component ---
-
-        const App = () => {
-          // --- THEME CONTROL ---
-          const [theme, setTheme] = useState(DEFAULT_THEME);
-          
-          // State for application data and loading status
-          const [data, setData] = useState({ SKILLS: [], EXPERIENCE: [], CERTIFICATIONS: [], PROJECTS: [], ADDITIONAL_INSIGHTS: [] });
-          const [isLoading, setIsLoading] = useState(true);
-          const [activeSection, setActiveSection] = useState('home');
-          const [filterTag, setFilterTag] = useState('All');
-
-          // Set the global theme class on the body element
-          useEffect(() => {
-              const body = document.body;
-              body.className = getThemeClass(theme);
-          }, [theme]);
-
-
-          // Simulate data fetching on component mount
-          useEffect(() => {
-            const timer = setTimeout(() => {
-              // Using the provided RAW_DATA
-              const RAW_DATA = {
-                  SKILLS: [
-                    { name: 'Python (Pandas, NumPy, Matplotlib, Seaborn)', level: 90, category: 'Data Science' },
-                    { name: 'SQL / SQL Server', level: 90, category: 'Database' },
-                    { name: 'Excel / Power BI / Qlik Sense', level: 85, category: 'Data Visualization' },
-                    { name: 'WordPress / Elementor', level: 80, category: 'Frontend Development' },
-                    { name: 'SEO / Google Ads', level: 75, category: 'Digital Marketing' },
-                    { name: 'VB.NET / Application Dev', level: 70, category: 'Application Dev' },
-                    { name: 'Git / Version Control', level: 80, category: 'Development Tools' },
-                    { name: 'MongoDB', level: 70, category: 'Database' }, 
-                    { name: 'Machine Learning (Regression & Classification)', level: 75, category: 'Data Science' }, 
-                  ],
-                  EXPERIENCE: [
-                      {
-                          role: "Frontend Web Developer Intern",
-                          company: "The Xtremist",
-                          duration: "Oct 2024 - Dec 2024",
-                          location: "Remote",
-                          details: [
-                              "Developed and maintained responsive websites using WordPress and its plugins including Elementor.",
-                              "Worked on eCommerce functionalities, integrating PayPal and optimizing checkout processes.",
-                              "Assisted in implementing SEO strategies and managing Google Ads.",
-                              "Collaborated closely with the design and marketing teams to align frontend development with business goals.",
-                              "Applied critical thinking, problem-solving, and team collaboration in daily tasks.",
-                              "Strengthened communication and team-building skills in a remote work environment." 
-                          ]
-                      },
-                      {
-                          role: "Business Analyst Intern", 
-                          company: "Cognifyz Technologies",
-                          duration: "Jun 2025 - Jul 2025",
-                          location: "Remote",
-                          details: [
-                              "Utilized Python (Jupyter Notebook) for data analysis and business intelligence tasks.",
-                              "Worked with libraries like NumPy, Pandas, Matplotlib for data manipulation and visualization.",
-                              "Contributed to projects involving data cleaning, management, and insight generation.",
-                              "Created compelling data visualizations to support informed business decisions.",
-                              "Gained practical experience in interpreting trends and presenting actionable recommendations."
-                          ]
-                      },
-                      {
-                          role: "Machine Learning with Python Intern", 
-                          company: "Vaishnav Technologies",
-                          duration: "Jul 2025 - Oct 2025",
-                          location: "Remote",
-                          details: [
-                              "Performed Exploratory Data Analysis (EDA) on COVID-19 datasets, uncovering key trends in infection rate, mortality, and geographical spread.",
-                              "Cleaned, transformed, and visualized large datasets using Python (Pandas, NumPy, Matplotlib, Seaborn) to derive actionable insights.",
-                              "Built and evaluated machine learning models (Regression & Classification) to identify factors influencing COVID-19 case patterns.",
-                              "Presented insights through clear visualizations and reports, supporting data-driven decision making."
-                          ]
-                      }
-                  ],
-                  CERTIFICATIONS: [
-                      { name: 'Digital Engineering', issuer: 'Future Skills Prime', tag: 'GOLD' },
-                      { name: 'Data Science Marketing Analytics', issuer: 'Infosys' },
-                      { name: 'Data Science Ethics', issuer: 'Michigan University' },
-                      { name: 'Data Science IBM Intro to MongoDB', issuer: 'IBM' }, 
-                      { name: 'Qlik Sense Business Analyst', issuer: 'Qlik' },
-                      { name: 'Google Analytics / Adv Google', issuer: 'Google' },
-                      { name: 'Microsoft Power BI', issuer: 'Nasscom Associate' },
-                  ],
-                  PROJECTS: [
-                    {
-                      id: 1,
-                      name: 'Automated E-Portfolio System',
-                      tags: ['VB.NET', 'SQL Server', 'Application Dev', 'Report Generation'],
-                      description: 'Desktop-based application developed using VB.NET (front-end) and SQL Server (back-end). Designed to help students and professionals create, manage, and present structured digital portfolios. Features a user-friendly interface for easy data entry and includes a Report Generation Module.',
-                      github: GITHUB_URL,
-                    },
-                    {
-                      id: 2,
-                      name: 'Exploratory Data Analysis on Global COVID-19 Trends',
-                      tags: ['Python', 'EDA', 'ML', 'Data Viz'],
-                      description: 'Performed Exploratory Data Analysis (EDA) on large COVID-19 datasets to identify trends in infection growth, mortality rates, and regional case distribution. Built and evaluated predictive machine learning models to forecast case patterns.',
-                      github: GITHUB_URL,
-                    }
-                  ],
-                  ADDITIONAL_INSIGHTS: [
-                      "Balanced academic achievement with hands-on technical expertise in data analytics and development.",
-                      "Engaged in collaborative, team-based projects to deliver innovative solutions.",
-                      "Pursued creative interests suchs as design to foster problem-solving and visual thinking.",
-                      "Actively involved in community service and volunteering initiatives.",
-                      "Committed to continuous personal and professional growth through learning and upskilling.",
-                      "Demonstrated adaptability, leadership, and a strong drive for excellence across diverse domains."
-                  ]
-              };
-              setData(RAW_DATA);
-              setIsLoading(false);
-            }, 1000); // 1 second loading delay
-
-            return () => clearTimeout(timer);
-          }, []);
-
-
-          const allTags = data.PROJECTS.flatMap(p => p.tags);
-          const availableTags = useMemo(() => ['All', ...new Set(allTags)], [data.PROJECTS]);
-
-          const filteredProjects = useMemo(() => {
-            if (filterTag === 'All') return data.PROJECTS;
-            return data.PROJECTS.filter(p => p.tags.includes(filterTag));
-          }, [filterTag, data.PROJECTS]);
-
-          const RenderContent = () => {
-            if (isLoading && activeSection !== 'home') {
-                return <LoadingState />;
-            }
-            
-            switch (activeSection) {
-              case 'about':
-                return (
-                  <div className="space-y-8 text-gray-300">
-                    <p className="text-lg font-semibold mb-4 border-b border-gray-700 pb-2" style={{color: 'var(--color-primary-base)'}}>Professional Summary</p>
-                    <p className="leading-relaxed indent-8">
-                      Dynamic and results-driven professional with experience as a **Frontend Web Developer Intern** at The Xtremist and **Machine Learning with Python Intern** at Vaishnav Technologies. Skilled in WordPress development, SEO analysis, custom theme creation, and optimizing user experience. Aspiring Data Analyst with solid knowledge of **SQL, Excel, Power BI, and Python (Pandas, NumPy, Matplotlib)**, supported by hands-on EDA and machine learning project experience. A fast learner with strong problem-solving abilities, committed to transforming raw data into actionable insights. Eager to contribute to innovative teams and grow across web development, analytics, and data-driven roles.
-                    </p>
-                    <div className="mt-6">
-                        <p className="text-lg font-semibold mb-4 border-b border-gray-700 pb-2" style={{color: 'var(--color-primary-base)'}}>Work Experience</p>
-                        <div className="space-y-6">
-                            {data.EXPERIENCE.map((job, index) => (
-                                <ExperienceEntry key={index} {...job} />
-                            ))}
-                        </div>
-                    </div>
-                    {/* Education Section */}
-                    <div className="mt-6 pt-4 border-t border-gray-700">
-                        <p className="text-lg font-semibold mb-4 border-b border-gray-700 pb-2" style={{color: 'var(--color-primary-base)'}}>Education</p>
-                        <div className="space-y-4 text-gray-300">
-                            <p className="font-bold">Bachelor of Computer Application (BCA - Data Analytics Specialization)</p>
-                            <div className="flex justify-between text-sm">
-                                <span>Kristu Jayanti University</span>
-                                <span className="font-mono">Aug 2023 - Apr 2026</span>
-                            </div>
-                            <ul className="list-disc list-outside ml-5 space-y-1 text-sm text-gray-400">
-                                <li>Maintaining 8.2+ SGPA</li>
-                                <li>Skilled in data analysis, visualization, and analytical problem-solving through relevant coursework.</li>
-                                <li>Proactive, fast-learning, and efficient at multitasking across academics, projects, and upskilling.</li>
-                            </ul>
-                            
-                            <p className="font-bold pt-2">St. Claret Pu College</p>
-                            <div className="flex justify-between text-sm">
-                                <span>CLASS: XII CEBA (Computer science, Economics, Business Studies, Accountancy)</span>
-                                <span className="font-mono">2021-2023 | 91%</span>
-                            </div>
-                            <ul className="list-disc list-outside ml-5 space-y-1 text-sm text-gray-400">
-                                <li>Active participation in Sports and Cultural activities.</li>
-                            </ul>
-
-                            <p className="font-bold pt-2">Sri Auronbindo Vidya Mandir</p>
-                            <div className="flex justify-between text-sm">
-                                <span>CLASS: X SSLC</span>
-                                <span className="font-mono">2014-2021 | 91%</span>
-                            </div>
-                            <ul className="list-disc list-outside ml-5 space-y-1 text-sm text-gray-400">
-                                <li>House Captain, Team Leader.</li>
-                                <li>Active participation in Sports and Cultural activities.</li>
-                            </ul>
-                        </div>
-                    </div>
-                    {/* NEW: Additional Information/Soft Skills Section */}
-                    <div className="mt-6 pt-4 border-t border-gray-700">
-                        <p className="text-lg font-semibold mb-4 border-b border-gray-700 pb-2" style={{color: 'var(--color-primary-base)'}}>Additional Insights & Soft Skills</p>
-                        <ul className="list-disc list-outside ml-5 space-y-2 text-gray-300 text-base">
-                            {data.ADDITIONAL_INSIGHTS.map((item, index) => (
-                                <li key={index} className="interactive-card p-2 rounded-lg bg-gray-800/20 hover:bg-gray-800/50 hover:border-gray-700">{item}</li>
-                            ))}
-                        </ul>
-                    </div>
-                  </div>
-                );
-
-              case 'skills':
-                return (
-                  <div className="space-y-6">
-                    <p className="text-lg font-semibold mb-6" style={{color: 'var(--color-primary-base)'}}>Analytical Skill Breakdown</p>
-                    <div className="grid md:grid-cols-2 gap-x-10 gap-y-2">
-                        {data.SKILLS.map(skill => (
-                            <SkillBar key={skill.name} name={skill.name} level={skill.level} category={skill.category} />
-                        ))}
-                    </div>
-                    
-                    <div className="mt-10 pt-4 border-t border-gray-700">
-                         <p className="text-lg font-semibold mb-4" style={{color: 'var(--color-primary-base)'}}>Certifications & Courses</p>
-                         <div className="grid md:grid-cols-3 gap-4">
-                            {data.CERTIFICATIONS.map((cert, index) => (
-                                <div key={index} className="interactive-card p-3 rounded-lg bg-gray-800/50 border border-gray-700/50 hover:border-blue-400 hover:shadow-blue-500/10 text-sm">
-                                    <p className="font-bold text-gray-200">{cert.name}</p>
-                                    <p className="text-xs text-gray-500">{cert.issuer}</p>
-                                    {cert.tag && <span className="text-xs font-mono px-1 bg-yellow-600/30 text-yellow-300 rounded mt-1 inline-block">{cert.tag}</span>}
-                                </div>
-                            ))}
-                         </div>
-                    </div>
-                    <p className="text-gray-500 text-sm mt-8 border-t border-gray-700 pt-4">
-                        * Proficiency levels are self-assessed based on hands-on project experience in data analytics and web development.
-                    </p>
-                  </div>
-                );
-
-              case 'projects':
-                return (
-                  <div className="space-y-6">
-                    <p className="text-lg font-semibold " style={{color: 'var(--color-primary-base)'}}>Project Portfolio ({filterTag} Projects)</p>
-                    <div className="flex flex-wrap gap-2 mb-6 border-b border-gray-700 pb-4">
-                      <span className="text-gray-400 mr-2 font-mono">Filter by Tag:</span>
-                      {availableTags.map(tag => (
-                        <button
-                          key={tag}
-                          onClick={() => setFilterTag(tag)}
-                          className={`interactive-card px-3 py-1 text-sm rounded-full transition-colors duration-200 font-medium ${
-                            filterTag === tag
-                              ? 'bg-cyan-500 text-gray-900 shadow-md'
-                              : 'text-gray-300 hover:bg-cyan-700/50'
-                          }`}
-                          style={{backgroundColor: filterTag === tag ? 'var(--color-primary-base)' : 'var(--bg-card)', color: filterTag === tag ? 'var(--bg-base)' : 'var(--color-primary-base)'}}
-                        >
-                          {tag}
-                        </button>
-                      ))}
-                    </div>
-                    <div className="grid md:grid-cols-2 gap-8">
-                      {filteredProjects.map(p => (
-                        <ProjectCard key={p.id} project={p} />
-                      ))}
-                    </div>
-                    {filteredProjects.length === 0 && (
-                        <p className="text-red-400 p-4 bg-gray-800/50 rounded-lg">No projects found for tag: {filterTag}</p>
-                    )}
-                  </div>
-                );
-
-              case 'contact':
-                return (
-                  <div className="space-y-6 p-6 border border-gray-700 rounded-xl" style={{backgroundColor: 'var(--bg-header)'}}>
-                    <p className="text-lg font-semibold mb-4" style={{color: 'var(--color-primary-base)'}}>Contact Information</p>
-                    <div className="text-gray-300 leading-relaxed space-y-4">
-                      <p className="flex items-center">
-                        <span className="w-24 font-bold text-gray-400">Email:</span>
-                        <a href={`mailto:${CONTACT_EMAIL}`} className="text-cyan-400 hover:underline font-mono">{CONTACT_EMAIL}</a>
-                      </p>
-                      <p className="flex items-center">
-                        <span className="w-24 font-bold text-gray-400">Phone:</span>
-                        <span className="font-mono">{CONTACT_PHONE}</span>
-                      </p>
-                      <p className="flex items-center">
-                        <span className="w-24 font-bold text-gray-400">LinkedIn:</span>
-                        <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer" className="text-cyan-400 hover:underline font-mono">{LINKEDIN_URL}</a>
-                      </p>
-                      <p className="flex items-center">
-                        <span className="w-24 font-bold text-gray-400">GitHub:</span>
-                        <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer" className="text-cyan-400 hover:underline font-mono">{GITHUB_URL}</a>
-                      </p>
-                      <p className="flex items-center">
-                        <span className="w-24 font-bold text-gray-400">Resume:</span>
-                        <a href={RESUME_URL} target="_blank" rel="noopener noreferrer" className="text-cyan-400 hover:underline font-mono">Download PDF (Placeholder)</a>
-                      </p>
-                    </div>
-                  </div>
-                );
-
-              case 'home':
-              default:
-                return (
-                  <div className="space-y-8">
-                    {/* ENHANCEMENT: Name/Role container with hover effect and padding */}
-                    <div className="interactive-card p-4 md:p-6 rounded-lg border border-gray-700/50" 
-                         style={{backgroundColor: 'var(--bg-card)'}}>
-                        {/* Name is on its own line */}
-                        <div className="text-5xl md:text-6xl font-extrabold text-white leading-tight md:leading-none">
-                            <h1 className="glitch-text uppercase">KARTHIKEYAN K</h1>
-                        </div>
-                        
-                        {/* Role is on the line below, horizontally aligned (single line text) */}
-                        <div className="lg:text-xl text-lg text-gray-300 font-mono mt-2 md:mt-1 py-2">
-                            <span style={{color: 'var(--color-primary-base)'}} className="font-bold">{'<Role>'}</span> Front-end Web Developer / Data Analyst / Data Scientist Intern <span style={{color: 'var(--color-primary-base)'}} className="font-bold">{'</Role>'}</span>
-                        </div>
-                    </div>
-                    
-                    <p className="text-gray-400 max-w-2xl text-lg pt-4">
-                      Dynamic professional skilled in **Frontend Web Development** and **Data Analytics**. I leverage **Python, SQL, and Power BI** to translate complex data into clear, actionable business strategies. Committed to delivering visually appealing and technically sound solutions.
-                    </p>
-                    <div className="flex space-x-4 pt-4 mb-8">
-                        {/* LinkedIn Button with Brand Color (FIXED SVG) */}
-                        <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer" className="interactive-card px-4 py-2 rounded-lg font-semibold shadow-md flex items-center space-x-2 btn-linkedin">
-                           <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
-                             <path d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854V1.146zm4.943 12.248V6.169h-2.146v7.225h2.146zm-2.146-8.232c.224 0 .42-.194.42-.42 0-.224-.196-.42-.42-.42-.225 0-.42.196-.42.42 0 .226.195.42.42.42zm4.72 8.232V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.867 0 1.215.556 1.215 1.353v3.864h2.146v-5.381c0-.776-.145-1.552-.593-2.015-.44-.458-1.077-.73-1.631-.73-.448 0-.806.262-1.254.732V6.169h-2.146v7.225h2.146z"/>
-                           </svg>
-                            <span>LinkedIn</span>
-                        </a>
-                        
-                        {/* GitHub Button with Brand Color */}
-                        <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer" className="interactive-card px-4 py-2 rounded-lg font-semibold shadow-md flex items-center space-x-2 btn-github">
-                           <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
-                             <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.03 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8"/>
-                           </svg>
-                            <span>GitHub</span>
-                        </a>
-                    </div>
-
-                    {/* LLM Feature Integration */}
-                    <JobAnalyzer profileData={data} />
-                  </div>
-                );
-            }
-          };
-
-          return (
-            <div className="min-h-screen text-gray-100 font-sans p-4 md:p-10 flex flex-col items-center">
-              
-              {/* --- NEW: TOP-RIGHT THEME SWITCHER DROPDOWN --- */}
-              <ThemeSwitcher currentTheme={theme} onThemeChange={setTheme} options={THEME_SELECTION_OPTIONS} />
-              
-              {/* Navigation Tabs (Simplified and Clean) */}
-              <nav className="flex space-x-1 p-1 rounded-full shadow-lg transition duration-500 mb-4 sticky top-4 z-10"
-                   style={{backgroundColor: 'var(--bg-header)', borderColor: 'var(--color-primary-base)', marginRight: '8rem'}}> 
-                {[
-                  { id: 'home', label: 'Home' },
-                  { id: 'about', label: 'Profile & Experience' },
-                  { id: 'skills', label: 'Technical Skills' },
-                  { id: 'projects', label: 'Projects' },
-                  { id: 'contact', label: 'Contact' }
-                ].map(({ id, label }) => (
-                  <button
-                    key={id}
-                    onClick={() => setActiveSection(id)}
-                    className={`interactive-card px-5 py-2 text-sm md:text-base rounded-full transition-all duration-300 font-semibold ${
-                      activeSection === id
-                        ? 'text-gray-900 shadow-md'
-                        : 'text-gray-300 hover:bg-opacity-50'
-                    }`}
-                    style={{backgroundColor: activeSection === id ? 'var(--color-primary-base)' : 'transparent', color: activeSection === id ? 'var(--bg-base)' : 'var(--color-primary-base)'}}
-                  >
-                    {label}
-                  </button>
-                ))}
-              </nav>
-
-              /* Main Dashboard Interface */
-              <DashboardView title={activeSection.toUpperCase()}>
-                {RenderContent()}
-              </DashboardView>
-
-              <footer className="text-center text-sm text-gray-600 mt-8 p-4">
-                &copy; 2025 Karthikeyan K. Designed with a high-tech data stream aesthetic.
-              </footer>
+              </details>
             </div>
-          );
-        };
+          </div>
+        </article>
 
-        // Render the application
-        const container = document.getElementById('root');
-        // This is the FIX for the blank screen: immediate execution after all scripts are loaded.
-        if (container && window.ReactDOM) {
-            const root = ReactDOM.createRoot(container);
-            root.render(<App />);
-        } else {
-            console.error("Critical Error: React DOM failed to load or root container not found.");
-        }
-    </script>
+        <article class="work__item" data-reveal>
+          <div class="work__top">
+            <span class="work__idx">04</span>
+            <div>
+              <div class="work__head">
+                <h3 class="work__title">AI Engineering Workspace — Docker-first monorepo</h3>
+                <span class="work__kicker">In progress</span>
+              </div>
+              <p class="work__desc">
+                The platform underneath everything else: FastAPI gateway, Next.js dashboard, a
+                reusable AI package with NVIDIA NIM as primary and Ollama as offline fallback,
+                Qdrant for vectors, and a full observability stack wired in from the first commit
+                rather than bolted on later.
+              </p>
+              <div class="work__stack">
+                <span class="chip">FastAPI</span>
+                <span class="chip">SQLAlchemy 2 async</span>
+                <span class="chip">Alembic</span>
+                <span class="chip">Redis + RQ</span>
+                <span class="chip">Qdrant</span>
+                <span class="chip">Next.js 15</span>
+                <span class="chip">Loki · Promtail</span>
+                <span class="chip">Caddy</span>
+              </div>
+
+              <details class="notes">
+                <summary>Build notes</summary>
+                <div class="notes__body">
+                  <div>
+                    <p class="notes__label">Structure</p>
+                    <ul class="notes__list">
+                      <li><code>apps/api</code> and <code>apps/web</code> with <code>packages/ai</code> and <code>packages/shared</code> contracts between them.</li>
+                      <li>Compose base plus dev and observability overlays, so local, CI and prod share one definition.</li>
+                      <li>Deploy scripts for backup, restore, smoke, logs, healthcheck and secret generation.</li>
+                      <li>ADRs and runbooks live in the repo — decisions with dates on them.</li>
+                    </ul>
+                  </div>
+                  <div>
+                    <p class="notes__label">Guardrails</p>
+                    <ul class="notes__list">
+                      <li>Ruff, mypy, pytest, pre-commit, CodeQL and Gitleaks enforced from day one.</li>
+                      <li>Provider abstraction means swapping models never touches product code.</li>
+                      <li>Designed to scale from a laptop to a five-year platform without a rewrite.</li>
+                    </ul>
+                  </div>
+                </div>
+              </details>
+            </div>
+          </div>
+        </article>
+
+        <article class="work__item" data-reveal>
+          <div class="work__top">
+            <span class="work__idx">05</span>
+            <div>
+              <div class="work__head">
+                <h3 class="work__title">National Highways Logistics Grid — graph theory lab</h3>
+                <span class="work__kicker">TypeScript</span>
+              </div>
+              <p class="work__desc">
+                Why is the shortest Delhi→Bengaluru route not the fastest or the cheapest? An
+                in-browser lab that models India's highway network as a weighted graph, then runs
+                the same corridor under three different cost functions and lets you watch
+                Dijkstra resolve each one.
+              </p>
+              <div class="work__stack">
+                <span class="chip">React</span>
+                <span class="chip">TypeScript</span>
+                <span class="chip">Vite</span>
+                <span class="chip">Bun</span>
+                <span class="chip">Dijkstra</span>
+                <span class="chip">XLSX ingestion</span>
+              </div>
+
+              <details class="notes">
+                <summary>Build notes</summary>
+                <div class="notes__body">
+                  <div>
+                    <p class="notes__label">Labs in the app</p>
+                    <ul class="notes__list">
+                      <li>Step-by-step Dijkstra trace — the algorithm is visible, not a black box.</li>
+                      <li>Network description: connectivity, city degree, betweenness centrality.</li>
+                      <li>Expressway-closure simulation comparing the fastest route before and after a link disappears.</li>
+                      <li>Bring-your-own data via CSV or XLSX with a documented header contract.</li>
+                    </ul>
+                  </div>
+                  <div>
+                    <p class="notes__label">Why it's here</p>
+                    <ul class="notes__list">
+                      <li>Runs entirely client-side — no API key, no backend, no cost to open.</li>
+                      <li>Demonstrates optimisation under competing objectives, which is most of real analytics work.</li>
+                      <li>Built with Bun and a frozen lockfile so the environment is reproducible.</li>
+                    </ul>
+                  </div>
+                </div>
+              </details>
+            </div>
+          </div>
+        </article>
+
+        <article class="work__item" data-reveal>
+          <div class="work__top">
+            <span class="work__idx">06</span>
+            <div>
+              <div class="work__head">
+                <h3 class="work__title">Master-Resume.ai — tailoring + interview prep</h3>
+                <span class="work__kicker">TypeScript</span>
+              </div>
+              <p class="work__desc">
+                One workflow instead of four tabs: keep a master résumé, paste a job description,
+                get a role-specific draft with an ATS alignment estimate, then move straight into
+                interview questions, STAR outlines and a mock interview with feedback.
+              </p>
+              <div class="work__stack">
+                <span class="chip">React</span>
+                <span class="chip">Express</span>
+                <span class="chip">Gemini</span>
+                <span class="chip">PDF export</span>
+                <span class="chip">GitHub OAuth</span>
+                <span class="chip">LinkedIn OAuth</span>
+                <span class="chip">Google Drive</span>
+              </div>
+
+              <details class="notes">
+                <summary>Build notes</summary>
+                <div class="notes__body">
+                  <div>
+                    <p class="notes__label">Flow</p>
+                    <ul class="notes__list">
+                      <li>Structured résumé sections plus text import and parser upload.</li>
+                      <li>Keyword coverage and skill-gap analysis against the target JD.</li>
+                      <li>Skills heatmap showing where the profile is thin rather than just listing tags.</li>
+                      <li>Export tailored résumé to PDF, transcript and feedback to text.</li>
+                    </ul>
+                  </div>
+                  <div>
+                    <p class="notes__label">Engineering notes</p>
+                    <ul class="notes__list">
+                      <li>Express serves the API and runs Vite as middleware in dev — one process, no port juggling.</li>
+                      <li>Graceful degradation: unset <code>GEMINI_API_KEY</code> falls back to canned responses instead of crashing.</li>
+                      <li>OAuth integrations for GitHub, LinkedIn and Drive are optional and independently configurable.</li>
+                      <li>Explicitly labels generated claims as review-before-use — a résumé tool that lies is worse than none.</li>
+                    </ul>
+                  </div>
+                </div>
+              </details>
+            </div>
+          </div>
+        </article>
+
+      </div>
+
+      <div class="archive" data-reveal>
+        <p class="archive__title">Also built</p>
+        <div class="archive__list">
+          <a class="archive__row" href="https://github.com/orange-05/Covid-19-analysis" target="_blank" rel="noopener">
+            <span class="archive__name">COVID-19 Global Trends EDA</span>
+            <span class="archive__meta">Python · 2025</span>
+          </a>
+          <a class="archive__row" href="https://github.com/orange-05/portfolio-SE-project" target="_blank" rel="noopener">
+            <span class="archive__name">Automated E-Portfolio System</span>
+            <span class="archive__meta">VB.NET · SQL Server</span>
+          </a>
+          <a class="archive__row" href="https://orange-05.github.io/event-management/" target="_blank" rel="noopener">
+            <span class="archive__name">Event Management Platform</span>
+            <span class="archive__meta">TypeScript · live</span>
+          </a>
+          <a class="archive__row" href="https://github.com/orange-05/jarvis-news" target="_blank" rel="noopener">
+            <span class="archive__name">Jarvis News</span>
+            <span class="archive__meta">Python</span>
+          </a>
+          <a class="archive__row" href="https://github.com/orange-05/agentchase" target="_blank" rel="noopener">
+            <span class="archive__name">AgentChase</span>
+            <span class="archive__meta">TypeScript</span>
+          </a>
+          <a class="archive__row" href="https://github.com/orange-05/elitesphere" target="_blank" rel="noopener">
+            <span class="archive__name">Elitesphere</span>
+            <span class="archive__meta">Next.js</span>
+          </a>
+          <a class="archive__row" href="https://github.com/orange-05/PortfolioPulse" target="_blank" rel="noopener">
+            <span class="archive__name">PortfolioPulse</span>
+            <span class="archive__meta">Python</span>
+          </a>
+          <a class="archive__row" href="https://github.com/orange-05/aios" target="_blank" rel="noopener">
+            <span class="archive__name">AIOS — agent organisation</span>
+            <span class="archive__meta">Python · TS</span>
+          </a>
+          <a class="archive__row" href="https://github.com/orange-05/Ai-saas" target="_blank" rel="noopener">
+            <span class="archive__name">AI SaaS starter</span>
+            <span class="archive__meta">TypeScript</span>
+          </a>
+          <a class="archive__row" href="https://github.com/orange-05?tab=repositories" target="_blank" rel="noopener">
+            <span class="archive__name">Everything else →</span>
+            <span class="archive__meta">27 repos</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="experience">
+    <div class="shell">
+      <div class="section__head">
+        <span class="section__num">02</span>
+        <h2 class="section__title">Experience</h2>
+        <span class="section__note">Three internships · all remote</span>
+      </div>
+
+      <div class="roles">
+        <article class="role" data-reveal>
+          <div class="role__when">Jul — Oct 2025</div>
+          <div class="role__what">
+            <h3>Machine Learning with Python Intern</h3>
+            <p class="role__org">Vaishnav Technologies <span>· Hyderabad, remote</span></p>
+            <ul class="role__points">
+              <li>Ran EDA on a <b>500K+ record</b> COVID-19 dataset, mapping infection growth across 50+ regions and cutting data inconsistencies by <b>30%</b>.</li>
+              <li>Engineered features and trained regression and classification models in Scikit-learn, reaching <b>87%+ accuracy</b> on case-spread prediction.</li>
+              <li>Vectorised the cleaning and transformation steps in Pandas and NumPy, reducing processing time by roughly <b>40%</b>.</li>
+              <li>Produced 15+ Matplotlib and Seaborn visualisations plus a structured report used for internship deliverables.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="role" data-reveal>
+          <div class="role__when">Jun — Jul 2025</div>
+          <div class="role__what">
+            <h3>Business Analyst Intern</h3>
+            <p class="role__org">Cognifyz Technologies <span>· remote</span></p>
+            <ul class="role__points">
+              <li>Analysed three live business datasets in Jupyter, turning raw tables into trend findings the project team could act on.</li>
+              <li>Built Matplotlib and Pandas dashboards that cut reporting time by <b>25%</b>.</li>
+              <li>Delivered written recommendations alongside every chart — the visual was never the deliverable on its own.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="role" data-reveal>
+          <div class="role__when">Oct — Dec 2024</div>
+          <div class="role__what">
+            <h3>Frontend Web Developer Intern</h3>
+            <p class="role__org">The Xtremist <span>· remote</span></p>
+            <ul class="role__points">
+              <li>Built and maintained <b>5+ responsive WordPress sites</b> with Elementor, improving page-load performance by <b>20%</b>.</li>
+              <li>Integrated the PayPal gateway and reworked the checkout flow, removing <b>30%</b> of cart-abandonment steps.</li>
+              <li>Implemented on-page SEO and managed Google Ads campaigns contributing a <b>15%</b> lift in organic traffic.</li>
+              <li>Worked cross-functionally with design and marketing in a fully remote Agile cadence.</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="capabilities">
+    <div class="shell">
+      <div class="section__head">
+        <span class="section__num">03</span>
+        <h2 class="section__title">What I actually use</h2>
+        <span class="section__note">Grouped by job, not by buzzword</span>
+      </div>
+
+      <div class="caps">
+        <div class="cap" data-reveal>
+          <h3>Analysis &amp; modelling</h3>
+          <ul>
+            <li>Python <span>Pandas · NumPy</span></li>
+            <li>Scikit-learn <span>regression · classification</span></li>
+            <li>EDA &amp; feature engineering <span>daily</span></li>
+            <li>Statistical testing <span>coursework + applied</span></li>
+            <li>Model evaluation <span>calibration · F1</span></li>
+            <li>Jupyter <span>notebooks</span></li>
+          </ul>
+        </div>
+
+        <div class="cap" data-reveal>
+          <h3>Data &amp; storage</h3>
+          <ul>
+            <li>PostgreSQL <span>+ pgvector</span></li>
+            <li>SQL Server <span>since 2024</span></li>
+            <li>MongoDB <span>document modelling</span></li>
+            <li>SQL <span>window fns · CTEs</span></li>
+            <li>Supabase <span>RLS · triggers</span></li>
+            <li>Qdrant <span>vector store</span></li>
+          </ul>
+        </div>
+
+        <div class="cap" data-reveal>
+          <h3>BI &amp; visualisation</h3>
+          <ul>
+            <li>Power BI <span>dashboards</span></li>
+            <li>Qlik Sense <span>associate cert</span></li>
+            <li>Tableau <span>advanced</span></li>
+            <li>Matplotlib / Seaborn <span>publication figures</span></li>
+            <li>Excel <span>modelling</span></li>
+            <li>Grafana <span>ops dashboards</span></li>
+          </ul>
+        </div>
+
+        <div class="cap" data-reveal>
+          <h3>Engineering</h3>
+          <ul>
+            <li>FastAPI <span>async APIs</span></li>
+            <li>Next.js / React <span>App Router</span></li>
+            <li>TypeScript <span>strict</span></li>
+            <li>Docker <span>multi-stage builds</span></li>
+            <li>Terraform <span>HCL provisioning</span></li>
+            <li>GitHub Actions <span>CI / CD</span></li>
+          </ul>
+        </div>
+
+        <div class="cap" data-reveal>
+          <h3>AI systems</h3>
+          <ul>
+            <li>LLM pipelines <span>Gemini · NIM</span></li>
+            <li>Retrieval / RAG <span>hybrid vector + keyword</span></li>
+            <li>Agent orchestration <span>in progress</span></li>
+            <li>Document intelligence <span>PDF · OCR</span></li>
+            <li>Prompt + schema contracts <span>structured output</span></li>
+            <li>Evaluation harnesses <span>planted-benchmark</span></li>
+          </ul>
+        </div>
+
+        <div class="cap" data-reveal>
+          <h3>Operations &amp; security</h3>
+          <ul>
+            <li>Prometheus <span>metrics</span></li>
+            <li>Loki / Promtail <span>log aggregation</span></li>
+            <li>Trivy · Syft · Cosign <span>supply chain</span></li>
+            <li>Zero-trust gating <span>design pattern</span></li>
+            <li>OWASP basics <span>RLS · CSRF · JWT</span></li>
+            <li>Web / SEO / Google Ads <span>from agency work</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="credentials">
+    <div class="shell">
+      <div class="section__head">
+        <span class="section__num">04</span>
+        <h2 class="section__title">Credentials</h2>
+        <span class="section__note">Education · certifications</span>
+      </div>
+
+      <div class="creds">
+        <div>
+          <div class="edu" data-reveal>
+            <div class="edu__row">
+              <h3>BCA — Data Analytics Specialisation</h3>
+              <span class="edu__when">Aug 2023 — Jul 2026</span>
+            </div>
+            <p class="edu__place">Kristu Jayanti University, Bengaluru · <em>SGPA 8.2+</em></p>
+            <p class="edu__note">Data structures, database management, statistics, machine learning, business analytics, data visualisation.</p>
+          </div>
+
+          <div class="edu" data-reveal>
+            <div class="edu__row">
+              <h3>Class XII — CEBA</h3>
+              <span class="edu__when">2021 — 2023 · 91%</span>
+            </div>
+            <p class="edu__place">St. Claret PU College · Computer Science, Economics, Business Studies, Accountancy.</p>
+          </div>
+
+          <div class="edu" data-reveal>
+            <div class="edu__row">
+              <h3>Class X — SSLC</h3>
+              <span class="edu__when">2014 — 2021 · 91%</span>
+            </div>
+            <p class="edu__place">Sri Aurobindo Vidya Mandir · House Captain and Team Leader.</p>
+          </div>
+        </div>
+
+        <div class="certlist" data-reveal>
+          <div class="cert">
+            <span class="cert__name">Digital Engineering <span class="cert__tag">GOLD</span></span>
+            <span class="cert__issuer">Future Skills Prime</span>
+          </div>
+          <div class="cert">
+            <span class="cert__name">Associate Data Analyst</span>
+            <span class="cert__issuer">Celonis</span>
+          </div>
+          <div class="cert">
+            <span class="cert__name">Qlik Sense Business Analyst</span>
+            <span class="cert__issuer">Qlik</span>
+          </div>
+          <div class="cert">
+            <span class="cert__name">Google Analytics &amp; Advanced Google</span>
+            <span class="cert__issuer">Google</span>
+          </div>
+          <div class="cert">
+            <span class="cert__name">Microsoft Power BI</span>
+            <span class="cert__issuer">NASSCOM</span>
+          </div>
+          <div class="cert">
+            <span class="cert__name">Data Science — Marketing Analytics</span>
+            <span class="cert__issuer">Infosys</span>
+          </div>
+          <div class="cert">
+            <span class="cert__name">Introduction to MongoDB</span>
+            <span class="cert__issuer">IBM</span>
+          </div>
+          <div class="cert">
+            <span class="cert__name">Data Science Ethics</span>
+            <span class="cert__issuer">Univ. of Michigan</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="contact">
+    <div class="shell">
+      <div class="section__head">
+        <span class="section__num">05</span>
+        <h2 class="section__title">Contact</h2>
+      </div>
+
+      <div class="contact">
+        <div data-reveal>
+          <p class="contact__lede">Hiring for something that touches <em>data or AI</em>?</p>
+          <p class="contact__body">
+            I'm looking for applied ML, data engineering and analytics roles — remote or Bengaluru.
+            Contract and part-time work is welcome too. Fastest route is email; I read everything.
+          </p>
+        </div>
+
+        <div data-reveal>
+          <div class="mailline">
+            <a href="mailto:karthikeyankkarthik7@gmail.com">karthikeyankkarthik7@gmail.com</a>
+            <button class="copybtn" type="button" data-copy="karthikeyankkarthik7@gmail.com">
+              <span data-copy-label>Copy</span>
+            </button>
+          </div>
+
+          <div class="socials">
+            <a class="social" href="https://www.linkedin.com/in/karthikeyan-k-87050a290" target="_blank" rel="noopener">
+              <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854V1.146zm4.943 12.248V6.169h-2.146v7.225h2.146zm-2.146-8.232c.224 0 .42-.194.42-.42 0-.224-.196-.42-.42-.42-.225 0-.42.196-.42.42 0 .226.195.42.42.42zm4.72 8.232V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.867 0 1.215.556 1.215 1.353v3.864h2.146v-5.381c0-.776-.145-1.552-.593-2.015-.44-.458-1.077-.73-1.631-.73-.448 0-.806.262-1.254.732V6.169h-2.146v7.225h2.146z"/></svg>
+              LinkedIn
+              <span class="social__arrow">↗</span>
+            </a>
+            <a class="social" href="https://github.com/orange-05" target="_blank" rel="noopener">
+              <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.03 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+              GitHub
+              <span class="social__arrow">↗</span>
+            </a>
+            <a class="social" href="assets/resume/Karthikeyan_K_Resume.pdf" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8Z"/><path d="M14 3v5h5"/></svg>
+              Résumé (PDF)
+              <span class="social__arrow">↗</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer shell">
+  <span>© <span data-year>2026</span> Karthikeyan K</span>
+  <span>Built without a framework — hand-written HTML, CSS, JS</span>
+  <span class="footer__right"><a href="#top">Back to top ↑</a></span>
+</footer>
+
+<script src="assets/js/main.js"></script>
 </body>
 </html>

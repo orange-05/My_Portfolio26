@@ -1,179 +1,134 @@
 # My Portfolio 2026
 
 ![HTML](https://img.shields.io/badge/HTML-E34F26?style=for-the-badge&logo=html5&logoColor=white)
+![CSS](https://img.shields.io/badge/CSS-663399?style=for-the-badge&logo=css&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
 ![License: GPL-3.0](https://img.shields.io/badge/License-GPL--3.0-blue.svg?style=for-the-badge)
 
-> **Personal portfolio web app** -- A clean, responsive showcase of projects, skills, and experience built with vanilla HTML/CSS/JS.
+> **Personal portfolio** — static, zero-dependency, no build step. One HTML file, one stylesheet, one script.
+
+**Live:** https://orange-05.github.io/My_Portfolio26/
 
 ---
 
-## Overview
+## What this is
 
-**My_Portfolio26** is a lightweight, single-page portfolio website designed to present my work as a developer. No frameworks, no build steps -- just clean, semantic HTML5 with modern CSS and vanilla JavaScript. Deployed on GitHub Pages.
+A single-page portfolio for **Karthikeyan K** — data science, ML systems, applied AI. Six sections: hero, selected work, experience, capabilities, credentials, contact.
 
-**Live Demo:** https://orange-05.github.io/My_Portfolio26/
+The site is deliberately boring to deploy and boring to break:
 
----
-
-## Features
-
-- **Responsive Design** -- Mobile-first, works on all screen sizes
-- **Semantic HTML5** -- Accessible, SEO-friendly markup
-- **Smooth Animations** -- CSS transitions + IntersectionObserver scroll effects
-- **Project Showcase** -- Filterable project cards with tech tags
-- **Contact Form** -- Formspree/Netlify Forms integration ready
-- **Dark Mode** -- System preference detection + manual toggle
-- **Performance Optimized** -- No dependencies, under 50KB total
+- **No frameworks, no CDN, no build step.** The previous version loaded React and Babel from CDNs and rendered a blank page when either failed to arrive. This one cannot fail that way.
+- **Content is in the HTML.** All copy is real markup — crawlable, printable, readable with JavaScript disabled.
+- **Animations are opt-in.** Scroll reveals only activate after JS confirms it is running (`html.js` gate), so a script error degrades to a fully visible page instead of an empty one.
 
 ---
 
-## Tech Stack
-
-| Layer | Technology |
-|-------|------------|
-| **Markup** | HTML5 (semantic) |
-| **Styling** | CSS3 (Custom Properties, Grid, Flexbox) |
-| **Scripting** | Vanilla ES6+ (modules) |
-| **Deployment** | GitHub Pages |
-| **License** | GPL-3.0 |
-
----
-
-## Project Structure
+## Files
 
 ```text
 My_Portfolio26/
-+-- index.html           # Main entry point
-+-- assets/
-|   +-- css/
-|   |   +-- main.css     # Core styles
-|   |   +-- components.css  # Reusable components
-|   |   +-- themes.css  # Dark/light mode
-|   +-- js/
-|   |   +-- main.js     # App initialization
-|   |   +-- navigation.js   # Smooth scroll, mobile menu
-|   |   +-- projects.js     # Project filtering/rendering
-|   |   +-- theme.js        # Dark mode toggle
-|   +-- images/         # Optimized WebP/AVIF assets
-+-- LICENSE             # GPL-3.0
-+-- README.md           # This file
+├── index.html                              # Entire page: markup + metadata
+├── favicon.svg                             # Inline SVG mark
+├── assets/
+│   ├── css/main.css                        # Design tokens → layout → components → responsive → print
+│   ├── js/main.js                          # Theme, drawer, reveal, scroll-spy, copy
+│   └── resume/Karthikeyan_K_Resume.pdf     # Downloadable résumé
+├── .legacy-index.html                      # Previous React build, kept for reference
+├── LICENSE                                 # GPL-3.0
+└── README.md
 ```
+
+`.legacy-index.html` is not linked from the site and can be deleted.
 
 ---
 
-## Quick Start
+## Run it locally
 
-### Prerequisites
-- Any modern browser
-- Optional: VS Code + Live Server extension for local dev
-
-### Local Development
+No install step. Either:
 
 ```bash
-# Clone the repository
-git clone https://github.com/orange-05/My_Portfolio26.git
-cd My_Portfolio26
-
-# Option 1: Open directly in browser
-open index.html
-
-# Option 2: Serve locally (recommended for routing)
-npx serve .
-# or
+# Any static server works
 python -m http.server 8000
+# → http://localhost:8000
 ```
 
-Visit http://localhost:8000 (or 5500 for Live Server).
+…or just open `index.html` directly. Everything works from `file://` except the résumé download, which some browsers restrict for local files — hence the server.
 
 ---
 
-## Customization
+## Design system
 
-### Personal Info
-Edit `index.html` -- update:
-- Name, title, bio in `<header>`
-- Social links in `<footer>`
-- Project data in `<section id="projects">`
+All visual decisions live in custom properties at the top of `assets/css/main.css`. Change them there; nothing is hard-coded downstream.
 
-### Styling
-Modify CSS custom properties in `assets/css/main.css`:
 ```css
 :root {
-  --color-primary: #2563eb;
-  --color-accent: #f59e0b;
-  --font-sans: 'Inter', system-ui, sans-serif;
-  --spacing-unit: 1rem;
-  /* ... more variables */
+  --bg:      #0b0b0c;   /* page */
+  --ink:     #f2f0ec;   /* primary text */
+  --accent:  #ff7a2f;   /* rules, labels, primary action */
+}
+
+:root[data-theme="light"] {
+  --bg:      #f4f1ea;
+  --ink:     #14130f;
+  --accent:  #a63f08;
 }
 ```
 
-### Projects
-Projects are defined in `assets/js/projects.js` as an array of objects:
-```js
-const projects = [
-  {
-    title: "Project Name",
-    description: "Brief description",
-    tech: ["HTML", "CSS", "JS"],
-    link: "https://github.com/...",
-    image: "assets/images/project.webp"
-  },
-  // ...
-];
-```
+- **Type** — Archivo (display), Inter (body), a mono face for labels and data.
+- **Themes** — dark by default, light on toggle. The choice persists in `localStorage` under `kk-theme` and is applied before first paint, so there is no flash.
+- **Contrast** — every text style is measured against its actual background in both themes; the lowest ratio is 4.88:1 (WCAG AA needs 4.5:1).
+
+---
+
+## Behaviour
+
+`assets/js/main.js` is ~7 KB and does five things, each isolated:
+
+| Feature | Notes |
+|---|---|
+| Theme toggle | Writes `kk-theme`, respects `prefers-color-scheme` on first visit |
+| Mobile drawer | Focus-trapped, closes on nav click and `Escape` |
+| Scroll reveal | Gated behind `html.js`; disabled under `prefers-reduced-motion` |
+| Scroll spy | Highlights the current section in the nav |
+| Copy email | Clipboard API, with an `execCommand` fallback and a visible "Select" state if both are refused |
+
+Every one of these is an enhancement. Turn JavaScript off and the page still reads, navigates, and prints.
+
+---
+
+## Accessibility & print
+
+- One `<h1>`, no skipped heading levels, `<html lang="en">`
+- Icon-only buttons carry `aria-label`; all external links have `rel="noopener"`
+- Visible focus rings, keyboard-operable disclosure widgets (`<details>`)
+- A dedicated print stylesheet: white background, chrome hidden, links expanded
+
+Verified by driving headless Chrome over the DevTools Protocol at **320 / 390 / 768 / 1440 px** — zero horizontal overflow at every width, zero console errors, zero failed requests.
 
 ---
 
 ## Deployment
 
-### GitHub Pages (Automatic)
-1. Push to `main` branch
-2. Go to **Settings > Pages**
-3. Source: **Deploy from branch > main > / (root)**
-4. Your site: https://orange-05.github.io/My_Portfolio26/
+GitHub Pages, branch `main`, root folder. Pushing to `main` is the entire deploy:
 
-### Netlify / Vercel
-Connect repo -- auto-detects static site -- deploy.
+```bash
+git add -A && git commit -m "..." && git push
+```
 
----
-
-## Accessibility
-
-- Semantic landmarks (`<header>`, `<main>`, `<section>`, `<footer>`)
-- ARIA labels on interactive elements
-- Focus-visible outlines for keyboard navigation
-- Color contrast ratios >= 4.5:1 (WCAG AA)
-- Reduced motion support (`prefers-reduced-motion`)
+No Actions workflow, no artifact upload — Pages serves the files as they sit in the repo.
 
 ---
 
-## Contributing
+## Using this as a template
 
-This is a personal portfolio, but suggestions welcome!
-
-1. Fork the repo
-2. Create a feature branch: `git checkout -b feat/amazing-idea`
-3. Commit changes: `git commit -m "feat: add amazing idea"`
-4. Push: `git push origin feat/amazing-idea`
-5. Open a Pull Request
-
----
-
-## License
-
-**GPL-3.0** -- See [LICENSE](LICENSE) for details.
-
-> This license requires derivative works to be open source. If you use this as a template for your own portfolio, please keep it open source or contact me for alternative licensing.
+You are welcome to. GPL-3.0 means derivative works stay open source — see [LICENSE](LICENSE). Replace the copy in `index.html`, the résumé PDF, and the tokens in `main.css`; the layout will hold.
 
 ---
 
 ## Author
 
-**Karthikeyan K** (BCA Analytics)
+**Karthikeyan K** — BCA Data Analytics → MSc Data Science, Bengaluru
+
 - GitHub: [@orange-05](https://github.com/orange-05)
-- Location: Bengaluru, India
-- "Passionate Developer"
-
----
-
-*Generated with care -- last updated July 2026*
+- LinkedIn: [karthikeyan-k](https://www.linkedin.com/in/karthikeyan-k-87050a290/)
+- Email: karthikeyankkarthik7@gmail.com
