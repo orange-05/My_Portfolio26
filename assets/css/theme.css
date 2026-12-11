@@ -1,0 +1,419 @@
+/* ==========================================================================
+   Karthikeyan K — the analyst signature layer
+   motion.css supplies the motion grammar; this file supplies the visual
+   identity. It answers one question: what does this person's work look like
+   when it isn't being described in words?
+
+   The vocabulary is measurement, because that is the job:
+     distribution, calibration, sampling, confidence interval, outlier.
+   Nothing here is a generic tech flourish — each motif is a picture of a
+   specific analytic act.
+
+   Every rule is additive and every decorative element is aria-hidden, so the
+   site degrades to its plain self. Nothing in this file draws a colour
+   outside the palette already in main.css.
+
+   Contents
+     T1  Tokens — the marks a plot needs
+     T2  Hero figure: the distribution (the signature piece)
+     T3  Rail: calibrated scale instead of a progress bar
+     T4  Section numerics: a KPI band under every head
+     T5  Work rows: a confidence bar that resolves on hover
+     T6  Status: a live sampling pulse
+     T7  Contact: endpoint, not a sign-off
+     T8  Reduced motion / print / no-JS
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   T1. Tokens
+   Chart calibration marks. Deliberately quieter than the ink so a plot reads
+   as apparatus, never as content.
+   -------------------------------------------------------------------------- */
+:root {
+  --tick: color-mix(in srgb, var(--ink) 22%, transparent);
+  --tick-strong: color-mix(in srgb, var(--ink) 42%, transparent);
+  --plot-line: color-mix(in srgb, var(--accent) 85%, transparent);
+  --plot-fill: color-mix(in srgb, var(--accent) 10%, transparent);
+  --plot-fill-deep: color-mix(in srgb, var(--accent) 20%, transparent);
+}
+
+/* --------------------------------------------------------------------------
+   T2. Hero figure — the distribution
+   A kernel density estimate drawn as an SVG path that draws itself left to
+   right. This is the thesis piece: it answers "what does this person do?"
+   before a single line is read.
+
+   Placement is in normal flow, as a band at the foot of the hero. An earlier
+   draft pinned it absolutely to the hero and it ran underneath the spec table,
+   muddying the DEGREE and REPOS rules — a decorative figure must never cost
+   legibility. In flow it costs 140px of height and cannot collide with
+   anything.
+   -------------------------------------------------------------------------- */
+.hero__plot {
+  display: none;
+}
+
+@media (min-width: 900px) {
+  .hero__plot {
+    display: block;
+    position: relative;
+    height: 140px;
+    margin-top: clamp(1.25rem, 2.5vw, 2rem);
+    pointer-events: none;
+    /* Feather both ends so the band reads as a figure, not a box */
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 7%, #000 93%, transparent 100%);
+    mask-image: linear-gradient(90deg, transparent 0%, #000 7%, #000 93%, transparent 100%);
+  }
+}
+
+.hero__plot svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: visible;
+}
+
+/* Baseline: the axis the data sits on */
+.hero__plot .axis {
+  stroke: var(--tick);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+/* Tick marks — real calibration, not dots for texture */
+.hero__plot .tick {
+  stroke: var(--tick);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+.hero__plot .tick--major {
+  stroke: var(--tick-strong);
+}
+
+/* The density curve. Drawn on with dash offset. */
+.hero__plot .curve {
+  fill: none;
+  stroke: var(--plot-line);
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+
+/* Area under the curve — the thing a KDE actually communicates */
+.hero__plot .area {
+  fill: url(#plotFill);
+  opacity: 0;
+}
+
+/* Points sitting on the curve. They sample in one at a time. */
+.hero__plot .pt {
+  fill: var(--accent);
+  stroke: none;
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+/* The one part of the figure allowed near text: nothing. The figure is
+   apparatus and carries no labels — see the note in theme.js. */
+
+/* --- The draw-on sequence ------------------------------------------------ */
+html.js.motion-ready .hero__plot .area {
+  animation: plot-area var(--dur-3) var(--ease-out) 260ms both;
+}
+
+html.js.motion-ready .hero__plot .curve {
+  stroke-dasharray: var(--len, 2000);
+  stroke-dashoffset: var(--len, 2000);
+  animation: plot-draw 1100ms var(--ease-out) 200ms both;
+}
+
+html.js.motion-ready .hero__plot .pt {
+  animation: pt-in 420ms var(--ease-out) both;
+  animation-delay: calc(320ms + var(--pi, 0) * 90ms);
+}
+
+html.js.motion-ready .hero__plot .mean {
+  animation: mean-in 520ms var(--ease-out) 560ms both;
+}
+
+@keyframes plot-draw {
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes plot-area {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes pt-in {
+  0%   { opacity: 0; transform: scale(0); }
+  70%  { opacity: 1; transform: scale(1.5); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+@keyframes mean-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* --------------------------------------------------------------------------
+   T3. Rail — calibrated scale
+   The rail was an index card spine with a progress fill. Make it a measuring
+   instrument: major ticks down its length, the read-head at the current
+   position. You are reading a document; a document has a scale.
+   -------------------------------------------------------------------------- */
+@media (min-width: 1080px) {
+  .rail__line {
+    overflow: visible;
+  }
+
+  /* Minor ticks every 1/12th of the rail */
+  .rail__line::before {
+    content: "";
+    position: absolute;
+    inset-block: 0;
+    left: 50%;
+    width: 5px;
+    transform: translateX(-50%);
+    /* A repeating hairline makes a ruler, not a ladder of divs */
+    background-image: linear-gradient(to bottom, var(--tick) 0 1px, transparent 1px 100%);
+    background-size: 100% calc(100% / 12);
+    opacity: 0.8;
+  }
+
+  /* Read-head: a bright bevelled slider that tracks the progress fill */
+  .rail__line::after {
+    box-shadow: 0 0 0 1px var(--bg);
+  }
+}
+
+/* The read-head gets a physical knob so it reads as an instrument pointer */
+@media (min-width: 1080px) {
+  .rail__knob {
+    position: absolute;
+    left: 50%;
+    top: calc(var(--scroll-progress) * 100%);
+    width: 7px;
+    height: 3px;
+    transform: translate(-50%, -50%);
+    background: var(--accent);
+    box-shadow: 0 0 0 2px var(--bg);
+    pointer-events: none;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   T4. Section numerics — a KPI band
+   Each section head already has a number and a title. Give it a third
+   element: the one metric that section is about. Small, mono, quiet — read
+   like the summary row of a report, not like a stat card.
+   -------------------------------------------------------------------------- */
+.section__kpi {
+  display: none;
+}
+
+@media (min-width: 720px) {
+  .section__head {
+    position: relative;
+  }
+
+  .section__kpi {
+    display: flex;
+    align-items: baseline;
+    gap: 0.5rem;
+    margin-left: auto;
+    font-family: var(--font-mono);
+    font-size: 0.625rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    white-space: nowrap;
+  }
+
+  .section__kpi b {
+    font-size: 0.8125rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* A hairline bracket tying the number to the head */
+  .section__kpi::before {
+    content: "";
+    width: 18px;
+    height: 1px;
+    background: var(--line);
+    align-self: center;
+    flex: none;
+  }
+}
+
+/* Numerals roll rather than appear, so the number reads as arriving */
+html.js .section.is-in .section__kpi b {
+  animation: kpi-in var(--dur-2) var(--ease-out) 200ms both;
+}
+
+@keyframes kpi-in {
+  from { opacity: 0; transform: translateY(5px); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* --------------------------------------------------------------------------
+   T5. Work rows — a calibration rule
+   Under each title, a hairline with graduated ticks: the scale on the edge of
+   a measuring instrument.
+
+   This replaced a "confidence bar" whose widths were invented numbers
+   (0.92, 0.88, 0.69 …). There was no denominator behind them, so they read as
+   data while encoding nothing — a broken-looking underline with a made-up
+   value. A portfolio must not ship a chart that lies. Nothing here is
+   quantitative, so nothing here can be wrong.
+
+   The ticks are a repeating gradient, so this costs no DOM and no JS.
+   -------------------------------------------------------------------------- */
+/* Three layers, all anchored to the bottom edge so they share one rail:
+   a 1px base line, 4px minor graduations every 9px, 7px major ones every 54px.
+   A single uniform tick height reads as a dotted divider; the major/minor
+   rhythm is what makes it read as the edge of a scale. */
+.work__rule {
+  display: block;
+  flex: 1 0 100%;
+  position: relative;
+  height: 7px;
+  margin-top: 0.2rem;
+  opacity: 0.8;
+  background-image:
+    repeating-linear-gradient(90deg, var(--tick-strong) 0 1px, transparent 1px 54px),
+    repeating-linear-gradient(90deg, var(--tick) 0 1px, transparent 1px 9px),
+    linear-gradient(90deg, var(--tick) 0 100%);
+  background-size: auto 7px, auto 4px, auto 1px;
+  background-position: 0 100%, 0 100%, 0 100%;
+  background-repeat: repeat-x, repeat-x, no-repeat;
+  /* Draw on from the left, once, when the row arrives */
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition: none;
+}
+
+html.js .work__item.is-in .work__rule {
+  animation: rule-in 900ms var(--ease-out) 220ms both;
+}
+
+@keyframes rule-in {
+  to { transform: scaleX(1); }
+}
+
+/* On hover the rule sharpens — the instrument coming into focus */
+@media (hover: hover) and (pointer: fine) {
+  .work__item:hover .work__rule,
+  .work__item:focus-within .work__rule {
+    opacity: 1;
+    transition: opacity var(--dur-1) var(--ease-out);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   T6. Status — live sampling
+   The "Open to roles" dot already pulses. Give the pulse a meaning: a
+   sampling indicator that sweeps, like a monitor taking a reading.
+   -------------------------------------------------------------------------- */
+.status__dot {
+  position: relative;
+}
+
+.status__dot::after {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  border-radius: 50%;
+  border: 1px solid #4ade80;
+  opacity: 0;
+  pointer-events: none;
+}
+
+html.js.motion-ready .status__dot::after {
+  animation: sample 3.2s var(--ease-out) 1.2s infinite;
+}
+
+@keyframes sample {
+  0%   { opacity: 0.55; transform: scale(0.7); }
+  60%  { opacity: 0;    transform: scale(1.9); }
+  100% { opacity: 0;    transform: scale(1.9); }
+}
+
+/* --------------------------------------------------------------------------
+   T7. Contact — an endpoint, not a sign-off
+   A contact block in an analyst's document is the address to send the query
+   to. Give it a terminal prompt caret that accepts input.
+   -------------------------------------------------------------------------- */
+@media (min-width: 720px) {
+  #contact .section__title::after {
+    content: "";
+    display: inline-block;
+    width: 0.5ch;
+    height: 1em;
+    margin-left: 0.18em;
+    background: var(--accent);
+    vertical-align: -0.08em;
+    opacity: 0.85;
+  }
+
+  html.js.motion-ready #contact .section__title::after {
+    animation: caret 1.15s steps(2, jump-none) infinite;
+  }
+}
+
+@keyframes caret {
+  0%, 45%   { opacity: 0.85; }
+  50%, 100% { opacity: 0; }
+}
+
+/* --------------------------------------------------------------------------
+   T8. Degradation
+   Reduced motion: every motif lands on its resting state, which is the
+   finished plot, a full confidence bar, and no pulses.
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  .hero__plot .area { opacity: 1 !important; }
+  .hero__plot .curve {
+    stroke-dashoffset: 0 !important;
+    animation: none !important;
+  }
+  .hero__plot .pt {
+    opacity: 1 !important;
+    animation: none !important;
+    transform: scale(1) !important;
+  }
+  .work__rule {
+    transform: scaleX(1) !important;
+    animation: none !important;
+    opacity: 1 !important;
+  }
+  html.js.motion-ready .status__dot::after {
+    animation: none !important;
+    opacity: 0 !important;
+  }
+  html.js.motion-ready #contact .section__title::after {
+    animation: none !important;
+    opacity: 0.85 !important;
+  }
+  html.js .section.is-in .section__kpi b {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .rail__knob { display: none; }
+}
+
+/* Print: a plot belongs on paper, the theatre does not */
+@media print {
+  .hero__plot { display: block; position: static; height: 120px; opacity: 0.7; }
+  .hero__plot .pt { opacity: 1 !important; }
+  .hero__plot .curve { stroke-dashoffset: 0 !important; }
+  .rail__knob { display: none !important; }
+  .work__rule { transform: scaleX(1) !important; opacity: 1 !important; }
+}
