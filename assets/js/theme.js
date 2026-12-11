@@ -70,7 +70,10 @@
     }
 
     // --- scale to viewbox ------------------------------------------------
-    var PAD_T = 26, PAD_B = 30, PAD_L = 0, PAD_R = 0;
+    // PAD_T is generous because direct labels sit above the peak, inside the
+    // figure box. It was 26 when the curve had no labels; at that value the
+    // peak label clipped against the top edge.
+    var PAD_T = 56, PAD_B = 30, PAD_L = 0, PAD_R = 0;
     var plotH = H - PAD_T - PAD_B;
     function px(x) { return PAD_L + x * (W - PAD_L - PAD_R); }
     function py(y) { return PAD_T + plotH - (y / maxY) * plotH; }
@@ -171,11 +174,98 @@
     // What remains — curve, area, calibrated axis, mean rule — reads as
     // apparatus, which is exactly what it is.
 
+    // --- direct labels -----------------------------------------------------
+    // These are the labels the figure was missing. They name the two things
+    // the data actually contains — a main population around 0.56 and a low
+    // outlier tail — rather than inventing a scale the drawing cannot support.
+    //
+    // Positions are computed from the curve the code just produced, not
+    // hardcoded, so moving the bandwidth or the mixture moves the labels with
+    // it. They are placed in HTML rather than inside the <svg> because the
+    // SVG is stretched by preserveAspectRatio:none and would smear the glyphs.
+
+    // Find the global peak and the secondary local maximum left of it.
+    var peakIdx = 0;
+    for (var pi = 1; pi < ys.length; pi++) if (ys[pi] > ys[peakIdx]) peakIdx = pi;
+
+    var shoulderIdx = -1;
+    for (var si = 3; si < peakIdx - 3; si++) {
+      // a local maximum: higher than a small window either side
+      if (ys[si] > ys[si - 1] && ys[si] >= ys[si + 1] &&
+          ys[si] > ys[si - 3] && ys[si] > ys[si + 3]) {
+        if (shoulderIdx < 0 || ys[si] > ys[shoulderIdx]) shoulderIdx = si;
+      }
+    }
+    // Only label the shoulder if it is a real feature, not numerical noise.
+    // 3% of peak is low, but the outlier tail this labels is by definition a
+    // small bump — the 12% first tried filtered out the very feature the label
+    // exists to name.
+    if (shoulderIdx >= 0 && ys[shoulderIdx] < maxY * 0.03) shoulderIdx = -1;
+
+    // Normalise a curve position into the 0..1 box the HTML labels use.
+    // Viewbox y is py(), and the figure is exactly H tall, so this is direct.
+    function labelPos(i) {
+      return {
+        lx: Math.min(0.92, Math.max(0.08, i / STEP)).toFixed(4),
+        ly: Math.min(0.94, Math.max(0.12, py(ys[i]) / H)).toFixed(4)
+      };
+    }
+
+    var fig = document.createElement("div");
+    fig.className = "hero__plot__fig";
+
+    var peak = labelPos(peakIdx);
+    var peakMark = document.createElement("span");
+    peakMark.className = "hero__plot__mark";
+    peakMark.style.setProperty("--lx", peak.lx);
+    peakMark.style.setProperty("--ly", peak.ly);
+    peakMark.textContent = "main population \u00b7 0.56";
+    fig.appendChild(peakMark);
+
+    if (shoulderIdx >= 0) {
+      var sh = labelPos(shoulderIdx);
+      var shMark = document.createElement("span");
+      shMark.className = "hero__plot__mark";
+      shMark.style.setProperty("--lx", sh.lx);
+      shMark.style.setProperty("--ly", sh.ly);
+      shMark.textContent = "outlier tail";
+      fig.appendChild(shMark);
+    }
+
     var wrap = document.createElement("div");
     wrap.className = "hero__plot";
     wrap.setAttribute("aria-hidden", "true");
-    wrap.appendChild(svg);
-    hero.appendChild(wrap);
+
+    fig.appendChild(svg);
+    wrap.appendChild(fig);
+
+    // Caption row. Deliberately marked as illustrative: the sample behind the
+    // curve is synthesised by this file, so the figure is an illustration of
+    // a method, not a measurement of the user's data.
+    var keys = document.createElement("div");
+    keys.className = "hero__plot__keys";
+
+    var k1 = document.createElement("span");
+    var k1b = document.createElement("b");
+    k1b.textContent = "Density";
+    k1.appendChild(k1b);
+    k1.appendChild(document.createTextNode(" \u00b7 gaussian kernel, 190 samples"));
+    keys.appendChild(k1);
+
+    var k2 = document.createElement("span");
+    k2.className = "hero__plot__note";
+    k2.textContent = "illustrative, not measured";
+    keys.appendChild(k2);
+
+    wrap.appendChild(keys);
+
+    // Mount inside the hero's .shell, not on the hero itself. The hero is
+    // full-bleed, so mounting there aligned the plot to the viewport edge
+    // while every other line of the page aligns to the content column — and
+    // the end-feather then clipped the caption's first word. The shell gives
+    // the figure the same left gutter as the body copy.
+    var shell = hero.querySelector(".shell") || hero;
+    shell.appendChild(wrap);
   }
 
   /* ----------------------------------------------------------------------
