@@ -6,7 +6,6 @@
   "use strict";
 
   var root = document.documentElement;
-  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   /* ---------------------------------------------------------------------
      Theme: stored preference → system preference → dark default
@@ -118,27 +117,10 @@
 
   /* ---------------------------------------------------------------------
      Reveal on scroll
+     Moved to motion.js when the motion layer landed. It lives there now so the
+     reveal observer and the effects that depend on it are armed by one script,
+     and so no code path can hide content without something to un-hide it.
      --------------------------------------------------------------------- */
-  var revealables = Array.prototype.slice.call(document.querySelectorAll("[data-reveal]"));
-
-  if (reduceMotion || !("IntersectionObserver" in window)) {
-    revealables.forEach(function (el) { el.classList.add("is-in"); });
-  } else {
-    var revealer = new IntersectionObserver(
-      function (entries, obs) {
-        entries.forEach(function (entry) {
-          if (!entry.isIntersecting) return;
-          entry.target.classList.add("is-in");
-          obs.unobserve(entry.target);
-        });
-      },
-      { rootMargin: "0px 0px -8% 0px", threshold: 0.08 }
-    );
-    revealables.forEach(function (el, i) {
-      el.style.setProperty("--reveal-delay", Math.min(i % 4, 3) * 55 + "ms");
-      revealer.observe(el);
-    });
-  }
 
   /* ---------------------------------------------------------------------
      Copy email

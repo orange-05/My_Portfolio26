@@ -1,0 +1,435 @@
+/* ==========================================================================
+   Karthikeyan K — motion layer
+   Loaded after main.css. Additive only: no layout, colour or type changes.
+
+   Principles
+   1. Nothing here can hide content. Every animated element's resting state is
+      its visible state; motion only ever offsets from it, never gates it.
+   2. One shared engine. --ease / --dur tokens, one stagger scale, one origin.
+   3. Purpose per effect: reveals orient, the rail tracks progress, the spec
+      table numbers itself, section heads count in, list rules draw.
+   4. prefers-reduced-motion collapses every effect to the visible state.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   M1. Tokens
+   -------------------------------------------------------------------------- */
+:root {
+  --dur-1: 260ms;
+  --dur-2: 520ms;
+  --dur-3: 820ms;
+  --ease-out: cubic-bezier(0.16, 0.84, 0.24, 1);
+  --ease-inout: cubic-bezier(0.65, 0.05, 0.36, 1);
+  --stagger: 46ms;
+
+  /* Scroll progress, written by JS as a 0–1 number. */
+  --scroll-progress: 0;
+  /* Hero parallax offset in px, written by JS. */
+  --parallax: 0px;
+}
+
+/* --------------------------------------------------------------------------
+   M2. Scroll progress — a hairline under the top bar
+   Purpose: tells you where you are in a 10-screen document.
+   -------------------------------------------------------------------------- */
+.progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  z-index: 60;
+  pointer-events: none;
+  background: transparent;
+}
+
+.progress__fill {
+  height: 100%;
+  width: 100%;
+  transform: scaleX(var(--scroll-progress));
+  transform-origin: 0 50%;
+  background: linear-gradient(
+    90deg,
+    var(--accent) 0%,
+    color-mix(in srgb, var(--accent) 62%, var(--ink)) 100%
+  );
+  will-change: transform;
+}
+
+/* --------------------------------------------------------------------------
+   M3. Rail progress spine
+   The rail already says KK / 2026. Give its rule a job: fill it as you read.
+   -------------------------------------------------------------------------- */
+.rail__line {
+  position: relative;
+  overflow: hidden;
+}
+
+.rail__line::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--accent);
+  transform: scaleY(var(--scroll-progress));
+  transform-origin: 50% 0;
+  opacity: 0.75;
+}
+
+/* --------------------------------------------------------------------------
+   M4. Hero entrance
+   Runs once on load. Only transform + opacity, so it composites on the GPU.
+
+   Division of labour, because both entrance and parallax want `transform`:
+     · Elements that parallax (.hero__name, .hero__lede, .spec) animate
+       OPACITY ONLY. Their transform belongs to the parallax.
+     · The name's rise is carried by per-word inner spans, which the parallax
+       does not touch.
+     · Everything else may animate transform freely.
+   -------------------------------------------------------------------------- */
+.hero .eyebrow,
+.hero__name,
+.hero__lede,
+.hero__links,
+.hero .spec {
+  opacity: 1;
+}
+
+html.js.motion-ready .hero .eyebrow,
+html.js.motion-ready .hero__links {
+  animation: rise-in var(--dur-3) var(--ease-out) both;
+}
+
+html.js.motion-ready .hero__name,
+html.js.motion-ready .hero__lede,
+html.js.motion-ready .hero .spec {
+  animation: fade-in var(--dur-2) var(--ease-out) both;
+}
+
+html.js.motion-ready .hero .eyebrow  { animation-delay: 40ms; }
+html.js.motion-ready .hero__name     { animation-delay: 100ms; }
+html.js.motion-ready .hero__lede     { animation-delay: 260ms; }
+html.js.motion-ready .hero__links    { animation-delay: 360ms; }
+html.js.motion-ready .hero .spec     { animation-delay: 440ms; }
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* Name: split into per-word masks by JS. Words rise out of the mask. */
+.hero__name .w {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+}
+
+.hero__name .w > span {
+  display: inline-block;
+  transform: translate3d(0, 105%, 0);
+}
+
+html.js.motion-ready .hero__name .w > span {
+  animation: word-rise var(--dur-3) var(--ease-out) both;
+  animation-delay: calc(120ms + var(--wi, 0) * 70ms);
+}
+
+@keyframes word-rise {
+  to { transform: translate3d(0, 0, 0); }
+}
+
+/* --------------------------------------------------------------------------
+   M5. Reveal system — upgraded
+   CRITICAL: main.css hides [data-reveal] as soon as html.js exists. That means
+   a script failure would hide content permanently. So we (a) neutralise that
+   rule here, and (b) re-introduce the hiding only under .reveal-armed, which
+   JS adds *after* it has successfully built the observer. No observer, no
+   hiding. Directional variants give the page rhythm instead of one uniform
+   12px slide.
+   -------------------------------------------------------------------------- */
+html.js [data-reveal] {
+  opacity: 1;
+  transform: none;
+}
+
+html.js.reveal-armed [data-reveal]:not(.is-in) {
+  opacity: 0;
+  transform: translate3d(0, 16px, 0);
+  transition:
+    opacity var(--dur-2) var(--ease-out),
+    transform var(--dur-2) var(--ease-out);
+  transition-delay: var(--reveal-delay, 0ms);
+  will-change: opacity, transform;
+}
+
+html.js.reveal-armed [data-reveal="left"]:not(.is-in)  { transform: translate3d(-22px, 0, 0); }
+html.js.reveal-armed [data-reveal="right"]:not(.is-in) { transform: translate3d(22px, 0, 0); }
+html.js.reveal-armed [data-reveal="scale"]:not(.is-in) { transform: scale(0.975); }
+html.js.reveal-armed [data-reveal="fade"]:not(.is-in)  { transform: none; }
+
+html.js [data-reveal].is-in {
+  opacity: 1;
+  transform: none;
+  will-change: auto;
+}
+
+/* --------------------------------------------------------------------------
+   M6. Work rows
+   The index number tracks in from the left; a rule draws under the head.
+   Purpose: signals a new record, like a row landing in a table.
+   -------------------------------------------------------------------------- */
+.work__idx {
+  display: inline-block;
+  transition: transform var(--dur-2) var(--ease-out), color var(--dur-1) var(--ease-out);
+}
+
+html.js .work__item.is-in .work__idx { animation: idx-in var(--dur-2) var(--ease-out) both; }
+
+@keyframes idx-in {
+  from { transform: translate3d(-10px, 0, 0); opacity: 0; }
+  to   { transform: none; opacity: 1; }
+}
+
+/* Stacked chips settle in sequence when the row reveals. */
+html.js .work__item.is-in .chip {
+  animation: chip-in var(--dur-1) var(--ease-out) both;
+  animation-delay: calc(160ms + var(--ci, 0) * var(--stagger));
+}
+
+@keyframes chip-in {
+  from { opacity: 0; transform: translate3d(0, 6px, 0); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* --------------------------------------------------------------------------
+   M7. Disclosure (build notes)
+   <details> already animates grid-template-rows in main.css. Add a small
+   content settle so the text arrives rather than snapping.
+   -------------------------------------------------------------------------- */
+.notes[open] .notes__body {
+  animation: notes-in var(--dur-2) var(--ease-out) both;
+}
+
+@keyframes notes-in {
+  from { opacity: 0; transform: translate3d(0, -6px, 0); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* --------------------------------------------------------------------------
+   M8. Spec sheet
+   Rows tick in one at a time on first paint — a readout booting up.
+   -------------------------------------------------------------------------- */
+html.js.motion-ready .spec__row {
+  animation: spec-in var(--dur-2) var(--ease-out) both;
+  animation-delay: calc(480ms + var(--si, 0) * 70ms);
+}
+
+@keyframes spec-in {
+  from { opacity: 0; transform: translate3d(14px, 0, 0); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* --------------------------------------------------------------------------
+   M9. Section heads
+   Number, title and note arrive as a set, left to right.
+   -------------------------------------------------------------------------- */
+html.js .section.is-in .section__num,
+html.js .section.is-in .section__title,
+html.js .section.is-in .section__note {
+  animation: head-in var(--dur-2) var(--ease-out) both;
+}
+
+html.js .section.is-in .section__num   { animation-delay: 0ms; }
+html.js .section.is-in .section__title { animation-delay: 80ms; }
+html.js .section.is-in .section__note  { animation-delay: 160ms; }
+
+@keyframes head-in {
+  from { opacity: 0; transform: translate3d(0, 10px, 0); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* --------------------------------------------------------------------------
+   M10. Lists — capacity rows, roles, certs, archive
+   Their hairline rules draw across; the row text eases up behind it.
+   -------------------------------------------------------------------------- */
+.cap,
+.role,
+.cert,
+.archive__row,
+.edu {
+  position: relative;
+}
+
+/* A rule that draws itself, layered over the static border. */
+.cap::after,
+.archive__row::after,
+.cert::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 1px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  opacity: 0.55;
+  transition: transform var(--dur-3) var(--ease-inout);
+  transition-delay: calc(var(--ri, 0) * var(--stagger));
+  pointer-events: none;
+}
+
+.cap.is-in::after,
+.archive__row.is-in::after,
+.cert.is-in::after {
+  transform: scaleX(1);
+}
+
+/* Capability rows: each <li> eases up in turn. */
+html.js .cap.is-in li {
+  animation: li-in var(--dur-1) var(--ease-out) both;
+  animation-delay: calc(var(--li, 0) * 40ms);
+}
+
+@keyframes li-in {
+  from { opacity: 0; transform: translate3d(-8px, 0, 0); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* --------------------------------------------------------------------------
+   M11. Hover intent
+   Cards lift by a hair and the accent edge appears — one motion, one meaning.
+   -------------------------------------------------------------------------- */
+.work__item {
+  transition:
+    background-color var(--dur-1) var(--ease-out),
+    transform var(--dur-2) var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .work__item:hover { transform: translate3d(0, -2px, 0); }
+
+  .archive__row,
+  .cert {
+    transition: transform var(--dur-1) var(--ease-out), background-color var(--dur-1) var(--ease-out);
+  }
+
+  .archive__row:hover { transform: translate3d(4px, 0, 0); }
+}
+
+/* Nav underline sweeps rather than pops. */
+.navlink[aria-current="true"]::after {
+  animation: nav-sweep var(--dur-2) var(--ease-out) both;
+  transform-origin: 0 50%;
+}
+
+@keyframes nav-sweep {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
+}
+
+/* --------------------------------------------------------------------------
+   M12. Hero depth — the only "parallax" in the build.
+   The spec sheet and lede drift at different rates as the hero leaves.
+   Driven by --parallax, a clamped px value written by JS.
+   -------------------------------------------------------------------------- */
+@media (min-width: 900px) {
+  html.js .hero .spec {
+    transform: translate3d(0, calc(var(--parallax) * -0.35), 0);
+  }
+  html.js .hero__lede {
+    transform: translate3d(0, calc(var(--parallax) * -0.18), 0);
+  }
+  html.js .hero__name {
+    transform: translate3d(0, calc(var(--parallax) * -0.1), 0);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   M13. Focus — motion must never eat the focus ring
+   -------------------------------------------------------------------------- */
+:where(a, button, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* --------------------------------------------------------------------------
+   M14. Reduced motion — collapse to the visible resting state
+   Everything above is additive, so all we must do is remove the offsets and
+   let the elements sit where they already are.
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  html.js [data-reveal],
+  html.js [data-reveal="left"],
+  html.js [data-reveal="right"],
+  html.js [data-reveal="scale"] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  html.js.motion-ready .hero .eyebrow,
+  html.js.motion-ready .hero__name,
+  html.js.motion-ready .hero__lede,
+  html.js.motion-ready .hero__links,
+  html.js.motion-ready .hero .spec,
+  html.js.motion-ready .hero__name .w > span,
+  html.js.motion-ready .spec__row,
+  html.js .work__item.is-in .work__idx,
+  html.js .work__item.is-in .chip,
+  html.js .section.is-in .section__num,
+  html.js .section.is-in .section__title,
+  html.js .section.is-in .section__note,
+  html.js .cap.is-in li,
+  .notes[open] .notes__body,
+  .navlink[aria-current="true"]::after {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .cap::after,
+  .archive__row::after,
+  .cert::after {
+    transform: scaleX(1) !important;
+    transition: none !important;
+  }
+
+  html.js .hero .spec,
+  html.js .hero__lede,
+  html.js .hero__name {
+    transform: none !important;
+  }
+
+  .progress__fill { transition: none !important; }
+  .rail__line::after { transition: none !important; }
+}
+
+/* --------------------------------------------------------------------------
+   M15. Print — motion is meaningless on paper
+   -------------------------------------------------------------------------- */
+@media print {
+  .progress { display: none !important; }
+  html.js [data-reveal],
+  html.js [data-reveal="left"],
+  html.js [data-reveal="right"],
+  html.js [data-reveal="scale"] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
