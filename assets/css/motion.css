@@ -150,26 +150,32 @@ html.js.motion-ready .hero__name .w > span {
 
 /* --------------------------------------------------------------------------
    M5. Reveal system — upgraded
-   CRITICAL: main.css hides [data-reveal] as soon as html.js exists. That means
-   a script failure would hide content permanently. So we (a) neutralise that
-   rule here, and (b) re-introduce the hiding only under .reveal-armed, which
-   JS adds *after* it has successfully built the observer. No observer, no
-   hiding. Directional variants give the page rhythm instead of one uniform
-   12px slide.
-   -------------------------------------------------------------------------- */
-html.js [data-reveal] {
-  opacity: 1;
-  transform: none;
-}
+   Hiding is armed only under .reveal-armed, which JS adds *after* it has
+   successfully built the observer. No observer, no hiding — so a script
+   failure can never blank the page.
 
-html.js.reveal-armed [data-reveal]:not(.is-in) {
-  opacity: 0;
-  transform: translate3d(0, 16px, 0);
+   Two rules, deliberately split:
+     · the base rule carries `transition` and never declares `transform`
+     · only the pre-reveal state declares the offset
+
+   That split matters twice over. The transition has to survive the moment
+   .is-in is added (a transition declared only on :not(.is-in) vanishes with
+   the selector, and the reveal snaps). And no resting rule may declare
+   `transform`, or its specificity outranks component hover lifts — a
+   0,2,1 reveal rule beats 0,2,0 `.work__item:hover` and the row could never
+   respond to the pointer.
+   -------------------------------------------------------------------------- */
+html.js.reveal-armed [data-reveal] {
   transition:
     opacity var(--dur-2) var(--ease-out),
     transform var(--dur-2) var(--ease-out);
   transition-delay: var(--reveal-delay, 0ms);
   will-change: opacity, transform;
+}
+
+html.js.reveal-armed [data-reveal]:not(.is-in) {
+  opacity: 0;
+  transform: translate3d(0, 16px, 0);
 }
 
 html.js.reveal-armed [data-reveal="left"]:not(.is-in)  { transform: translate3d(-22px, 0, 0); }
@@ -179,7 +185,6 @@ html.js.reveal-armed [data-reveal="fade"]:not(.is-in)  { transform: none; }
 
 html.js [data-reveal].is-in {
   opacity: 1;
-  transform: none;
   will-change: auto;
 }
 

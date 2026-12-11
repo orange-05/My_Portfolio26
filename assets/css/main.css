@@ -1131,19 +1131,14 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 
 /* --------------------------------------------------------------------------
    14. Motion & reveal
-   Ownership note: the hiding half of the reveal system lives in motion.css
-   under .reveal-armed, which is only added once the observer is live. Keeping
-   the hide rule here would mean any script failure blanks the page — the exact
-   failure this rewrite exists to remove.
+   Visibility only. The transform half of the entrance lives in motion.css,
+   which owns the armed / resting states. Declaring transform here would
+   outrank component hover rules by specificity (html.js [data-reveal].is-in
+   is 0,3,1 — a work row could never lift on hover), so this file stays out
+   of the transform business.
    -------------------------------------------------------------------------- */
 [data-reveal] {
   opacity: 1;
-  transform: none;
-}
-
-html.js [data-reveal].is-in {
-  opacity: 1;
-  transform: none;
 }
 
 @media (prefers-reduced-motion: reduce) {

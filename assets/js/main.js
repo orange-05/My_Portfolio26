@@ -116,13 +116,6 @@
   }
 
   /* ---------------------------------------------------------------------
-     Reveal on scroll
-     Moved to motion.js when the motion layer landed. It lives there now so the
-     reveal observer and the effects that depend on it are armed by one script,
-     and so no code path can hide content without something to un-hide it.
-     --------------------------------------------------------------------- */
-
-  /* ---------------------------------------------------------------------
      Copy email
      --------------------------------------------------------------------- */
   document.addEventListener("click", function (e) {
