@@ -164,18 +164,22 @@ html.js.motion-ready .hero__name .w > span {
    `transform`, or its specificity outranks component hover lifts — a
    0,2,1 reveal rule beats 0,2,0 `.work__item:hover` and the row could never
    respond to the pointer.
+
+   The stagger delay is scoped to the entrance for the same reason. Left on
+   the base rule it also applies to hover, so a row low on the page would sit
+   still for a quarter of a second before answering the pointer.
    -------------------------------------------------------------------------- */
 html.js.reveal-armed [data-reveal] {
   transition:
     opacity var(--dur-2) var(--ease-out),
     transform var(--dur-2) var(--ease-out);
-  transition-delay: var(--reveal-delay, 0ms);
   will-change: opacity, transform;
 }
 
 html.js.reveal-armed [data-reveal]:not(.is-in) {
   opacity: 0;
   transform: translate3d(0, 16px, 0);
+  transition-delay: var(--reveal-delay, 0ms);
 }
 
 html.js.reveal-armed [data-reveal="left"]:not(.is-in)  { transform: translate3d(-22px, 0, 0); }
