@@ -214,21 +214,49 @@
     var fig = document.createElement("div");
     fig.className = "hero__plot__fig";
 
+    // Means of the two subpopulations, computed from the sample rather than
+    // written as literals. Split at the valley between the two modes, which is
+    // where the density is lowest in that span — the honest boundary between
+    // "main body" and "outliers", not an arbitrary 0.5.
+    var valleyIdx = peakIdx;
+    var valleyMin = Infinity;
+    for (var vi = shoulderIdx + 1; vi < peakIdx; vi++) {
+      if (ys[vi] < valleyMin) { valleyMin = ys[vi]; valleyIdx = vi; }
+    }
+    var split = valleyIdx / STEP;
+    if (!(split > 0.05 && split < 0.95)) split = 0.48; // sanity fallback
+
+    var mainSum = 0, mainN = 0, outSum = 0, outN = 0;
+    for (var mi = 0; mi < sample.length; mi++) {
+      if (sample[mi] >= split) { mainSum += sample[mi]; mainN++; }
+      else { outSum += sample[mi]; outN++; }
+    }
+    var mainMean = mainN ? mainSum / mainN : 0;
+    var outMean = outN ? outSum / outN : 0;
+
     var peak = labelPos(peakIdx);
     var peakMark = document.createElement("span");
     peakMark.className = "hero__plot__mark";
     peakMark.style.setProperty("--lx", peak.lx);
     peakMark.style.setProperty("--ly", peak.ly);
-    peakMark.textContent = "main population \u00b7 0.56";
+    // Name the statistic, not just the number: "0.56" alone forced the reader
+    // to guess whether it was a peak, a share, or a bandwidth.
+    // Spelled "mean", not "μ". The glyph is present and correct — verified by
+    // code point and by its canvas descender — but at 10px with 0.14em tracking
+    // the descender is sub-pixel and it reads as a capital M to anyone who does
+    // not already know the convention. A word is unambiguous at any size.
+    peakMark.textContent = "main population \u00b7 mean " + mainMean.toFixed(2);
     fig.appendChild(peakMark);
 
-    if (shoulderIdx >= 0) {
+    if (shoulderIdx >= 0 && outN) {
       var sh = labelPos(shoulderIdx);
       var shMark = document.createElement("span");
       shMark.className = "hero__plot__mark";
       shMark.style.setProperty("--lx", sh.lx);
       shMark.style.setProperty("--ly", sh.ly);
-      shMark.textContent = "outlier tail";
+      // "cluster", not "tail": this is a distinct local mode from the
+      // subtracted outliers, not the decaying run of the main body.
+      shMark.textContent = "outlier cluster \u00b7 mean " + outMean.toFixed(2);
       fig.appendChild(shMark);
     }
 
@@ -254,7 +282,11 @@
 
     var k2 = document.createElement("span");
     k2.className = "hero__plot__note";
-    k2.textContent = "illustrative, not measured";
+    // "synthetic" stated up front, beside the numbers rather than only in a
+    // caption row at the fold. The two labels above report means computed from
+    // a sample this file invents; without this word next to them the figure
+    // claims more than it can support.
+    k2.textContent = "synthetic sample \u00b7 illustrative, not measured";
     keys.appendChild(k2);
 
     wrap.appendChild(keys);
