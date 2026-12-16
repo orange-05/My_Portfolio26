@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0b0b0c">
+<title>Karthikeyan K — Data Science, ML Systems, Applied AI</title>
+<meta name="description" content="Karthikeyan K — MSc Data Science. Building ML systems, forensic LLM pipelines, and full-stack AI products. Portfolio of production-grade projects with architecture notes.">
+<meta name="author" content="Karthikeyan K">
+<link rel="canonical" href="https://orange-05.github.io/My_Portfolio26/">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="Karthikeyan K — Data Science, ML Systems, Applied AI">
+<meta property="og:description" content="Forensic LLM pipelines, zero-trust DevSecOps, and full-stack AI products. Architecture notes included.">
+<meta property="og:url" content="https://orange-05.github.io/My_Portfolio26/">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="mask-icon" href="favicon.svg" color="#ff7a2f">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/main.css">
+<link rel="stylesheet" href="assets/css/motion.css">
+<link rel="stylesheet" href="assets/css/theme.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Karthikeyan K",
+  "jobTitle": "Data Scientist / ML Engineer",
+  "email": "mailto:karthikeyankkarthik7@gmail.com",
+  "address": { "@type": "PostalAddress", "addressLocality": "Bengaluru", "addressCountry": "IN" },
+  "alumniOf": "Kristu Jayanti University",
+  "sameAs": [
+    "https://github.com/orange-05",
+    "https://www.linkedin.com/in/karthikeyan-k-87050a290"
+  ]
+}
+</script>
+</head>
+<body class="no-js">
+<script>document.documentElement.classList.add("js");</script>
+
+<div class="progress" aria-hidden="true"><div class="progress__fill" data-progress></div></div>
+
+<aside class="rail" aria-hidden="true">
+  <div class="rail__mark">KK / 2026</div>
+  <div class="rail__line"></div>
+  <div class="rail__meta">Bengaluru · IST</div>
+</aside>
+
+<header class="topbar" data-topbar>
+  <div class="shell topbar__inner">
+    <a class="brand" href="#top">
+      <span class="brand__dot"></span>
+      <span class="brand__name">Karthikeyan K</span>
+      <span class="brand__sub">/ portfolio</span>
+    </a>
+
+    <nav class="topbar__nav" aria-label="Sections">
+      <a class="navlink" href="#work" data-navlink>Work</a>
+      <a class="navlink" href="#experience" data-navlink>Experience</a>
+      <a class="navlink" href="#capabilities" data-navlink>Stack</a>
+      <a class="navlink" href="#credentials" data-navlink>Credentials</a>
+      <a class="navlink" href="#contact" data-navlink>Contact</a>
+    </nav>
+
+    <div class="topbar__actions">
+      <button class="iconbtn" data-theme-toggle type="button" aria-label="Switch theme">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+      <button class="iconbtn menubtn" data-menu-toggle type="button" aria-expanded="false" aria-controls="drawer" aria-label="Open menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="drawer" id="drawer" data-drawer data-open="false">
+    <div class="drawer__inner">
+      <nav aria-label="Sections (mobile)">
+        <a href="#work">Work</a>
+        <a href="#experience">Experience</a>
+        <a href="#capabilities">Stack</a>
+        <a href="#credentials">Credentials</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div id="scene-root" aria-hidden="true"></div>
+    <div class="shell">
+      <div class="eyebrow">
+        <span class="eyebrow__rule"></span>
+        <span>MSc Data Science</span>
+        <span>·</span>
+        <span>Bengaluru, IN</span>
+        <span>·</span>
+        <span>Open to remote &amp; contract</span>
+      </div>
+
+      <h1 class="hero__name">
+        Karthikeyan K
+        <span class="thin">Data science · ML systems · applied AI</span>
+      </h1>
+
+      <div class="hero__grid">
+        <div>
+          <p class="hero__lede">
+            I build systems that turn messy evidence into decisions. Right now that means a
+            <mark>forensic LLM pipeline</mark> that catches contradictions across
+            financial filings, a <mark>zero-trust delivery chain</mark> that refuses to ship
+            unverified artifacts, and the analytics groundwork underneath both — EDA, feature
+            engineering, evaluation.
+          </p>
+          <p class="hero__lede" style="margin-top:1rem; font-size:var(--step-0);">
+            Three internships, two years of self-directed building, one rule: the number has
+            to survive scrutiny.
+          </p>
+
+          <div class="hero__links">
+            <a class="btn btn--primary" href="assets/resume/Karthikeyan_K_Resume.pdf" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 19h16"/></svg>
+              Résumé
+            </a>
+            <a class="btn" href="https://github.com/orange-05" target="_blank" rel="noopener">
+              <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.03 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+              GitHub
+            </a>
+            <a class="btn" href="https://www.linkedin.com/in/karthikeyan-k-87050a290" target="_blank" rel="noopener">
+              <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854V1.146zm4.943 12.248V6.169h-2.146v7.225h2.146zm-2.146-8.232c.224 0 .42-.194.42-.42 0-.224-.196-.42-.42-.42-.225 0-.42.196-.42.42 0 .226.195.42.42.42zm4.72 8.232V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.867 0 1.215.556 1.215 1.353v3.864h2.146v-5.381c0-.776-.145-1.552-.593-2.015-.44-.458-1.077-.73-1.631-.73-.448 0-.806.262-1.254.732V6.169h-2.146v7.225h2.146z"/></svg>
+              LinkedIn
+            </a>
+          </div>
+        </div>
+
+        <dl class="spec">
+          <div class="spec__row">
+            <dt class="spec__key">Status</dt>
+            <dd class="spec__val">
+              <span class="status"><span class="status__dot"></span> Open to roles</span>
+            </dd>
+          </div>
+          <div class="spec__row">
+            <dt class="spec__key">Focus</dt>
+            <dd class="spec__val"><b>Applied ML</b> · document intelligence · data pipelines</dd>
+          </div>
+          <div class="spec__row">
+            <dt class="spec__key">Writing</dt>
+            <dd class="spec__val">Python, TypeScript, SQL, some HCL</dd>
+          </div>
+          <div class="spec__row">
+            <dt class="spec__key">Ships with</dt>
+            <dd class="spec__val">FastAPI · Next.js · Postgres/pgvector · Docker · Terraform</dd>
+          </div>
+          <div class="spec__row">
+            <dt class="spec__key">Degree</dt>
+            <dd class="spec__val">BCA Data Analytics → <b>MSc Data Science</b></dd>
+          </div>
+          <div class="spec__row">
+            <dt class="spec__key">Repos</dt>
+            <dd class="spec__val">27 built · 44 stars · Python-led</dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="work">
+    <div class="shell">
+      <div class="section__head">
+        <span class="section__num">01</span>
+        <h2 class="section__title">Selected work</h2>
+        <span class="section__note">Six systems · expand for build notes</span>
+      </div>
+
+      <div class="work">
+
+        <article class="work__item" data-reveal>
+          <div class="work__top">
+            <span class="work__idx">01</span>
+            <div>
+              <div class="work__head">
+                <h3 class="work__title">Forensic LCM-LLM — multi-modal filing audit</h3>
+                <span class="work__kicker work__kicker--accent">Research build</span>
+              </div>
+              <p class="work__desc">
+                A hybrid detection platform that reads SEC filings, annual reports and IPO
+                prospectuses and finds places where the document contradicts itself. Four
+                independent modalities — numeric, intent, semantic, ratio drift — score the same
+                evidence, then a calibrated risk model ranks what a human should read first.
+              </p>
+              <div class="work__stack">
+                <span class="chip">Python 3.11</span>
+                <span class="chip">Gradio</span>
+                <span class="chip">LaBSE / MiniLM</span>
+                <span class="chip">PDF parsing</span>
+                <span class="chip">Docker</span>
+                <span class="chip">pytest</span>
+              </div>
+
+              <details class="notes">
+                <summary>Build notes</summary>
+                <div class="notes__body">
+                  <div>
+                    <p class="notes__label">What it does</p>
+                    <ul class="notes__list">
+                      <li>Extracts text and tables from 10-K, 20-F, DRHP/RHP and audit reports.</li>
+                      <li>Cross-page figure matching catches restated numbers between narrative and tables.</li>
+                      <li>Hierarchical semantic drift flags passages that quietly change meaning across sections.</li>
+                      <li>Intent layer compares management narrative against reported operational reality.</li>
+                      <li>Risk score 0–100, severity-weighted, plus an entity graph of financial relationships.</li>
+                    </ul>
+                  </div>
+                  <div>
+                    <p class="notes__label">Engineering notes</p>
+                    <ul class="notes__list">
+                      <li>11 contradiction classes, each with a planted-document benchmark: 85% numeric, 83% intent, 83% semantic.</li>
+                      <li>False-positive pruning via control regions cut 142 flags down to 3 — the hard part of this class of system.</li>
+                      <li>Human-in-the-loop annotation interface so disagreements get captured, not argued about.</li>
+                      <li>Multi-stage Docker build, CPU-optimised to ~2GB, 85 tests passing.</li>
+                      <li>Exports forensic reports to PDF, DOCX, HTML and JSON.</li>
+                    </ul>
+                  </div>
+                </div>
+              </details>
+            </div>
+          </div>
+        </article>
+
+        <article class="work__item" data-reveal>
+          <div class="work__top">
+            <span class="work__idx">02</span>
+            <div>
+              <div class="work__head">
+                <h3 class="work__title">DevGuard — zero-trust delivery pipeline</h3>
+                <span class="work__kicker">DevSecOps</span>
+              </div>
+              <p class="work__desc">
+                A CI/CD chain built around one refusal: nothing reaches production without proof.
+                Three independent gates have to pass — pipeline record exists, container image is
+                cryptographically signed, every Trivy scan is clean. Fail any gate and the deploy
+                is blocked with a stated reason.
+              </p>
+              <div class="work__stack">
+                <span class="chip">Flask</span>
+                <span class="chip">React</span>
+                <span class="chip">Docker</span>
+                <span class="chip">Terraform</span>
+                <span class="chip">GitHub Actions</span>
+                <span class="chip">Trivy · Syft · Cosign</span>
+                <span class="chip">Prometheus · Grafana</span>
+                <span class="chip">PostgreSQL</span>
+              </div>
+
+              <details class="notes">
+                <summary>Build notes</summary>
+                <div class="notes__body">
+                  <div>
+                    <p class="notes__label">Architecture</p>
+                    <ul class="notes__list">
+                      <li>Layered Flask API: routes → services → repositories, so storage can swap without touching policy.</li>
+                      <li>Repository abstraction over JSON and Postgres — same service code, two persistence backends.</li>
+                      <li>Signature verification service owns the Cosign trust decision; deployment service owns the gate.</li>
+                      <li>HCL provisions the runtime; Prometheus scrapes the app's own health and deploy counters.</li>
+                    </ul>
+                  </div>
+                  <div>
+                    <p class="notes__label">Why it matters</p>
+                    <ul class="notes__list">
+                      <li>SBOM generation with Syft means every image carries an ingredient list you can audit later.</li>
+                      <li>Image signing turns "probably the right artifact" into a verifiable claim.</li>
+                      <li>Deployment time reduced ~35% by automating provisioning and containerisation.</li>
+                      <li>CI and CD workflows are separate files — build trust, then gate release.</li>
+                    </ul>
+                  </div>
+                </div>
+              </details>
+            </div>
+          </div>
+        </article>
+
+        <article class="work__item" data-reveal>
+          <div class="work__top">
+            <span class="work__idx">03</span>
+            <div>
+              <div class="work__head">
+                <h3 class="work__title">
+                  <a href="https://osha-ai.vercel.app" target="_blank" rel="noopener">OSHA.ai — compliance document engine</a>
+                </h3>
+                <span class="work__kicker">Live · SaaS</span>
+              </div>
+              <p class="work__desc">
+                A commercial product for roofing and construction crews: twelve OSHA document
+                types generated in under thirty seconds, each citing the exact 29 CFR 1926 section
+                it rests on. A curated regulatory corpus, wired into billing, auth and a cited
+                copilot.
+              </p>
+              <div class="work__stack">
+                <span class="chip">Next.js 16</span>
+                <span class="chip">React 19</span>
+                <span class="chip">TypeScript</span>
+                <span class="chip">Supabase · pgvector</span>
+                <span class="chip">Gemini</span>
+                <span class="chip">NextAuth</span>
+                <span class="chip">Paddle</span>
+              </div>
+
+              <details class="notes">
+                <summary>Build notes</summary>
+                <div class="notes__body">
+                  <div>
+                    <p class="notes__label">Product surface</p>
+                    <ul class="notes__list">
+                      <li>Fall protection plans, JHAs, toolbox talks, rescue plans, silica and heat-illness plans — each with citations.</li>
+                      <li>Live 0–100 site compliance score recalculated by Postgres functions and triggers, so it can't drift from the data.</li>
+                      <li>Crew certification tracking with expiry, verified status, and inspection-ready PDF output.</li>
+                      <li>Three billing tiers with entitlement limits, Paddle checkout, portal and webhooks; full demo mode without keys.</li>
+                    </ul>
+                  </div>
+                  <div>
+                    <p class="notes__label">Hard parts</p>
+                    <ul class="notes__list">
+                      <li>Hybrid RAG: vector search when embeddings are backfilled, DB keyword search otherwise, both returning cited digests.</li>
+                      <li>Row-level security scoping every table to an organisation — multi-tenancy as a database property, not an if-statement.</li>
+                      <li>Custom Supabase adapter for NextAuth with JWT sessions and server-signed CSRF tokens.</li>
+                      <li>Marketing site with SEO metadata, OpenGraph card, robots and sitemap, routing authed users straight to the dashboard.</li>
+                    </ul>
+                  </div>
+                </div>
+              </details>
+            </div>
+          </div>
+        </article>
+
+        <article class="work__item" data-reveal>
+          <div class="work__top">
+            <span class="work__idx">04</span>
+            <div>
+              <div class="work__head">
+                <h3 class="work__title">AI Engineering Workspace — Docker-first monorepo</h3>
+                <span class="work__kicker">In progress</span>
+              </div>
+              <p class="work__desc">
+                The platform underneath everything else: FastAPI gateway, Next.js dashboard, a
+                reusable AI package with NVIDIA NIM as primary and Ollama as offline fallback,
+                Qdrant for vectors, and a full observability stack wired in from the first commit
+                rather than bolted on later.
+              </p>
+              <div class="work__stack">
+                <span class="chip">FastAPI</span>
+                <span class="chip">SQLAlchemy 2 async</span>
+                <span class="chip">Alembic</span>
+                <span class="chip">Redis + RQ</span>
+                <span class="chip">Qdrant</span>
+                <span class="chip">Next.js 15</span>
+                <span class="chip">Loki · Promtail</span>
+                <span class="chip">Caddy</span>
+              </div>
+
+              <details class="notes">
+                <summary>Build notes</summary>
+                <div class="notes__body">
+                  <div>
+                    <p class="notes__label">Structure</p>
+                    <ul class="notes__list">
+                      <li><code>apps/api</code> and <code>apps/web</code> with <code>packages/ai</code> and <code>packages/shared</code> contracts between them.</li>
+                      <li>Compose base plus dev and observability overlays, so local, CI and prod share one definition.</li>
+                      <li>Deploy scripts for backup, restore, smoke, logs, healthcheck and secret generation.</li>
+                      <li>ADRs and runbooks live in the repo — decisions with dates on them.</li>
+                    </ul>
+                  </div>
+                  <div>
+                    <p class="notes__label">Guardrails</p>
+                    <ul class="notes__list">
+                      <li>Ruff, mypy, pytest, pre-commit, CodeQL and Gitleaks enforced from day one.</li>
+                      <li>Provider abstraction means swapping models never touches product code.</li>
+                      <li>Designed to scale from a laptop to a five-year platform without a rewrite.</li>
+                    </ul>
+                  </div>
+                </div>
+              </details>
+            </div>
+          </div>
+        </article>
+
+        <article class="work__item" data-reveal>
+          <div class="work__top">
+            <span class="work__idx">05</span>
+            <div>
+              <div class="work__head">
+                <h3 class="work__title">National Highways Logistics Grid — graph theory lab</h3>
+                <span class="work__kicker">TypeScript</span>
+              </div>
+              <p class="work__desc">
+                Why is the shortest Delhi→Bengaluru route not the fastest or the cheapest? An
+                in-browser lab that models India's highway network as a weighted graph, then runs
+                the same corridor under three different cost functions and lets you watch
+                Dijkstra resolve each one.
+              </p>
+              <div class="work__stack">
+                <span class="chip">React</span>
+                <span class="chip">TypeScript</span>
+                <span class="chip">Vite</span>
+                <span class="chip">Bun</span>
+                <span class="chip">Dijkstra</span>
+                <span class="chip">XLSX ingestion</span>
+              </div>
+
+              <details class="notes">
+                <summary>Build notes</summary>
+                <div class="notes__body">
+                  <div>
+                    <p class="notes__label">Labs in the app</p>
+                    <ul class="notes__list">
+                      <li>Step-by-step Dijkstra trace — the algorithm is visible, not a black box.</li>
+                      <li>Network description: connectivity, city degree, betweenness centrality.</li>
+                      <li>Expressway-closure simulation comparing the fastest route before and after a link disappears.</li>
+                      <li>Bring-your-own data via CSV or XLSX with a documented header contract.</li>
+                    </ul>
+                  </div>
+                  <div>
+                    <p class="notes__label">Why it's here</p>
+                    <ul class="notes__list">
+                      <li>Runs entirely client-side — no API key, no backend, no cost to open.</li>
+                      <li>Demonstrates optimisation under competing objectives, which is most of real analytics work.</li>
+                      <li>Built with Bun and a frozen lockfile so the environment is reproducible.</li>
+                    </ul>
+                  </div>
+                </div>
+              </details>
+            </div>
+          </div>
+        </article>
+
+        <article class="work__item" data-reveal>
+          <div class="work__top">
+            <span class="work__idx">06</span>
+            <div>
+              <div class="work__head">
+                <h3 class="work__title">Master-Resume.ai — tailoring + interview prep</h3>
+                <span class="work__kicker">TypeScript</span>
+              </div>
+              <p class="work__desc">
+                One workflow instead of four tabs: keep a master résumé, paste a job description,
+                get a role-specific draft with an ATS alignment estimate, then move straight into
+                interview questions, STAR outlines and a mock interview with feedback.
+              </p>
+              <div class="work__stack">
+                <span class="chip">React</span>
+                <span class="chip">Express</span>
+                <span class="chip">Gemini</span>
+                <span class="chip">PDF export</span>
+                <span class="chip">GitHub OAuth</span>
+                <span class="chip">LinkedIn OAuth</span>
+                <span class="chip">Google Drive</span>
+              </div>
+
+              <details class="notes">
+                <summary>Build notes</summary>
+                <div class="notes__body">
+                  <div>
+                    <p class="notes__label">Flow</p>
+                    <ul class="notes__list">
+                      <li>Structured résumé sections plus text import and parser upload.</li>
+                      <li>Keyword coverage and skill-gap analysis against the target JD.</li>
+                      <li>Skills heatmap showing where the profile is thin rather than just listing tags.</li>
+                      <li>Export tailored résumé to PDF, transcript and feedback to text.</li>
+                    </ul>
+                  </div>
+                  <div>
+                    <p class="notes__label">Engineering notes</p>
+                    <ul class="notes__list">
+                      <li>Express serves the API and runs Vite as middleware in dev — one process, no port juggling.</li>
+                      <li>Graceful degradation: unset <code>GEMINI_API_KEY</code> falls back to canned responses instead of crashing.</li>
+                      <li>OAuth integrations for GitHub, LinkedIn and Drive are optional and independently configurable.</li>
+                      <li>Explicitly labels generated claims as review-before-use — a résumé tool that lies is worse than none.</li>
+                    </ul>
+                  </div>
+                </div>
+              </details>
+            </div>
+          </div>
+        </article>
+
+      </div>
+
+      <div class="archive" data-reveal>
+        <p class="archive__title">Also built</p>
+        <div class="archive__list">
+          <a class="archive__row" href="https://github.com/orange-05/Covid-19-analysis" target="_blank" rel="noopener">
+            <span class="archive__name">COVID-19 Global Trends EDA</span>
+            <span class="archive__meta">Python · 2025</span>
+          </a>
+          <a class="archive__row" href="https://github.com/orange-05/portfolio-SE-project" target="_blank" rel="noopener">
+            <span class="archive__name">Automated E-Portfolio System</span>
+            <span class="archive__meta">VB.NET · SQL Server</span>
+          </a>
+          <a class="archive__row" href="https://orange-05.github.io/event-management/" target="_blank" rel="noopener">
+            <span class="archive__name">Event Management Platform</span>
+            <span class="archive__meta">TypeScript · live</span>
+          </a>
+          <a class="archive__row" href="https://github.com/orange-05/jarvis-news" target="_blank" rel="noopener">
+            <span class="archive__name">Jarvis News</span>
+            <span class="archive__meta">Python</span>
+          </a>
+          <a class="archive__row" href="https://github.com/orange-05/agentchase" target="_blank" rel="noopener">
+            <span class="archive__name">AgentChase</span>
+            <span class="archive__meta">TypeScript</span>
+          </a>
+          <a class="archive__row" href="https://github.com/orange-05/elitesphere" target="_blank" rel="noopener">
+            <span class="archive__name">Elitesphere</span>
+            <span class="archive__meta">Next.js</span>
+          </a>
+          <a class="archive__row" href="https://github.com/orange-05/PortfolioPulse" target="_blank" rel="noopener">
+            <span class="archive__name">PortfolioPulse</span>
+            <span class="archive__meta">Python</span>
+          </a>
+          <a class="archive__row" href="https://github.com/orange-05/aios" target="_blank" rel="noopener">
+            <span class="archive__name">AIOS — agent organisation</span>
+            <span class="archive__meta">Python · TS</span>
+          </a>
+          <a class="archive__row" href="https://github.com/orange-05/Ai-saas" target="_blank" rel="noopener">
+            <span class="archive__name">AI SaaS starter</span>
+            <span class="archive__meta">TypeScript</span>
+          </a>
+          <a class="archive__row" href="https://github.com/orange-05?tab=repositories" target="_blank" rel="noopener">
+            <span class="archive__name">Everything else →</span>
+            <span class="archive__meta">27 repos</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="experience">
+    <div class="shell">
+      <div class="section__head">
+        <span class="section__num">02</span>
+        <h2 class="section__title">Experience</h2>
+        <span class="section__note">Three internships · all remote</span>
+      </div>
+
+      <div class="roles">
+        <article class="role" data-reveal>
+          <div class="role__when">Jul — Oct 2025</div>
+          <div class="role__what">
+            <h3>Machine Learning with Python Intern</h3>
+            <p class="role__org">Vaishnav Technologies <span>· Hyderabad, remote</span></p>
+            <ul class="role__points">
+              <li>Ran EDA on a <b>500K+ record</b> COVID-19 dataset, mapping infection growth across 50+ regions and cutting data inconsistencies by <b>30%</b>.</li>
+              <li>Engineered features and trained regression and classification models in Scikit-learn, reaching <b>87%+ accuracy</b> on case-spread prediction.</li>
+              <li>Vectorised the cleaning and transformation steps in Pandas and NumPy, reducing processing time by roughly <b>40%</b>.</li>
+              <li>Produced 15+ Matplotlib and Seaborn visualisations plus a structured report used for internship deliverables.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="role" data-reveal>
+          <div class="role__when">Jun — Jul 2025</div>
+          <div class="role__what">
+            <h3>Business Analyst Intern</h3>
+            <p class="role__org">Cognifyz Technologies <span>· remote</span></p>
+            <ul class="role__points">
+              <li>Analysed three live business datasets in Jupyter, turning raw tables into trend findings the project team could act on.</li>
+              <li>Built Matplotlib and Pandas dashboards that cut reporting time by <b>25%</b>.</li>
+              <li>Delivered written recommendations alongside every chart — the visual was never the deliverable on its own.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="role" data-reveal>
+          <div class="role__when">Oct — Dec 2024</div>
+          <div class="role__what">
+            <h3>Frontend Web Developer Intern</h3>
+            <p class="role__org">The Xtremist <span>· remote</span></p>
+            <ul class="role__points">
+              <li>Built and maintained <b>5+ responsive WordPress sites</b> with Elementor, improving page-load performance by <b>20%</b>.</li>
+              <li>Integrated the PayPal gateway and reworked the checkout flow, removing <b>30%</b> of cart-abandonment steps.</li>
+              <li>Implemented on-page SEO and managed Google Ads campaigns contributing a <b>15%</b> lift in organic traffic.</li>
+              <li>Worked cross-functionally with design and marketing in a fully remote Agile cadence.</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="capabilities">
+    <div class="shell">
+      <div class="section__head">
+        <span class="section__num">03</span>
+        <h2 class="section__title">What I actually use</h2>
+        <span class="section__note">Grouped by job, not by buzzword</span>
+      </div>
+
+      <div class="caps">
+        <div class="cap" data-reveal>
+          <h3>Analysis &amp; modelling</h3>
+          <ul>
+            <li>Python <span>Pandas · NumPy</span></li>
+            <li>Scikit-learn <span>regression · classification</span></li>
+            <li>EDA &amp; feature engineering <span>daily</span></li>
+            <li>Statistical testing <span>coursework + applied</span></li>
+            <li>Model evaluation <span>calibration · F1</span></li>
+            <li>Jupyter <span>notebooks</span></li>
+          </ul>
+        </div>
+
+        <div class="cap" data-reveal>
+          <h3>Data &amp; storage</h3>
+          <ul>
+            <li>PostgreSQL <span>+ pgvector</span></li>
+            <li>SQL Server <span>since 2024</span></li>
+            <li>MongoDB <span>document modelling</span></li>
+            <li>SQL <span>window fns · CTEs</span></li>
+            <li>Supabase <span>RLS · triggers</span></li>
+            <li>Qdrant <span>vector store</span></li>
+          </ul>
+        </div>
+
+        <div class="cap" data-reveal>
+          <h3>BI &amp; visualisation</h3>
+          <ul>
+            <li>Power BI <span>dashboards</span></li>
+            <li>Qlik Sense <span>associate cert</span></li>
+            <li>Tableau <span>advanced</span></li>
+            <li>Matplotlib / Seaborn <span>publication figures</span></li>
+            <li>Excel <span>modelling</span></li>
+            <li>Grafana <span>ops dashboards</span></li>
+          </ul>
+        </div>
+
+        <div class="cap" data-reveal>
+          <h3>Engineering</h3>
+          <ul>
+            <li>FastAPI <span>async APIs</span></li>
+            <li>Next.js / React <span>App Router</span></li>
+            <li>TypeScript <span>strict</span></li>
+            <li>Docker <span>multi-stage builds</span></li>
+            <li>Terraform <span>HCL provisioning</span></li>
+            <li>GitHub Actions <span>CI / CD</span></li>
+          </ul>
+        </div>
+
+        <div class="cap" data-reveal>
+          <h3>AI systems</h3>
+          <ul>
+            <li>LLM pipelines <span>Gemini · NIM</span></li>
+            <li>Retrieval / RAG <span>hybrid vector + keyword</span></li>
+            <li>Agent orchestration <span>in progress</span></li>
+            <li>Document intelligence <span>PDF · OCR</span></li>
+            <li>Prompt + schema contracts <span>structured output</span></li>
+            <li>Evaluation harnesses <span>planted-benchmark</span></li>
+          </ul>
+        </div>
+
+        <div class="cap" data-reveal>
+          <h3>Operations &amp; security</h3>
+          <ul>
+            <li>Prometheus <span>metrics</span></li>
+            <li>Loki / Promtail <span>log aggregation</span></li>
+            <li>Trivy · Syft · Cosign <span>supply chain</span></li>
+            <li>Zero-trust gating <span>design pattern</span></li>
+            <li>OWASP basics <span>RLS · CSRF · JWT</span></li>
+            <li>Web / SEO / Google Ads <span>from agency work</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="credentials">
+    <div class="shell">
+      <div class="section__head">
+        <span class="section__num">04</span>
+        <h2 class="section__title">Credentials</h2>
+        <span class="section__note">Education · certifications</span>
+      </div>
+
+      <div class="creds">
+        <div>
+          <div class="edu" data-reveal>
+            <div class="edu__row">
+              <h3>BCA — Data Analytics Specialisation</h3>
+              <span class="edu__when">Aug 2023 — Jul 2026</span>
+            </div>
+            <p class="edu__place">Kristu Jayanti University, Bengaluru · <em>SGPA 8.2+</em></p>
+            <p class="edu__note">Data structures, database management, statistics, machine learning, business analytics, data visualisation.</p>
+          </div>
+
+          <div class="edu" data-reveal>
+            <div class="edu__row">
+              <h3>Class XII — CEBA</h3>
+              <span class="edu__when">2021 — 2023 · 91%</span>
+            </div>
+            <p class="edu__place">St. Claret PU College · Computer Science, Economics, Business Studies, Accountancy.</p>
+          </div>
+
+          <div class="edu" data-reveal>
+            <div class="edu__row">
+              <h3>Class X — SSLC</h3>
+              <span class="edu__when">2014 — 2021 · 91%</span>
+            </div>
+            <p class="edu__place">Sri Aurobindo Vidya Mandir · House Captain and Team Leader.</p>
+          </div>
+        </div>
+
+        <div class="certlist" data-reveal>
+          <div class="cert">
+            <span class="cert__name">Digital Engineering <span class="cert__tag">GOLD</span></span>
+            <span class="cert__issuer">Future Skills Prime</span>
+          </div>
+          <div class="cert">
+            <span class="cert__name">Associate Data Analyst</span>
+            <span class="cert__issuer">Celonis</span>
+          </div>
+          <div class="cert">
+            <span class="cert__name">Qlik Sense Business Analyst</span>
+            <span class="cert__issuer">Qlik</span>
+          </div>
+          <div class="cert">
+            <span class="cert__name">Google Analytics &amp; Advanced Google</span>
+            <span class="cert__issuer">Google</span>
+          </div>
+          <div class="cert">
+            <span class="cert__name">Microsoft Power BI</span>
+            <span class="cert__issuer">NASSCOM</span>
+          </div>
+          <div class="cert">
+            <span class="cert__name">Data Science — Marketing Analytics</span>
+            <span class="cert__issuer">Infosys</span>
+          </div>
+          <div class="cert">
+            <span class="cert__name">Introduction to MongoDB</span>
+            <span class="cert__issuer">IBM</span>
+          </div>
+          <div class="cert">
+            <span class="cert__name">Data Science Ethics</span>
+            <span class="cert__issuer">Univ. of Michigan</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="contact">
+    <div class="shell">
+      <div class="section__head">
+        <span class="section__num">05</span>
+        <h2 class="section__title">Contact</h2>
+      </div>
+
+      <div class="contact">
+        <div data-reveal>
+          <p class="contact__lede">Hiring for something that touches <em>data or AI</em>?</p>
+          <p class="contact__body">
+            I'm looking for applied ML, data engineering and analytics roles — remote or Bengaluru.
+            Contract and part-time work is welcome too. Fastest route is email; I read everything.
+          </p>
+        </div>
+
+        <div data-reveal>
+          <div class="mailline">
+            <a href="mailto:karthikeyankkarthik7@gmail.com">karthikeyankkarthik7@gmail.com</a>
+            <button class="copybtn" type="button" data-copy="karthikeyankkarthik7@gmail.com">
+              <span data-copy-label>Copy</span>
+            </button>
+          </div>
+
+          <div class="socials">
+            <a class="social" href="https://www.linkedin.com/in/karthikeyan-k-87050a290" target="_blank" rel="noopener">
+              <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854V1.146zm4.943 12.248V6.169h-2.146v7.225h2.146zm-2.146-8.232c.224 0 .42-.194.42-.42 0-.224-.196-.42-.42-.42-.225 0-.42.196-.42.42 0 .226.195.42.42.42zm4.72 8.232V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.867 0 1.215.556 1.215 1.353v3.864h2.146v-5.381c0-.776-.145-1.552-.593-2.015-.44-.458-1.077-.73-1.631-.73-.448 0-.806.262-1.254.732V6.169h-2.146v7.225h2.146z"/></svg>
+              LinkedIn
+              <span class="social__arrow">↗</span>
+            </a>
+            <a class="social" href="https://github.com/orange-05" target="_blank" rel="noopener">
+              <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.03 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+              GitHub
+              <span class="social__arrow">↗</span>
+            </a>
+            <a class="social" href="assets/resume/Karthikeyan_K_Resume.pdf" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8Z"/><path d="M14 3v5h5"/></svg>
+              Résumé (PDF)
+              <span class="social__arrow">↗</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer shell">
+  <span>© <span data-year>2026</span> Karthikeyan K</span>
+  <span>Built without a framework — hand-written HTML, CSS, JS</span>
+  <span class="footer__right"><a href="#top">Back to top ↑</a></span>
+</footer>
+
+<script src="assets/js/main.js"></script>
+<script src="assets/js/motion.js"></script>
+<script src="assets/js/theme.js"></script>
+<!-- 3D island. Self-contained bundle; the page above is plain HTML and works
+     without it (no WebGL, reduced motion, or a failed chunk all degrade to the
+     same fully-readable static page). -->
+<script src="scene/main.js" type="module"></script>
+</body>
+</html>
