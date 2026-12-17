@@ -5,6 +5,11 @@ import { budgetFor, deviceTier, prefersReducedMotion, hasWebGL } from "./scene/q
 
 const HeroScene = lazy(() => import("./scene/HeroScene.jsx"));
 
+// Hero 3D paused by request: it sat behind the name/role and its motion
+// competed with the text. Flip to true to restore it (the M13 rules in
+// motion.css then need to be removed/relaxed too).
+const SCENE_ENABLED = false;
+
 /**
  * The scene is additive and optional. If it fails for any reason — chunk 404,
  * WebGL lost, a runtime error — the page is still the complete static portfolio,
@@ -123,7 +128,7 @@ function injectStyles() {
 }
 
 const host = document.getElementById("scene-root");
-if (host) {
+if (host && SCENE_ENABLED) {
   injectStyles();
   createRoot(host).render(<App reduced={prefersReducedMotion()} />);
 }

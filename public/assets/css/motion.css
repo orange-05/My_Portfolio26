@@ -365,6 +365,29 @@ html.js .cap.is-in li {
 }
 
 /* --------------------------------------------------------------------------
+   M13. Hero — static (no entrance, no parallax)
+   Per request: the hero text should not animate on load or drift on scroll,
+   and the 3D canvas is not mounted behind it. !important so these win over
+   the entrance keyframes (M4) and the parallax rules above. The word spans
+   are reset too, otherwise JS splitting would leave them parked at
+   translateY(105%) and the name would be invisible.
+   -------------------------------------------------------------------------- */
+html.js .hero .eyebrow,
+html.js .hero__name,
+html.js .hero__lede,
+html.js .hero__links,
+html.js .hero .spec {
+  animation: none !important;
+  opacity: 1 !important;
+  transform: none !important;
+}
+html.js .hero__name .w,
+html.js .hero__name .w > span {
+  animation: none !important;
+  transform: none !important;
+}
+
+/* --------------------------------------------------------------------------
    M13. Focus — motion must never eat the focus ring
    -------------------------------------------------------------------------- */
 :where(a, button, summary, [tabindex]):focus-visible {

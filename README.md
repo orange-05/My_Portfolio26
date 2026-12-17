@@ -6,7 +6,7 @@
 ![Three.js](https://img.shields.io/badge/Three.js-000?style=for-the-badge&logo=three.js&logoColor=white)
 ![License: GPL-3.0](https://img.shields.io/badge/License-GPL--3.0-blue.svg?style=for-the-badge)
 
-> **Personal portfolio** — a static page with an optional Three.js island (React Three Fiber + Drei), built with Vite and deployed by GitHub Actions.
+> **Personal portfolio** — a static page with an optional Three.js island (React Three Fiber + Drei), built with Vite and deployed by GitHub Actions. *The island is currently paused at the request of the site owner; see below.*
 
 **Live:** https://orange-05.github.io/My_Portfolio26/
 
