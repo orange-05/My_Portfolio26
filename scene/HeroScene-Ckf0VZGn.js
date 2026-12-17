@@ -1,12 +1,12 @@
-import { r as x, j as n } from "./vendor-CRfIs4JH.js";
-import { c as m, M as B, Q as E, I as D, g as I, h as S } from "./three-CggpaAiv.js";
-import { u as F } from "./r3f-Clfid1QO.js";
-const q = new D(1, 1), O = new I(1, 1);
+import { r as x, j as n } from "./vendor-DF6paVjy.js";
+import { V as h, M as B, Q as E, I as D, P as I, A as P } from "./three-Cn6ydDkO.js";
+import { u as F } from "./r3f-ByrD97pl.js";
+const S = new D(1, 1), V = new I(1, 1);
 function b(s) {
   let r = s >>> 0;
   return () => (r ^= r << 13, r >>>= 0, r ^= r >>> 17, r ^= r << 5, r >>>= 0, r / 4294967296);
 }
-function P(s, r = 20260) {
+function q(s, r = 20260) {
   const f = b(r), a = new Float32Array(s * 3), d = new Float32Array(s), y = Math.PI * (3 - Math.sqrt(5));
   for (let o = 0; o < s; o++) {
     const g = 1 - o / (s - 1) * 2, i = Math.sqrt(Math.max(0, 1 - g * g)), c = y * o, e = 2.15 + (f() - 0.5) * 0.55;
@@ -16,8 +16,8 @@ function P(s, r = 20260) {
   for (let o = 0; o < s && t.length < s * 2.2; o++) {
     const g = a[o * 3], i = a[o * 3 + 1], c = a[o * 3 + 2];
     for (let e = o + 1; e < s; e++) {
-      const u = a[e * 3] - g, p = a[e * 3 + 1] - i, h = a[e * 3 + 2] - c;
-      if (u * u + p * p + h * h < w * w && (t.push(o, e), t.length >= s * 2.2))
+      const u = a[e * 3] - g, p = a[e * 3 + 1] - i, m = a[e * 3 + 2] - c;
+      if (u * u + p * p + m * m < w * w && (t.push(o, e), t.length >= s * 2.2))
         break;
     }
   }
@@ -29,9 +29,9 @@ function P(s, r = 20260) {
     edgeCount: t.length / 2
   };
 }
-function V({ count: s = 260, edgeBudget: r = 480, parallax: f = 1 }) {
-  const a = x.useRef(), d = x.useRef(), y = x.useRef(), t = x.useMemo(() => P(s), [s]), w = x.useMemo(() => {
-    const i = new B(), c = new E(), e = new m(), u = new m(), p = new Float32Array(t.nodeCount), h = b(7717);
+function O({ count: s = 260, edgeBudget: r = 480, parallax: f = 1 }) {
+  const a = x.useRef(), d = x.useRef(), y = x.useRef(), t = x.useMemo(() => q(s), [s]), w = x.useMemo(() => {
+    const i = new B(), c = new E(), e = new h(), u = new h(), p = new Float32Array(t.nodeCount), m = b(7717);
     for (let l = 0; l < t.nodeCount; l++) {
       u.set(
         t.positions[l * 3],
@@ -39,16 +39,16 @@ function V({ count: s = 260, edgeBudget: r = 480, parallax: f = 1 }) {
         t.positions[l * 3 + 2]
       );
       const M = t.sizes[l] * 0.035;
-      e.set(M, M, M), i.compose(u, c, e), p[l] = h() * Math.PI * 2, i.toArray(G, l * 16);
+      e.set(M, M, M), i.compose(u, c, e), p[l] = m() * Math.PI * 2, i.toArray(G, l * 16);
     }
     return { matrices: G.slice(0, t.nodeCount * 16), phases: p };
   }, [t]), o = x.useMemo(() => {
-    const i = new Float32Array(t.edgeCount * 16), c = new B(), e = new m(), u = new m(), p = new m(), h = new m(), l = new E(), M = new m(0, 1, 0), R = new m();
+    const i = new Float32Array(t.edgeCount * 16), c = new B(), e = new h(), u = new h(), p = new h(), m = new h(), l = new E(), M = new h(0, 1, 0), R = new h();
     for (let j = 0; j < t.edgeCount; j++) {
       const A = t.edges[j * 2], C = t.edges[j * 2 + 1];
-      e.set(t.positions[A * 3], t.positions[A * 3 + 1], t.positions[A * 3 + 2]), u.set(t.positions[C * 3], t.positions[C * 3 + 1], t.positions[C * 3 + 2]), p.addVectors(e, u).multiplyScalar(0.5), h.subVectors(u, e);
-      const z = h.length();
-      l.setFromUnitVectors(M, h.clone().normalize()), R.set(6e-3, z, 1), c.compose(p, l, R), c.toArray(i, j * 16);
+      e.set(t.positions[A * 3], t.positions[A * 3 + 1], t.positions[A * 3 + 2]), u.set(t.positions[C * 3], t.positions[C * 3 + 1], t.positions[C * 3 + 2]), p.addVectors(e, u).multiplyScalar(0.5), m.subVectors(u, e);
+      const z = m.length();
+      l.setFromUnitVectors(M, m.clone().normalize()), R.set(6e-3, z, 1), c.compose(p, l, R), c.toArray(i, j * 16);
     }
     return i;
   }, [t]), g = x.useRef(performance.now());
@@ -57,15 +57,15 @@ function V({ count: s = 260, edgeBudget: r = 480, parallax: f = 1 }) {
     if (!e) return;
     const u = (performance.now() - g.current) / 1e3;
     if (e.rotation.y += c * 0.045, e.rotation.x = Math.sin(u * 0.17) * 0.09, f > 0 && i.pointer) {
-      const p = i.pointer.x * 0.13 * f, h = -i.pointer.y * 0.09 * f;
-      e.position.x += (p - e.position.x) * Math.min(1, c * 2.4), e.position.y += (h - e.position.y) * Math.min(1, c * 2.4);
+      const p = i.pointer.x * 0.13 * f, m = -i.pointer.y * 0.09 * f;
+      e.position.x += (p - e.position.x) * Math.min(1, c * 2.4), e.position.y += (m - e.position.y) * Math.min(1, c * 2.4);
     }
   }), /* @__PURE__ */ n.jsxs("group", { ref: y, children: [
     /* @__PURE__ */ n.jsxs(
       "instancedMesh",
       {
         ref: a,
-        args: [q, void 0, t.nodeCount],
+        args: [S, void 0, t.nodeCount],
         frustumCulled: !1,
         children: [
           /* @__PURE__ */ n.jsx(
@@ -91,7 +91,7 @@ function V({ count: s = 260, edgeBudget: r = 480, parallax: f = 1 }) {
       "instancedMesh",
       {
         ref: d,
-        args: [O, void 0, t.edgeCount],
+        args: [V, void 0, t.edgeCount],
         frustumCulled: !1,
         children: [
           /* @__PURE__ */ n.jsx(
@@ -101,7 +101,7 @@ function V({ count: s = 260, edgeBudget: r = 480, parallax: f = 1 }) {
               transparent: !0,
               opacity: 0.13,
               depthWrite: !1,
-              blending: S,
+              blending: P,
               toneMapped: !1
             }
           ),
@@ -145,7 +145,7 @@ function L({ budget: s, reduced: r }) {
     /* @__PURE__ */ n.jsx("ambientLight", { intensity: 0.45 }),
     /* @__PURE__ */ n.jsx("directionalLight", { position: [5, 6, 7], intensity: 1.1 }),
     /* @__PURE__ */ n.jsx(
-      V,
+      O,
       {
         count: s.nodes,
         edgeBudget: s.edges,
